@@ -103,6 +103,10 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
   box-shadow:0 30px 80px rgba(0,0,0,.7),inset 0 0 60px rgba(30,120,160,.09)}
 .panel::before{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(180deg,rgba(111,233,255,.06),transparent 22%);}
+.plateband{position:absolute;left:0;right:0;top:0;height:62px;pointer-events:none;opacity:.26;
+  background-size:100% 100%;background-repeat:no-repeat;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.4) 60%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.4) 60%,transparent 100%)}
 .ph{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px}
 .ph h2{margin:0;white-space:nowrap;font-size:15px;letter-spacing:4px;font-weight:600;color:#e8fcff;display:flex;align-items:center;gap:10px}
 .ph h2 i{font-style:normal;font-size:9px;letter-spacing:2px;color:var(--mut2);border:1px solid var(--line);padding:3px 6px}
@@ -426,6 +430,7 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
 
   <div id="screen-dock" class="overlay">
     <div class="panel">
+      <div class="plateband" id="dockPlate"></div>
       <div class="ph">
         <h2>전술 도크 <i id="dockFaction">TONATIUH</i></h2>
         <div style="display:flex;align-items:center;gap:10px">
@@ -3338,6 +3343,9 @@ function boot() {
   loadSprites().then(() => {
     attachArt();
     setupUI();
+    if (SPR.ui_plate && $('dockPlate')) {
+      $('dockPlate').style.backgroundImage = `url(${SPR.ui_plate.img.src})`;
+    }
     if (SPR.ui_reticle) {
       canvas.style.cursor = `url(${SPR.ui_reticle.img.src}) 20 20, crosshair`;
     }
