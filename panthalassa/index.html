@@ -235,6 +235,56 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 
 /* dock */
 .dock-grid{display:grid;grid-template-columns:1fr 1fr 1fr 300px;gap:12px;align-items:start}
+.sheet.dock-sheet{padding:18px 20px 16px;width:min(1160px,97vw)}
+.dock-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}
+.dock-top h2{margin:0;font-size:19px;letter-spacing:1.5px}
+.dock-res{display:flex;gap:6px;flex:none}
+.dock-res span{display:flex;align-items:center;gap:4px;padding:4px 8px;font-family:var(--mono);font-size:11.5px;border:1px solid rgba(120,214,238,.24);background:linear-gradient(180deg,rgba(16,48,64,.9),rgba(5,20,30,.9))}
+.dock-res i{font-style:normal;opacity:.8;font-size:10px}
+.dock-res .dg{color:var(--gold)}.dock-res .de{color:var(--edi)}.dock-res .df{color:#bfe9ff}
+.dock-body{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(288px,1fr);gap:14px;align-items:start}
+.dock-main{display:flex;flex-direction:column;gap:8px;min-width:0}
+.bp-wrap{position:relative;border:1px solid rgba(120,214,238,.32);background:#04101a;overflow:hidden}
+.bp-wrap:before,.bp-wrap:after{content:"";position:absolute;width:10px;height:10px;border:2px solid rgba(150,230,250,.65);pointer-events:none}
+.bp-wrap:before{left:-1px;top:-1px;border-right:none;border-bottom:none}
+.bp-wrap:after{right:-1px;bottom:-1px;border-left:none;border-top:none}
+.bp-wrap canvas{display:block;width:100%;height:auto;image-rendering:pixelated;touch-action:manipulation}
+.bp-scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px)}
+.slot-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:6px}
+.slot{
+  text-align:left;padding:6px 8px;border:1px solid rgba(120,214,238,.20);
+  background:linear-gradient(180deg,rgba(12,38,52,.9),rgba(4,16,24,.9));color:#cfeaf8;
+  display:flex;flex-direction:column;gap:1px;transition:.12s;min-height:52px;
+}
+.slot:hover{border-color:rgba(150,230,250,.6);background:linear-gradient(180deg,rgba(24,74,96,.95),rgba(8,30,42,.95))}
+.slot.sel{border-color:rgba(150,240,255,.85);box-shadow:inset 0 0 0 1px rgba(120,220,255,.35),0 0 14px rgba(50,180,240,.18);background:linear-gradient(180deg,rgba(28,100,130,.92),rgba(8,40,58,.92))}
+.slot .scode{font-family:var(--mono);font-size:9px;letter-spacing:1px;color:#6fb2d0;display:flex;justify-content:space-between}
+.slot .scode i{font-style:normal;color:var(--cyan)}
+.slot .sname{font-size:12px;font-weight:700;color:#eafbff}
+.slot .sfx{font-size:8.5px;color:#7ba4bd;line-height:1.3}
+.slot.ai .scode i{color:var(--edi)}
+.slot.ai.hint{border-color:rgba(142,240,192,.6)}
+.pstat{display:grid;grid-template-columns:repeat(4,1fr);gap:3px 10px;font-size:10.5px;color:#8fb6ca;padding:7px 9px;border:1px solid rgba(120,214,238,.16);background:rgba(6,22,34,.7)}
+.pstat b{color:#e0f6ff;font-weight:600;float:right;font-family:var(--mono)}
+.pstat .full{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px;border-top:1px solid rgba(120,214,238,.16);padding-top:4px;margin-top:2px}
+.pstat .full b{color:var(--cyan)}
+.pstat .full:last-child b{color:var(--gold)}
+.dock-side{display:flex;flex-direction:column;gap:8px;min-width:0}
+.dock-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.dtab{padding:7px 4px;font-size:11.5px;letter-spacing:.5px;border:1px solid rgba(120,214,238,.2);background:rgba(8,28,45,.8);color:#9fc8dc}
+.dtab:hover{border-color:rgba(150,230,250,.5);color:#e6fbff}
+.dtab.sel{background:linear-gradient(180deg,rgba(28,96,126,.92),rgba(8,40,58,.92));border-color:rgba(150,240,255,.7);color:#f2feff;font-weight:700}
+.dock-list{display:grid;grid-template-columns:1fr;gap:5px;max-height:296px;overflow:auto;padding-right:2px}
+.dock-list::-webkit-scrollbar{width:6px}
+.dock-list::-webkit-scrollbar-thumb{background:rgba(99,216,255,.25)}
+.opt .ometa{font-size:8.5px;color:#5f93ad;margin-top:3px;font-family:var(--mono);letter-spacing:.2px}
+.mount-note{font-size:10px;line-height:1.55;color:#8fb6ca;background:rgba(255,255,255,.025);border-left:2px solid rgba(120,214,238,.5);padding:7px 9px}
+.mount-note b{color:#dff4ff}
+.mount-note span{color:#7ba4bd}
+.dock-actions{display:flex;flex-direction:column;gap:6px;margin-top:2px}
+.dock-actions .btn{width:100%}
+.dock-foot{font-size:9.5px;color:#5f93ad;line-height:1.6;margin-top:10px;border-top:1px solid rgba(120,214,238,.16);padding-top:8px}
+.dock-mobile-bar{display:none}
 .dock-col h4{margin:0 0 7px;font-size:10px;letter-spacing:2.5px;color:#5b96b4;font-weight:600;display:flex;justify-content:space-between}
 .dock-col h4 span{color:#3f6b82;letter-spacing:0}
 .opt{
@@ -247,23 +297,10 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 .opt .on{font-size:11.5px;font-weight:600;color:#e2f8ff}
 .opt .oc{font-size:9.5px;color:var(--gold);white-space:nowrap}
 .opt .od{font-size:9.5px;color:#7ba4bd;margin-top:2px;line-height:1.45}
-.preview{
-  border-radius:10px;border:1px solid var(--line);background:radial-gradient(circle at 50% 40%,rgba(20,70,100,.55),rgba(2,10,18,.95) 75%);
-  padding:6px;position:relative;overflow:hidden;
-}
-.preview canvas{width:100%;height:150px;display:block}
-.preview .scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.028) 0 1px,transparent 1px 3px);pointer-events:none}
-.pstat{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;margin-top:10px;font-size:10.5px;color:#8fb6ca}
-.pstat b{color:#e0f6ff;font-weight:600;float:right}
-.pstat .full{grid-column:1/-1;display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:5px;margin-top:3px}
-.pstat .full b{color:var(--gold)}
-.dock-actions{display:flex;flex-direction:column;gap:7px;margin-top:12px}
-.dock-actions .btn{width:100%}
 .queue-list{font-size:10px;color:#9cc4d8;margin-top:6px;display:flex;flex-direction:column;gap:3px;max-height:88px;overflow:auto}
 .queue-list div{display:flex;justify-content:space-between;gap:8px}
 .queue-list b{color:#d9f2ff;font-weight:600}
 .cost-warn{color:var(--red);font-size:10px;min-height:14px;line-height:1.4}
-.dock-mobile-bar{display:none}
 
 /* result */
 .result-icon{font-size:44px;text-align:center;margin:4px 0 2px}
@@ -309,6 +346,8 @@ button{font-family:inherit;color:inherit;cursor:pointer}
   .dock-grid{grid-template-columns:1fr 1fr;gap:10px}
   .dock-grid .dock-col:nth-child(3){grid-column:1/2}
   .dock-grid .dock-col:nth-child(4){grid-column:2/3;grid-row:1/3}
+  .dock-body{grid-template-columns:1fr;gap:10px}
+  .dock-list{max-height:none;overflow:visible;grid-template-columns:1fr 1fr}
   .help-grid{grid-template-columns:1fr}
 }
 @media (max-width:760px){
@@ -356,7 +395,7 @@ button{font-family:inherit;color:inherit;cursor:pointer}
   .dock-mobile-bar .cost{flex:1;min-width:0;font-size:10px;color:#9cc4d8;line-height:1.3}
   .dock-mobile-bar .cost b{display:block;color:var(--gold);font-size:13px;letter-spacing:.3px}
   .dock-mobile-bar .btn{padding:8px 12px;min-height:40px;font-size:11.5px}
-  .sheet.has-bar{padding-bottom:88px}
+  .sheet.has-bar{padding-bottom:76px}
   .sheet{padding:16px 14px;border-radius:12px;max-height:94vh}
   .sheet{padding:16px 14px;border-radius:12px;max-height:94vh}
   .sheet h2{font-size:16px}
@@ -366,6 +405,37 @@ button{font-family:inherit;color:inherit;cursor:pointer}
   .dock-grid{grid-template-columns:1fr;gap:10px}
   .dock-grid .dock-col:nth-child(3),.dock-grid .dock-col:nth-child(4){grid-column:auto;grid-row:auto}
   .preview canvas{height:118px}
+  .sheet.dock-sheet{padding:10px 10px 8px}
+  .dock-top{gap:6px;margin-bottom:6px;align-items:center}
+  .dock-top h2{font-size:14px;letter-spacing:.5px}
+  .dock-top .kicker{display:none}
+  .dock-res{gap:3px}
+  .dock-res span{padding:2px 5px;font-size:9.5px;gap:3px}
+  .dock-body{gap:6px}
+  .dock-main{gap:5px}
+  .slot-row{grid-template-columns:repeat(4,1fr);gap:3px}
+  .slot{padding:4px 3px;min-height:0;gap:1px;align-items:center;text-align:center}
+  .slot .sname{font-size:10px}
+  .slot .sfx{display:none}
+  .slot .scode{font-size:7.5px;justify-content:center;gap:2px}
+  .pstat{grid-template-columns:repeat(4,1fr);gap:1px 6px;font-size:9px;padding:4px 6px}
+  .pstat .full{font-size:9px;padding-top:3px;margin-top:1px}
+  .pstat-opt{display:none}
+  .dock-list{grid-template-columns:1fr 1fr;max-height:none;overflow:visible;gap:3px}
+  .opt{padding:4px 6px}
+  .opt .on{font-size:10px}
+  .opt .oc{font-size:8.5px}
+  .opt .od{display:none}
+  .opt .ometa{font-size:7.5px;margin-top:1px;line-height:1.3}
+  .mount-note{display:none}
+  .dock-tabs{gap:3px}
+  .dtab{padding:5px 2px;font-size:10px}
+  .dock-actions{margin-top:0;gap:4px}
+  .dock-actions .btn{min-height:34px;padding:4px 8px;font-size:11px}
+  .dock-actions .btn.ghost{display:none}
+  .cost-warn{min-height:0;font-size:9px}
+  .queue-list{display:none}
+  .dock-foot{display:none}
   .title-logo{font-size:clamp(38px,13vw,64px)}
   .title-menu{max-width:100%}
 }
@@ -684,7 +754,7 @@ const G = {
   },
   objectives: [],
   selected: [],
-  design: { hull: 'sub', weapon: 'light', chip: 'assault' },
+  design: { hull: 'sub', weapon: 'light', chip: 'assault', mount: 'bow' },
   cam: { x: 900, y: 1400, zoom: 0.95, tx: 900, ty: 1400, tzoom: 0.95 },
   mouse: { x: 0, y: 0, wx: 0, wy: 0, inside: false },
   keys: {},
@@ -833,6 +903,74 @@ const HULLS = {
     desc: '에딜륨 화물창을 갖춘 민간 선체. 대도시에서 사서 개척도시에 팔면 골드가 된다.'
   }
 };
+
+/* ------------------------------------------------------------
+   Hardpoint mounts (FTL-style weapon slots on the hull)
+   Each hull exposes 2–3 hardpoints; the chosen mount changes
+   where the weapon part is drawn, where shots leave the hull,
+   and how the weapon performs.
+   ------------------------------------------------------------ */
+const MOUNTS = {
+  bow: {
+    key: 'bow', name: '선수 집중 포좌', en: 'BOW FOCUS MOUNT', short: '선수', code: 'P1',
+    dmg: 1.10, range: 1.10, cd: 1.0, hp: 1.0, spd: 1.0,
+    fx: '사거리 +10% · 공격력 +10%',
+    tagline: '전방 집중 포좌',
+    desc: '선체 앞머리에 포신을 고정한다. 모든 화력이 정면으로 모여 사거리와 위력이 오르고, 발사구도 뱃머리에서 빛난다.'
+  },
+  turret: {
+    key: 'turret', name: '중앙 회전 포탑', en: 'CENTRAL TURRET', short: '포탑', code: 'P2',
+    dmg: 1.0, range: 1.0, cd: 0.87, hp: 1.0, spd: 1.0,
+    fx: '사격 속도 +15% · 전방위 조준',
+    tagline: '상단 회전 포탑',
+    desc: '선체 상부에 회전 포탑을 얹는다. 선체가 어느 쪽을 향하든 포구가 목표를 따라 돌며 연사 속도가 오른다.'
+  },
+  stern: {
+    key: 'stern', name: '선미 포좌', en: 'STERN MOUNT', short: '선미', code: 'P3',
+    dmg: 0.95, range: 1.0, cd: 0.94, hp: 1.05, spd: 1.06,
+    fx: '연사 +6% · 내구도 +5% · 속도 +6%',
+    tagline: '후방 포좌 · 추진 보강',
+    desc: '후방 포좌와 추진 라인을 함께 묶는다. 이동하며 쏘기에 안정적이고 선체가 조금 빨라진다.'
+  },
+  broadside: {
+    key: 'broadside', name: '현측 포좌', en: 'BROADSIDE BATTERY', short: '현측', code: 'P3',
+    dmg: 1.0, range: 0.95, cd: 0.90, hp: 1.12, spd: 1.0,
+    fx: '연사 +10% · 내구도 +12% · 사거리 -5%',
+    tagline: '양현 장갑 포좌',
+    desc: '양현에 장갑 포좌를 두른다. 화력이 측면으로 나뉘어 사거리는 조금 줄지만 선체가 단단해지고 연사가 안정된다.'
+  }
+};
+
+/* Slot layout per hull: x along the nose axis (+1 = bow tip),
+   y across the hull (±1 = hull edge), in sprite-radius units. */
+const HULL_MOUNTS = {
+  scout: [
+    { type: 'bow', x: 0.60, y: 0 },
+    { type: 'stern', x: -0.66, y: 0 }
+  ],
+  sub: [
+    { type: 'bow', x: 0.70, y: 0 },
+    { type: 'turret', x: 0.06, y: -0.30 },
+    { type: 'stern', x: -0.70, y: 0 }
+  ],
+  destroyer: [
+    { type: 'bow', x: 0.72, y: 0 },
+    { type: 'turret', x: -0.06, y: -0.30 },
+    { type: 'broadside', x: 0.16, y: 0.38 }
+  ],
+  freighter: [
+    { type: 'bow', x: 0.62, y: 0 },
+    { type: 'stern', x: -0.68, y: 0 }
+  ]
+};
+
+function hullMounts(hullKey) { return HULL_MOUNTS[hullKey] || HULL_MOUNTS.sub; }
+function defaultMount(hullKey) { const a = hullMounts(hullKey); return a.length ? a[0].type : 'bow'; }
+function mountSlot(design) {
+  const list = hullMounts(design.hull);
+  return list.find(m => m.type === design.mount) || list[0] || { type: 'bow', x: 0.6, y: 0 };
+}
+function mountSpec(design) { return MOUNTS[mountSlot(design).type] || MOUNTS.bow; }
 
 const WEAPONS = {
   heavy: {
@@ -1464,20 +1602,45 @@ class GameMap {
    Part 4. Entities — units, motherships, projectiles, effects
    ============================================================ */
 
+function hullDims(hullKey) {
+  const hull = HULLS[hullKey] || HULLS.sub;
+  const meta = (typeof SPR !== 'undefined') ? SPR[shipSprite(hullKey, 'earthian')] : null;
+  return {
+    hw: (meta ? meta.w : hull.radius * 4) / 2,
+    hh: (meta ? meta.h : hull.radius * 2) / 2
+  };
+}
+
+/* Local (hull-space, sprite pixel) position of a mount anchor. */
+function mountAnchor(hullKey, mountKey) {
+  const dims = hullDims(hullKey);
+  const list = hullMounts(hullKey);
+  const m = list.find(s => s.type === mountKey) || list[0] || { x: 0.6, y: 0 };
+  return { x: m.x * dims.hw, y: m.y * dims.hh };
+}
+
 function designStats(design, faction) {
   const h = HULLS[design.hull] || HULLS.sub;
   const w = WEAPONS[design.weapon] || WEAPONS.none;
+  const ms = mountSpec(design);
   let edi = h.costE + w.costE;
   if (faction === 'atlantean') edi = Math.round(edi * 0.8);
+  const armed = !!w.dmg;
+  const cd = (w.cd || 1) * (armed ? ms.cd : 1);
   return {
     gold: h.costG + w.costG,
     edi: edi,
     time: h.buildTime + w.buildTime,
-    hp: h.hp,
-    speed: h.speed,
-    dmg: w.dmg || 0,
-    range: w.range || 0,
-    cargo: h.cargo || 0
+    hp: Math.round(h.hp * ms.hp),
+    speed: Math.round(h.speed * ms.spd),
+    dmg: armed ? Math.round(w.dmg * ms.dmg * 10) / 10 : 0,
+    range: w.range ? Math.round(w.range * ms.range) : 0,
+    cd: cd,
+    dps: armed && cd > 0 ? Math.round(w.dmg * ms.dmg / cd * 10) / 10 : 0,
+    cargo: h.cargo || 0,
+    mount: ms.key,
+    mountName: ms.name,
+    mountFx: ms.fx
   };
 }
 
@@ -1550,6 +1713,8 @@ class Unit {
     const hull = HULLS[o.hull] || HULLS.sub;
     const wp = WEAPONS[o.weapon] || WEAPONS.none;
     const faction = o.faction || 'earthian';
+    const slot = mountSlot({ hull: hull.key, mount: o.mount });
+    const ms = MOUNTS[slot.type] || MOUNTS.bow;
     this.id = ENT_ID++;
     this.kind = 'unit';
     this.faction = faction;
@@ -1557,25 +1722,29 @@ class Unit {
     this.hullKey = hull.key;
     this.weaponKey = wp.key;
     this.chip = o.chip || 'assault';
+    this.mountKey = ms.key;
+    this.mountName = ms.name;
     this.tag = o.tag || '';
     this.name = unitDisplayName(this);
     this.x = o.x || 0;
     this.y = o.y || 0;
     this.angle = o.angle !== undefined ? o.angle : rand(0, TAU);
-    this.maxHp = hull.hp * (o.hpMul || 1);
+    this.maxHp = hull.hp * ms.hp * (o.hpMul || 1);
     this.hp = this.maxHp;
-    this.speed = hull.speed;
+    this.speed = hull.speed * ms.spd;
     this.radius = hull.radius;
     this.armor = hull.armor;
     this.cargoMax = hull.cargo || 0;
     this.cargo = 0;
     this.cargoCost = 0;
     this.lastBuyCity = null;
-    this.dmg = wp.dmg || 0;
+    this.dmg = (wp.dmg || 0) * ms.dmg;
     this.healRate = wp.heal || 0;
-    this.range = wp.range || 0;
-    this.cdMax = wp.cd || 1;
+    this.range = (wp.range || 0) * ms.range;
+    this.cdMax = (wp.cd || 1) * (wp.dmg ? ms.cd : 1);
     this.cd = rand(0.1, this.cdMax);
+    this.turretAngle = this.angle;
+    this.mountFlash = 0;
     this.projSpeed = wp.projSpeed || 0;
     this.splash = wp.splash || 0;
     this.weaponColor = (wp.color && wp.color[faction === 'pirate' ? 'earthian' : faction]) || '#9ff0ff';
@@ -1904,8 +2073,15 @@ class Unit {
       ty += (target.vy || 0) * tt;
     }
     const ang = Math.atan2(ty - this.y, tx - this.x);
-    const ox = this.x + Math.cos(ang) * (this.radius + 4);
-    const oy = this.y + Math.sin(ang) * (this.radius + 4);
+    const anchor = mountAnchor(this.hullKey, this.mountKey);
+    const ca = Math.cos(this.angle), sa = Math.sin(this.angle);
+    const ax = this.x + ca * anchor.x - sa * anchor.y;
+    const ay = this.y + sa * anchor.x + ca * anchor.y;
+    const muzzleDir = this.mountKey === 'turret' ? this.turretAngle : ang;
+    const mx = ax + Math.cos(muzzleDir) * 5;
+    const my = ay + Math.sin(muzzleDir) * 5;
+    if (this.mountKey === 'turret') this.turretAngle = angleLerp(this.turretAngle, ang, 0.6);
+    const ox = mx, oy = my;
     G.projectiles.push(new Projectile({
       x: ox, y: oy, target: target, faction: this.faction, owner: this.owner,
       speed: this.projSpeed, dmg: this.dmg, splash: this.splash, kind: this.projType,
@@ -1914,6 +2090,7 @@ class Unit {
     if (this.owner === 'player' && Math.random() < 0.35) Sfx.fire(this.projType);
     // muzzle flash
     spawnParticles(ox, oy, 2, this.weaponColor, 'spark', 60);
+    this.mountFlash = 0.12;
     this.angle = angleLerp(this.angle, ang, 0.35);
   }
 
@@ -1925,6 +2102,15 @@ class Unit {
     this.repathTimer -= dt;
     this.tradeWait -= dt;
     this.hitFlash = Math.max(0, this.hitFlash - dt);
+    this.mountFlash = Math.max(0, this.mountFlash - dt);
+    if (this.mountKey === 'turret') {
+      if (this.target && !this.target.dead) {
+        const ta = Math.atan2(this.target.y - this.y, this.target.x - this.x);
+        this.turretAngle = angleLerp(this.turretAngle, ta, 4 * dt);
+      } else {
+        this.turretAngle = angleLerp(this.turretAngle, this.angle, 2 * dt);
+      }
+    }
     this.spawnGlow = Math.max(0, this.spawnGlow - dt * 2);
     this.thrust = Math.max(0, this.thrust - dt * 3);
 
@@ -2348,7 +2534,7 @@ class Mothership {
     const u = new Unit({
       faction: this.owner === 'player' ? G.faction : (this.owner === 'enemy' ? ownerFaction('enemy') : 'pirate'),
       owner: this.owner, hull: design.hull, weapon: design.weapon, chip: design.chip,
-      x: p.x, y: p.y, tag: this.tag
+      mount: design.mount, x: p.x, y: p.y, tag: this.tag
     });
     if (this.owner === 'pirate') u.hpMul = 0.85;
     G.units.push(u);
@@ -2730,6 +2916,105 @@ function drawShipSprite(g, hullKey, faction, x, y, angle, scale, alpha) {
   return false;
 }
 
+/* ------------------------------------------------------------------
+   Hardpoint weapon rig, drawn in hull-local sprite pixels.
+   The caller has already translated/rotated/scaled the context, so
+   anchor coordinates here match the hull sprite one-to-one.
+   ------------------------------------------------------------------ */
+function drawMountRig(g, o) {
+  const weaponKey = o.weaponKey;
+  if (!weaponKey || weaponKey === 'none') return;
+  const hullKey = o.hullKey || 'sub';
+  const mountKey = o.mountKey || 'bow';
+  const color = o.color || '#9ff0ff';
+  const flash = (o.flash || 0) > 0;
+  const a = mountAnchor(hullKey, mountKey);
+  const dims = hullDims(hullKey);
+  const L = dims.hw * 2, Hh = dims.hh * 2;
+  // part sizes scale with the hull so every ship keeps the same silhouette ratio
+  const bl = Math.max(3, Math.round(L * 0.10));          // barrel length
+  const bw = Math.max(1, Math.round(Hh * 0.07));          // barrel thickness
+  const gl = Math.max(4, Math.round(L * 0.11));           // gun housing length
+  const gh = Math.max(4, Math.round(Hh * 0.30));          // gun housing height
+
+  const R = (x, y, w, h, fill) => {
+    g.fillStyle = fill;
+    g.fillRect(Math.round(x), Math.round(y), Math.max(1, Math.round(w)), Math.max(1, Math.round(h)));
+  };
+  const tube = (x, y, len, h) => {
+    R(x - 1, y - 1, len + 2, h + 2, 'rgba(4,14,20,0.96)');
+    R(x, y, len, h, color);
+    R(x + len - 1, y, 1, h, 'rgba(255,255,255,0.9)');
+    if (flash) R(x + len, y - 1, 4, h + 2, '#ffffff');
+  };
+  const housing = (len, h) => {
+    R(-len / 2, -h / 2, len, h, 'rgba(5,18,26,0.94)');
+    R(-len / 2 + 1, -h / 2 + 1, len - 2, h - 2, hexA(color, 0.20));
+    R(-len / 2, -h / 2, len, 1, hexA(color, 0.85));
+    R(-len / 2, h / 2 - 1, len, 1, hexA(color, 0.4));
+  };
+
+  g.save();
+  if (mountKey === 'turret') {
+    g.translate(a.x, a.y);
+    g.rotate(o.turretRel || 0);
+    const s = Math.max(4, Math.round(Hh * 0.34));
+    R(-s / 2, -s / 2, s, s, 'rgba(5,18,26,0.95)');
+    R(-s / 2 + 1, -s / 2 + 1, s - 2, s - 2, hexA(color, 0.22));
+    R(-s / 2, -s / 2, s, 1, hexA(color, 0.9));
+    R(-s / 2, s / 2 - 1, s, 1, hexA(color, 0.4));
+    R(-1, -1, 2, 2, 'rgba(240,255,255,0.95)');
+    const y0 = Math.round(-gh / 4);
+    if (weaponKey === 'heavy') { tube(s / 2 + 1, y0 - bw, bl, bw); tube(s / 2 + 1, y0 + 1, bl, bw); }
+    else if (weaponKey === 'light') { tube(s / 2 + 1, -1, Math.max(3, bl - 1), bw); }
+    else if (weaponKey === 'support') {
+      tube(s / 2 + 1, -gh / 3, Math.max(2, bl - 2), 1);
+      tube(s / 2 + 1, gh / 3 - 1, Math.max(2, bl - 2), 1);
+      R(s / 2 + bl - 2, -gh / 3, 2, Math.max(3, gh * 0.66), 'rgba(216,255,240,0.9)');
+    }
+  } else if (mountKey === 'bow') {
+    g.translate(a.x, a.y);
+    housing(gl, gh);
+    const y0 = Math.round(-gh / 4);
+    if (weaponKey === 'heavy') { tube(gl / 2, y0 - bw, bl, bw); tube(gl / 2, y0 + 1, bl, bw); }
+    else if (weaponKey === 'light') { tube(gl / 2, -1, Math.max(3, bl - 1), bw); }
+    else if (weaponKey === 'support') {
+      tube(gl / 2, -gh / 3, Math.max(2, bl - 2), 1);
+      tube(gl / 2, gh / 3 - 1, Math.max(2, bl - 2), 1);
+      R(gl / 2 + bl - 2, -gh / 3, 2, Math.max(3, gh * 0.66), 'rgba(216,255,240,0.9)');
+    }
+  } else if (mountKey === 'stern') {
+    g.translate(a.x, a.y);
+    g.rotate(Math.PI);
+    housing(gl, gh);
+    const y0 = Math.round(-gh / 4);
+    const sl = Math.max(3, bl - 1);
+    if (weaponKey === 'heavy') { tube(gl / 2, y0 - bw, sl, bw); tube(gl / 2, y0 + 1, sl, bw); }
+    else if (weaponKey === 'light') { tube(gl / 2, -1, sl - 1, bw); }
+    else if (weaponKey === 'support') { tube(gl / 2, -gh / 3, sl - 2, 1); tube(gl / 2, gh / 3 - 1, sl - 2, 1); }
+  } else if (mountKey === 'broadside') {
+    const off = Math.max(4, Math.abs(a.y));
+    for (const side of [-1, 1]) {
+      g.save();
+      g.translate(0, side * off);
+      g.rotate(side > 0 ? Math.PI / 2 : -Math.PI / 2);
+      const hl = Math.max(4, Math.round(gl * 0.8));
+      const hh2 = Math.max(3, Math.round(gh * 0.65));
+      R(-hl / 2, -hh2 / 2, hl, hh2, 'rgba(5,18,26,0.94)');
+      R(-hl / 2 + 1, -hh2 / 2 + 1, hl - 2, hh2 - 2, hexA(color, 0.20));
+      R(-hl / 2, -hh2 / 2, hl, 1, hexA(color, 0.85));
+      R(-1, -1, 2, 2, 'rgba(240,255,255,0.85)');
+      const sl = Math.max(2, bl - 3);
+      if (weaponKey === 'heavy') { tube(hl / 2, -bw, sl, 1); tube(hl / 2, bw, sl, 1); }
+      else if (weaponKey === 'light') { tube(hl / 2, 0, sl - 1, 1); }
+      else if (weaponKey === 'support') { tube(hl / 2, -bw, sl - 2, 1); tube(hl / 2, bw, sl - 2, 1); }
+      g.restore();
+    }
+  }
+  g.restore();
+}
+
+/* ------------------------------------------------------------------ world decals */
 function rockName(seed) {
   const r = hash2(seed | 0, (seed * 7) | 0);
   if (r < 0.18) return 'rockg' + (seed % 5);
@@ -3675,26 +3960,17 @@ function drawUnit(u, t) {
     CX.restore();
   }
 
-  // weapon mounts (rotating with the hull)
+  // weapon mounts — positioned and shaped by the chosen hardpoint
   if (u.weaponKey !== 'none') {
     CX.save();
     CX.rotate(u.angle);
-    if (u.weaponKey === 'heavy') {
-      CX.fillStyle = u.weaponColor;
-      CX.fillRect(r * 0.05, -r * 0.52, r * 0.34, 2);
-      CX.fillRect(r * 0.05, r * 0.52 - 2, r * 0.34, 2);
-      CX.fillStyle = 'rgba(255,255,255,0.85)';
-      CX.fillRect(r * 0.36, -r * 0.52, 1, 2);
-      CX.fillRect(r * 0.36, r * 0.52 - 2, 1, 2);
-    } else if (u.weaponKey === 'light') {
-      CX.fillStyle = 'rgba(4,14,20,0.9)';
-      CX.fillRect(r * 0.12, -r * 0.14, r * 0.22, 3);
-      CX.fillStyle = u.weaponColor;
-      CX.fillRect(r * 0.30, -r * 0.14, 2, 3);
-    } else if (u.weaponKey === 'support') {
-      CX.fillStyle = 'rgba(120,255,200,0.9)';
-      CX.fillRect(r * 0.10, -1, r * 0.18, 2);
-    }
+    drawMountRig(CX, {
+      hullKey: u.hullKey, mountKey: u.mountKey, weaponKey: u.weaponKey,
+      color: u.weaponColor,
+      style: (u.faction === 'atlantean' && u.owner !== 'pirate') ? 'bio' : 'mech',
+      turretRel: u.mountKey === 'turret' ? (u.turretAngle - u.angle) : 0,
+      flash: u.mountFlash
+    });
     CX.restore();
   }
 
@@ -4093,6 +4369,10 @@ function setupUI() {
   document.addEventListener('keydown', onKeyDown);
   document.addEventListener('keyup', onKeyUp);
 
+  UI.modal.addEventListener('pointerdown', onDockPointerDown);
+  UI.modal.addEventListener('pointermove', onDockPointerMove);
+  UI.modal.addEventListener('pointerleave', onDockPointerLeave);
+
   CV.addEventListener('pointerdown', onCanvasDown);
   CV.addEventListener('pointermove', onCanvasMove);
   CV.addEventListener('pointerup', onCanvasUp);
@@ -4403,7 +4683,7 @@ function showHelp(from) {
       <h2 style="font-size:14px">심해 지휘 요령</h2>
       <ul class="tips">
         <li><b>모함</b>을 선택하고 빈 해역을 클릭하면 본진을 직접 옮길 수 있습니다. 도크는 모함에서만 열립니다.</li>
-        <li><b>도크(B)</b>에서 선체·무장·AI 칩을 조합해 생산하세요. 수송선에는 ‘교역 자동화’ 칩이 유용합니다.</li>
+        <li><b>도크(B)</b>에서 선체·무장·AI 칩을 조합해 생산하세요. 설계도에서 <b>하드포인트(선수·포탑·선미·현측)</b>를 눌러 무장 위치를 고르면 외형·발사구·성능이 바뀝니다. 수송선에는 ‘교역 자동화’ 칩이 유용합니다.</li>
         <li><b>수송선</b>을 선택하고 도시를 클릭하면 접안해 에딜륨을 사고팝니다. ‘자동 교역’을 켜면 최저가 도시와 최고가 도시를 스스로 오갑니다.</li>
         <li><b>호위형</b> 유닛은 모함을 지키며 교전하고, <b>공격형</b> 유닛은 탐색 범위의 적을 선제 공격합니다.</li>
         <li>적 모함 격침이 승리 조건입니다. 아군 모함이 파괴되면 패배합니다. 해적은 양쪽 모두를 노립니다.</li>
@@ -4463,185 +4743,6 @@ function showResult(win) {
       </div>
     </div>
   </div>`);
-}
-
-/* ------------------------------ dock ------------------------------ */
-function dockHTML() {
-  const faction = G.faction;
-  const st = designStats(G.design, faction);
-  const hullOpts = Object.values(HULLS).map(h => `
-    <button class="opt ${G.design.hull === h.key ? 'sel' : ''}" data-act="part" data-slot="hull" data-val="${h.key}">
-      <div class="ot"><span class="on">${h.name}</span><span class="oc">${h.costG}G · ${faction === 'atlantean' ? Math.round(h.costE * 0.8) : h.costE}E</span></div>
-      <div class="od">${h.desc}</div>
-    </button>`).join('');
-  const weaponOpts = ['heavy', 'light', 'support', 'none'].map(k => {
-    const w = WEAPONS[k];
-    const nm = w.names[faction] || w.names.earthian;
-    const dsc = w.descs[faction] || w.descs.earthian;
-    return `
-    <button class="opt ${G.design.weapon === k ? 'sel' : ''}" data-act="part" data-slot="weapon" data-val="${k}">
-      <div class="ot"><span class="on">${nm}</span><span class="oc">${w.costG}G · ${faction === 'atlantean' ? Math.round(w.costE * 0.8) : w.costE}E</span></div>
-      <div class="od">${dsc}</div>
-    </button>`;
-  }).join('');
-  const chipOpts = Object.values(CHIPS).map(c => `
-    <button class="opt ${G.design.chip === c.key ? 'sel' : ''}" data-act="part" data-slot="chip" data-val="${c.key}">
-      <div class="ot"><span class="on">${c.icon} ${c.name}</span><span class="oc">무료</span></div>
-      <div class="od">${c.desc}</div>
-    </button>`).join('');
-
-  const canGold = G.gold >= st.gold;
-  const canEdi = G.edilium >= st.edi;
-  const queue = G.player ? G.player.queue : [];
-  const cur = G.player ? G.player.current : null;
-  const qhtml = (cur ? `<div><span>생산 중 — ${HULLS[cur.design.hull].short}</span><b>${Math.floor(cur.t / cur.time * 100)}%</b></div>` : '') +
-    queue.map(q => `<div><span>대기 — ${HULLS[q.design.hull].short} · ${WEAPONS[q.design.weapon].names[faction] || ''}</span><b>${q.time.toFixed(1)}s</b></div>`).join('') || '';
-
-  return `
-  <div class="backdrop">
-    <div class="sheet wide has-bar">
-      <div class="kicker">MOBILE CITY DOCK · ${FACTIONS[faction].ship}</div>
-      <h2>유닛 설계 · 파츠 조합</h2>
-      <p class="sub">선체 · 무장 · AI 칩을 조합해 나만의 유닛을 설계합니다. 생산은 모함 도크에서 진행되며, 게임은 계속 흐릅니다.</p>
-      <div class="dock-grid">
-        <div class="dock-col">
-          <h4>선체 <span>HULL</span></h4>
-          ${hullOpts}
-        </div>
-        <div class="dock-col">
-          <h4>무장 <span>WEAPON</span></h4>
-          ${weaponOpts}
-        </div>
-        <div class="dock-col">
-          <h4>AI 칩 <span>AI CHIP</span></h4>
-          ${chipOpts}
-        </div>
-        <div class="dock-col">
-          <div class="preview"><canvas id="design-preview" width="300" height="150"></canvas><div class="scan"></div></div>
-          <div class="pstat">
-            <div>내구도 <b>${st.hp}</b></div>
-            <div>속도 <b>${st.speed}</b></div>
-            <div>공격력 <b>${st.dmg || '—'}</b></div>
-            <div>사거리 <b>${st.range || '—'}</b></div>
-            <div>화물 <b>${st.cargo || '—'}</b></div>
-            <div>생산 <b>${st.time.toFixed(1)}s</b></div>
-            <div class="full"><span>총 비용</span><b style="color:${canGold && canEdi ? '#ffd166' : '#ff8a8a'}">${st.gold}G · ${st.edi}E</b></div>
-          </div>
-          <div class="dock-actions">
-            <div class="cost-warn" id="dock-warn">${G.dockWarn || ''}</div>
-            <button class="btn pri" data-act="build" ${canGold && canEdi ? '' : 'disabled'}>생산 — ${HULLS[G.design.hull].short}</button>
-            <button class="btn ghost" data-act="dock-close">닫기</button>
-          </div>
-          <div class="queue-list" id="dock-queue">${qhtml}</div>
-        </div>
-      </div>
-      <hr>
-      <div style="font-size:10.5px;color:#7ba4bd;line-height:1.7">
-        현재 자원 — 골드 <b style="color:#ffd166">${fmt(G.gold)}</b> · 에딜륨 <b style="color:#8ef0c0">${fmt(G.edilium)}</b> · 함대 ${G.units.filter(u => u.owner === 'player' && !u.dead).length}/${DESIGN_LIMITS.maxFleet}<br>
-        수송선(화물 45)은 대도시에서 에딜륨을 사서 개척도시에 팔면 큰 차익을 냅니다. 진영 보너스: ${FACTIONS[faction].perk}
-      </div>
-      <div class="dock-mobile-bar">
-        <div class="cost"><b>${st.gold}G · ${st.edi}E</b>${HULLS[G.design.hull].short} 생산</div>
-        <button class="btn pri" data-act="build" ${canGold && canEdi ? '' : 'disabled'}>생산</button>
-        <button class="btn ghost" data-act="dock-close">닫기</button>
-      </div>
-    </div>
-  </div>`;
-}
-
-function openDock() {
-  if (!G.player || G.player.dead || G.screen !== 'playing') return;
-  G.buildOpen = true;
-  G.dockWarn = '';
-  showModal(dockHTML());
-  paintDesignPreview();
-}
-function refreshDock() {
-  if (!G.buildOpen) return;
-  const sheet = UI.modal.querySelector('.sheet');
-  const sc = sheet ? sheet.scrollTop : 0;
-  UI.modal.innerHTML = dockHTML();
-  const sheet2 = UI.modal.querySelector('.sheet');
-  if (sheet2) sheet2.scrollTop = sc;
-  paintDesignPreview();
-}
-function closeDock() {
-  G.buildOpen = false;
-  closeModal();
-}
-
-function paintDesignPreview() {
-  const cv = document.getElementById('design-preview');
-  if (!cv) return;
-  paintCraftPreview(cv, G.design, G.faction);
-}
-
-function paintCraftPreview(cv, design, faction) {
-  const g = cv.getContext('2d');
-  const w = cv.width, h = cv.height;
-  g.clearRect(0, 0, w, h);
-  // backdrop rings
-  g.save();
-  g.strokeStyle = 'rgba(110,220,255,0.16)';
-  g.lineWidth = 1;
-  for (let i = 1; i <= 4; i++) { g.beginPath(); g.arc(w / 2, h / 2, i * 22, 0, TAU); g.stroke(); }
-  g.strokeStyle = 'rgba(110,220,255,0.09)';
-  g.beginPath(); g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.stroke();
-  g.beginPath(); g.moveTo(w / 2, 0); g.lineTo(w / 2, h); g.stroke();
-  g.restore();
-
-  const col = FACTIONS[faction].color;
-  const style = faction === 'atlantean' ? 'bio' : 'mech';
-  const hull = HULLS[design.hull];
-  const name = shipSprite(design.hull, faction);
-  const meta = SPR[name];
-  const targetW = Math.min(w * 0.66, 196);
-  const sc = meta ? Math.max(1, Math.floor(targetW / meta.w)) : 3;
-  // holographic dock ring
-  g.save();
-  g.strokeStyle = hexA(col, 0.28);
-  g.setLineDash([3, 5]);
-  g.beginPath(); g.ellipse(w / 2, h / 2 + 12, 88, 44, 0, 0, TAU); g.stroke();
-  g.setLineDash([]);
-  g.restore();
-  g.save();
-  g.translate(w / 2, h / 2 + 2);
-  g.rotate(-0.22);
-  if (!drawSpr(g, name, 0, 0, 0, sc)) {
-    g.scale(3.4, 3.4);
-    if (design.hull === 'freighter') drawFreighterBody(g, style, col, { cargo: 0 }, 0);
-    else if (design.hull === 'destroyer') drawDestroyerBody(g, style, col, { cargo: 0 }, 0);
-    else if (design.hull === 'scout') drawScoutBody(g, style, col, { cargo: 0 }, 0);
-    else drawSubBody(g, style, col, { cargo: 0 }, 0);
-  }
-  // weapon mounts, drawn in the same rotated frame
-  const wkey = design.weapon;
-  const wcol = (WEAPONS[wkey].color && WEAPONS[wkey].color[style === 'bio' ? 'atlantean' : 'earthian']) || '#9ff0ff';
-  const r = (meta ? meta.h : 26) * sc * 0.5;
-  if (wkey === 'heavy') {
-    g.fillStyle = wcol;
-    g.fillRect(r * 0.1, -r * 0.55, Math.max(3, r * 0.3), 2);
-    g.fillRect(r * 0.1, r * 0.55 - 2, Math.max(3, r * 0.3), 2);
-  } else if (wkey === 'light') {
-    g.fillStyle = 'rgba(6,18,26,0.92)';
-    g.fillRect(-2, -2, 5, 5);
-    g.fillStyle = wcol;
-    g.fillRect(2, -1, 3, 2);
-  } else if (wkey === 'support') {
-    g.fillStyle = 'rgba(140,255,205,0.9)';
-    g.fillRect(0, -1, Math.max(4, r * 0.3), 2);
-  }
-  g.restore();
-
-  g.save();
-  g.font = '600 11px "Apple SD Gothic Neo","Malgun Gothic",sans-serif';
-  g.textAlign = 'center';
-  g.fillStyle = 'rgba(220,245,255,0.85)';
-  g.fillText(hull.name, w / 2, h - 20);
-  g.fillStyle = hexA(col, 0.8);
-  g.font = '400 9px "Apple SD Gothic Neo","Malgun Gothic",sans-serif';
-  g.fillText((WEAPONS[design.weapon].names[faction] || '') + ' · ' + CHIPS[design.chip].name, w / 2, h - 8);
-  g.restore();
 }
 
 
@@ -4781,8 +4882,25 @@ function onActionClick(e) {
       closeDock();
       break;
     case 'part':
-      G.design[btn.dataset.slot] = val;
+      if (btn.dataset.slot === 'hull') {
+        const nh = btn.dataset.val;
+        G.design.hull = nh;
+        if (!hullMounts(nh).some(s => s.type === G.design.mount)) G.design.mount = defaultMount(nh);
+      } else {
+        G.design[btn.dataset.slot] = val;
+      }
       G.dockWarn = '';
+      refreshDock();
+      break;
+    case 'mount':
+      if (hullMounts(G.design.hull).some(s => s.type === val)) {
+        G.design.mount = val;
+        G.dockWarn = '';
+        refreshDock();
+      }
+      break;
+    case 'docktab':
+      G.dockTab = val || 'weapon';
       refreshDock();
       break;
     case 'build':
@@ -4996,8 +5114,8 @@ function renderSelPanel() {
     '<div class="bar-label"><span>내구도</span><b>' + Math.round(e.hp) + ' / ' + Math.round(e.maxHp) + '</b></div>' +
     cargoBar +
     '<div class="sel-stats desk-only">' +
-    (wp.dmg ? '<span>공격력 <b>' + wp.dmg + '</b></span><span>사거리 <b>' + wp.range + '</b></span>' : (wp.heal ? '<span>수리 <b>' + wp.heal + '/s</b></span><span>사거리 <b>' + wp.range + '</b></span>' : '<span>무장 없음</span>')) +
-    '<span>속도 <b>' + e.speed + '</b></span><span>장갑 <b>' + e.armor + '</b></span></div>' +
+    (wp.dmg ? '<span>공격력 <b>' + Math.round(e.dmg * 10) / 10 + '</b></span><span>사거리 <b>' + Math.round(e.range) + '</b></span>' : (wp.heal ? '<span>수리 <b>' + wp.heal + '/s</b></span><span>사거리 <b>' + Math.round(e.range) + '</b></span>' : '<span>무장 없음</span>')) +
+    '<span>속도 <b>' + Math.round(e.speed) + '</b></span><span>장갑 <b>' + e.armor + '</b></span><span>하드포인트 <b>' + (MOUNTS[e.mountKey] ? MOUNTS[e.mountKey].short : '—') + '</b></span></div>' +
     '<div class="sel-sub">' + statusText(e) + '</div>' +
     '</div>';
   paintSelThumb(e);
@@ -5029,17 +5147,12 @@ function paintSelThumb(e) {
     g.translate(w / 2, h / 2);
     g.rotate(-0.2);
     drawSpr(g, name, 0, 0, 0, sc);
-    const r = (meta ? meta.h : 24) * sc * 0.5;
-    if (e.weaponKey === 'light') {
-      g.fillStyle = 'rgba(6,18,26,0.92)'; g.fillRect(-2, -2, 5, 5);
-      g.fillStyle = e.weaponColor; g.fillRect(2, -1, 3, 2);
-    } else if (e.weaponKey === 'heavy') {
-      g.fillStyle = e.weaponColor;
-      g.fillRect(r * 0.1, -r * 0.55, Math.max(3, r * 0.3), 2);
-      g.fillRect(r * 0.1, r * 0.55 - 2, Math.max(3, r * 0.3), 2);
-    } else if (e.weaponKey === 'support') {
-      g.fillStyle = 'rgba(140,255,205,0.9)'; g.fillRect(0, -1, Math.max(4, r * 0.3), 2);
-    }
+    g.scale(sc, sc);
+    drawMountRig(g, {
+      hullKey: e.hullKey, mountKey: e.mountKey, weaponKey: e.weaponKey,
+      color: e.weaponColor, style: e.faction === 'atlantean' && e.owner !== 'pirate' ? 'bio' : 'mech',
+      turretRel: e.mountKey === 'turret' ? (e.turretAngle - e.angle) : 0, flash: 0
+    });
     g.restore();
   }
 }
@@ -5439,6 +5552,668 @@ function updateCameraInput(dt) {
 }
 
 
+/* ===== 07c_dock.js ===== */
+'use strict';
+/* ============================================================
+   Part 7c. Dock — FTL-style hangar: hull blueprint, hardpoint
+   slots, callouts, part lists and build queue.
+   ============================================================ */
+
+const DOCK_BP = { slots: [], hover: null };
+
+function dockSlotList(hullKey) {
+  return hullMounts(hullKey).map((s, i) => {
+    const ms = MOUNTS[s.type] || MOUNTS.bow;
+    return { type: s.type, ms: ms, idx: i };
+  });
+}
+
+function dockSlotRow() {
+  const slots = dockSlotList(G.design.hull);
+  let html = '';
+  for (const s of slots) {
+    const cur = s.type === G.design.mount;
+    html += `<button class="slot ${cur ? 'sel' : ''}" data-act="mount" data-val="${s.type}">
+      <span class="scode">${s.ms.code}${cur ? '<i>◆</i>' : ''}</span>
+      <span class="sname">${s.ms.short}</span>
+      <span class="sfx">${s.ms.fx}</span>
+    </button>`;
+  }
+  const chip = CHIPS[G.design.chip];
+  html += `<button class="slot ai ${G.dockTab === 'chip' ? 'hint' : ''}" data-act="docktab" data-val="chip">
+    <span class="scode">AI<i>◇</i></span>
+    <span class="sname">${chip.name}</span>
+    <span class="sfx">${G.design.hull === 'freighter' ? '수송선 전용 교역 칩' : '보조 인공지능 코어'}</span>
+  </button>`;
+  return html;
+}
+
+function dockPartsHTML() {
+  const faction = G.faction;
+  const tab = G.dockTab || 'hull';
+  if (tab === 'hull') {
+    return Object.values(HULLS).map(h => {
+      const slots = hullMounts(h.key).length;
+      return `<button class="opt ${G.design.hull === h.key ? 'sel' : ''}" data-act="part" data-slot="hull" data-val="${h.key}">
+        <div class="ot"><span class="on">${h.name}</span><span class="oc">${h.costG}G · ${faction === 'atlantean' ? Math.round(h.costE * 0.8) : h.costE}E</span></div>
+        <div class="od">${h.desc}</div>
+        <div class="ometa">하드포인트 ${slots}곳 · 내구도 ${h.hp} · 속도 ${h.speed}</div>
+      </button>`;
+    }).join('');
+  }
+  if (tab === 'weapon') {
+    const ms = mountSpec(G.design);
+    return ['heavy', 'light', 'support', 'none'].map(k => {
+      const w = WEAPONS[k];
+      const nm = w.names[faction] || w.names.earthian;
+      const dsc = w.descs[faction] || w.descs.earthian;
+      const perf = w.dmg
+        ? `${Math.round(w.dmg * ms.dmg * 10) / 10} 피해 · ${Math.round(w.range * ms.range)} 사거리 · ${((w.cd || 1) * ms.cd).toFixed(2)}s`
+        : (w.heal ? `${w.heal}/s 수리 · ${Math.round(w.range * ms.range)} 사거리` : '무장 없음');
+      return `<button class="opt ${G.design.weapon === k ? 'sel' : ''}" data-act="part" data-slot="weapon" data-val="${k}">
+        <div class="ot"><span class="on">${nm}</span><span class="oc">${w.costG}G · ${faction === 'atlantean' ? Math.round(w.costE * 0.8) : w.costE}E</span></div>
+        <div class="od">${dsc}</div>
+        <div class="ometa">${perf} · ${ms.short} 장착</div>
+      </button>`;
+    }).join('');
+  }
+  return Object.values(CHIPS).map(c => `<button class="opt ${G.design.chip === c.key ? 'sel' : ''}" data-act="part" data-slot="chip" data-val="${c.key}">
+      <div class="ot"><span class="on">${c.icon} ${c.name}</span><span class="oc">무료</span></div>
+      <div class="od">${c.desc}</div>
+    </button>`).join('');
+}
+
+function dockHTML() {
+  const faction = G.faction;
+  const fac = FACTIONS[faction];
+  const st = designStats(G.design, faction);
+  const ms = mountSpec(G.design);
+  const hull = HULLS[G.design.hull];
+  const wname = G.design.weapon === 'none' ? '무장 없음' : (WEAPONS[G.design.weapon].names[faction] || '');
+  const canGold = G.gold >= st.gold;
+  const canEdi = G.edilium >= st.edi;
+  if (!G.dockTab) G.dockTab = 'hull';
+  const tabs = [['weapon', '무장'], ['hull', '선체'], ['chip', 'AI 칩']].map(t =>
+    `<button class="dtab ${G.dockTab === t[0] ? 'sel' : ''}" data-act="docktab" data-val="${t[0]}">${t[1]}</button>`).join('');
+
+  const queue = G.player ? G.player.queue : [];
+  const cur = G.player ? G.player.current : null;
+  const qhtml = ((cur ? `<div><span>생산 중 — ${HULLS[cur.design.hull].short}</span><b>${Math.floor(cur.t / cur.time * 100)}%</b></div>` : '') +
+    queue.map(q => `<div><span>대기 — ${HULLS[q.design.hull].short} · ${WEAPONS[q.design.weapon].names[faction] || ''}</span><b>${q.time.toFixed(1)}s</b></div>`).join('')) ||
+    '<div style="color:#5b96b4">대기열 없음</div>';
+
+  return `
+  <div class="backdrop">
+    <div class="sheet wide has-bar dock-sheet">
+      <div class="dock-top">
+        <div>
+          <div class="kicker">MOBILE CITY DOCK · ${fac.ship} · HANGAR</div>
+          <h2>유닛 설계 · 하드포인트</h2>
+        </div>
+        <div class="dock-res">
+          <span class="dg"><i>◆</i>${fmt(G.gold)}</span>
+          <span class="de"><i>◈</i>${fmt(G.edilium)}</span>
+          <span class="df"><i>▲</i>${G.units.filter(u => u.owner === 'player' && !u.dead).length}/${DESIGN_LIMITS.maxFleet}</span>
+        </div>
+      </div>
+
+      <div class="dock-body">
+        <div class="dock-main">
+          <div class="bp-wrap">
+            <canvas id="dock-blueprint" width="960" height="540"></canvas>
+            <div class="bp-scan"></div>
+          </div>
+          <div class="slot-row">${dockSlotRow()}</div>
+          <div class="pstat">
+            <div>내구도 <b>${st.hp}</b></div>
+            <div>속도 <b>${st.speed}</b></div>
+            <div>${st.dps ? 'DPS <b>' + st.dps + '</b>' : (WEAPONS[G.design.weapon].heal ? '수리 <b>' + WEAPONS[G.design.weapon].heal + '/s</b>' : '무장 <b>—</b>')}</div>
+            <div>사거리 <b>${st.range || '—'}</b></div>
+            <div class="pstat-opt">화물 <b>${st.cargo || '—'}</b></div>
+            <div class="pstat-opt">생산 <b>${st.time.toFixed(1)}s</b></div>
+            <div class="full"><span>하드포인트 ${ms.short}</span><b>${ms.fx}</b></div>
+            <div class="full"><span>총 비용</span><b style="color:${canGold && canEdi ? '#ffd166' : '#ff8a8a'}">${st.gold}G · ${st.edi}E</b></div>
+          </div>
+        </div>
+
+        <div class="dock-side">
+          <div class="dock-tabs">${tabs}</div>
+          <div class="dock-list">${dockPartsHTML()}</div>
+          <div class="mount-note">
+            <b>${ms.short}</b> · ${ms.tagline}<br>
+            <span>${ms.desc}</span>
+          </div>
+          <div class="dock-actions">
+            <div class="cost-warn" id="dock-warn">${G.dockWarn || ''}</div>
+            <button class="btn pri" data-act="build" ${canGold && canEdi ? '' : 'disabled'}>생산 — ${hull.short} · ${wname}</button>
+            <button class="btn ghost" data-act="dock-close">닫기</button>
+          </div>
+          <div class="queue-list" id="dock-queue">${qhtml}</div>
+        </div>
+      </div>
+
+      <div class="dock-foot">
+        진영 보너스 — ${fac.perk} · 수송선(화물 45)은 대도시에서 사서 개척도시에 팔면 큰 차익을 냅니다.
+      </div>
+
+      <div class="dock-mobile-bar">
+        <div class="cost"><b>${st.gold}G · ${st.edi}E</b>${hull.short} · ${ms.short}</div>
+        <button class="btn pri" data-act="build" ${canGold && canEdi ? '' : 'disabled'}>생산</button>
+        <button class="btn ghost" data-act="dock-close">닫기</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function openDock() {
+  if (!G.player || G.player.dead || G.screen !== 'playing') return;
+  const tok = G.player.id;
+  G.buildOpen = true;
+  G.dockWarn = '';
+  G.dockStart = tok;
+  if (!G.dockTab) G.dockTab = 'hull';
+  if (!G.design.mount || !hullMounts(G.design.hull).some(s => s.type === G.design.mount)) {
+    G.design.mount = defaultMount(G.design.hull);
+  }
+  showModal(dockHTML());
+  paintDesignPreview();
+}
+function refreshDock() {
+  if (!G.buildOpen) return;
+  const sheet = UI.modal.querySelector('.sheet');
+  const sc = sheet ? sheet.scrollTop : 0;
+  const lc = UI.modal.querySelector('.dock-list');
+  const lcs = lc ? lc.scrollTop : 0;
+  UI.modal.innerHTML = dockHTML();
+  const sheet2 = UI.modal.querySelector('.sheet');
+  if (sheet2) sheet2.scrollTop = sc;
+  const lc2 = UI.modal.querySelector('.dock-list');
+  if (lc2) lc2.scrollTop = lcs;
+  paintDesignPreview();
+}
+function closeDock() {
+  G.buildOpen = false;
+  closeModal();
+}
+
+function paintDesignPreview() {
+  const cv = document.getElementById('dock-blueprint');
+  if (cv) paintDockBlueprint(cv, G.design, G.faction);
+}
+
+/* ------------------------------------------------------------------
+   Blueprint painter — FTL hangar style schematic with hardpoint
+   frames, leader lines and callout plates. Two layouts: wide
+   (desktop) shows callout plates + spec column, compact (phone)
+   keeps only frames and short labels so everything stays legible.
+   ------------------------------------------------------------------ */
+function paintDockBlueprint(cv, design, faction) {
+  const compact = (typeof window !== 'undefined' && window.innerWidth < 760) || cv.clientWidth < 520;
+  const W = compact ? 560 : 960;
+  const H = compact ? 300 : 540;
+  if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+  const g = cv.getContext('2d');
+  const fac = FACTIONS[faction];
+  const hull = HULLS[design.hull];
+  const ms = mountSpec(design);
+  const style = faction === 'atlantean' ? 'bio' : 'mech';
+  const accent = fac.color;
+  const spriteName = shipSprite(design.hull, faction);
+  const meta = SPR[spriteName];
+  const hw = meta ? meta.w / 2 : 30;
+  const hh = meta ? meta.h / 2 : 16;
+  const sc = compact
+    ? clamp(Math.round(340 / Math.max(1, meta ? meta.w : 48)), 4, 9)
+    : clamp(Math.round(460 / Math.max(1, meta ? meta.w : 48)), 6, 14);
+  const cx = compact ? W / 2 : 388;
+  const cy = compact ? 156 : 250;
+  const rot = compact ? -0.04 : -0.07;
+
+  DOCK_BP.slots = [];
+  g.clearRect(0, 0, W, H);
+
+  /* ---- backdrop ---- */
+  const bg = g.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, '#06151f');
+  bg.addColorStop(0.55, '#041019');
+  bg.addColorStop(1, '#020a11');
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  const glow = g.createRadialGradient(cx, cy, 20, cx, cy, compact ? 200 : 300);
+  glow.addColorStop(0, hexA(accent, 0.17));
+  glow.addColorStop(0.55, hexA(accent, 0.05));
+  glow.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = glow; g.fillRect(0, 0, W, H);
+  g.lineWidth = 1;
+  const gridStep = compact ? 20 : 24;
+  for (let x = 0; x <= W; x += gridStep) {
+    g.strokeStyle = x % (gridStep * 5) === 0 ? 'rgba(120,214,238,0.10)' : 'rgba(120,214,238,0.045)';
+    g.beginPath(); g.moveTo(x + 0.5, 0); g.lineTo(x + 0.5, H); g.stroke();
+  }
+  for (let y = 0; y <= H; y += gridStep) {
+    g.strokeStyle = y % (gridStep * 5) === 0 ? 'rgba(120,214,238,0.10)' : 'rgba(120,214,238,0.045)';
+    g.beginPath(); g.moveTo(0, y + 0.5); g.lineTo(W, y + 0.5); g.stroke();
+  }
+  g.strokeStyle = 'rgba(140,224,248,0.55)';
+  g.lineWidth = 2;
+  const cb = compact ? 13 : 20;
+  for (const [px, py, sx, sy] of [[6, 6, 1, 1], [W - 6, 6, -1, 1], [6, H - 6, 1, -1], [W - 6, H - 6, -1, -1]]) {
+    g.beginPath();
+    g.moveTo(px + sx * cb, py); g.lineTo(px, py); g.lineTo(px, py + sy * cb);
+    g.stroke();
+  }
+  g.strokeStyle = 'rgba(120,214,238,0.30)';
+  g.lineWidth = 1;
+  for (let x = 30; x < W - 24; x += compact ? 32 : 48) {
+    g.beginPath(); g.moveTo(x + 0.5, 6); g.lineTo(x + 0.5, 11); g.stroke();
+    g.beginPath(); g.moveTo(x + 0.5, H - 6); g.lineTo(x + 0.5, H - 11); g.stroke();
+  }
+
+  /* ---- header ---- */
+  g.textAlign = 'left';
+  g.textBaseline = 'alphabetic';
+  g.fillStyle = 'rgba(120,214,238,0.62)';
+  g.font = '600 ' + (compact ? 10 : 11) + 'px ui-monospace,"SF Mono",Menlo,monospace';
+  g.fillText(compact ? 'HULL SCHEMATIC' : 'HULL SCHEMATIC · HARDPOINT LAYOUT', compact ? 16 : 30, compact ? 22 : 40);
+  g.fillStyle = 'rgba(232,250,255,0.96)';
+  g.font = '700 ' + (compact ? 23 : 24) + 'px "Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+  g.fillText(hull.name, compact ? 16 : 30, compact ? 46 : 72);
+  g.fillStyle = hexA(accent, 0.9);
+  g.font = '600 ' + (compact ? 8 : 11) + 'px ui-monospace,"SF Mono",Menlo,monospace';
+  g.fillText(`${fac.en} · ${fac.shipEn} · ${design.hull.toUpperCase()}`, compact ? 16 : 30, compact ? 62 : 92);
+  g.fillStyle = 'rgba(120,214,238,0.55)';
+  g.fillText(compact
+    ? `HARDPOINTS ${hullMounts(design.hull).length} · AI CORE 1`
+    : `HARDPOINTS ${hullMounts(design.hull).length} · AI CORE 1 · SCALE 1:${sc}`, compact ? 16 : 30, compact ? 78 : 110);
+
+  g.textAlign = 'right';
+  g.fillStyle = 'rgba(120,214,238,0.55)';
+  g.font = '600 ' + (compact ? 10 : 11) + 'px ui-monospace,"SF Mono",Menlo,monospace';
+  g.fillText('DOCK // LIVE', W - (compact ? 16 : 30), compact ? 22 : 40);
+  g.fillStyle = hexA(accent, 0.9);
+  g.fillText(ms.code + ' SELECTED', W - (compact ? 16 : 30), compact ? 38 : 60);
+  g.textAlign = 'left';
+
+  /* ---- hull ghost + hull ---- */
+  g.save();
+  g.translate(cx + (compact ? 3 : 6), cy + (compact ? 3 : 6));
+  g.rotate(rot);
+  g.globalAlpha = 0.14;
+  g.imageSmoothingEnabled = false;
+  if (meta) g.drawImage(meta.img, -hw * sc, -hh * sc, hw * 2 * sc, hh * 2 * sc);
+  g.globalAlpha = 1;
+  g.restore();
+
+  g.save();
+  g.translate(cx, cy);
+  g.rotate(rot);
+  g.imageSmoothingEnabled = false;
+  if (!meta || !meta.img.complete) {
+    g.scale(sc * 0.6, sc * 0.6);
+    if (design.hull === 'freighter') drawFreighterBody(g, style, accent, { cargo: 0 }, 0);
+    else if (design.hull === 'destroyer') drawDestroyerBody(g, style, accent, { cargo: 0 }, 0);
+    else if (design.hull === 'scout') drawScoutBody(g, style, accent, { cargo: 0 }, 0);
+    else drawSubBody(g, style, accent, { cargo: 0 }, 0);
+  } else {
+    g.drawImage(meta.img, -hw * sc, -hh * sc, hw * 2 * sc, hh * 2 * sc);
+  }
+  g.globalCompositeOperation = 'source-atop';
+  g.fillStyle = hexA(accent, 0.10);
+  g.fillRect(-hw * sc, -hh * sc, hw * 2 * sc, hh * 2 * sc);
+  g.globalCompositeOperation = 'source-over';
+  g.scale(sc, sc);
+  drawMountRig(g, {
+    hullKey: design.hull, mountKey: design.mount, weaponKey: design.weapon,
+    color: (WEAPONS[design.weapon].color && WEAPONS[design.weapon].color[faction === 'atlantean' ? 'atlantean' : 'earthian']) || '#9ff0ff',
+    style: style, turretRel: 0, flash: 0
+  });
+  g.restore();
+
+  const slotList = hullMounts(design.hull);
+  const cosR = Math.cos(rot), sinR = Math.sin(rot);
+  const anchorOf = (s) => {
+    const ax = s.x * hw * sc, ay = s.y * hh * sc;
+    return { x: cx + ax * cosR - ay * sinR, y: cy + ax * sinR + ay * cosR };
+  };
+
+  if (!compact) {
+    /* ---- dimension line ---- */
+    const dimY = H - 52;
+    const dimL = cx - hw * sc * 0.92, dimR = cx + hw * sc * 0.92;
+    g.strokeStyle = 'rgba(120,214,238,0.34)';
+    g.lineWidth = 1;
+    g.beginPath();
+    g.moveTo(dimL, dimY); g.lineTo(dimR, dimY);
+    g.moveTo(dimL, dimY - 6); g.lineTo(dimL, dimY + 6);
+    g.moveTo(dimR, dimY - 6); g.lineTo(dimR, dimY + 6);
+    g.stroke();
+    g.fillStyle = 'rgba(120,214,238,0.55)';
+    g.font = '600 9px ui-monospace,"SF Mono",Menlo,monospace';
+    g.textAlign = 'center';
+    g.fillText('HULL LENGTH · ' + Math.round(hw * 2) + 'm', cx, dimY - 10);
+    g.textAlign = 'left';
+
+    /* ---- spec column (left) ---- */
+    const st = designStats(design, faction);
+    const sx0 = 30, sy0 = 152, sw = 104, sh = 196;
+    g.fillStyle = 'rgba(6,22,34,0.72)';
+    g.fillRect(sx0, sy0, sw, sh);
+    g.strokeStyle = 'rgba(120,214,238,0.22)';
+    g.strokeRect(sx0 + 0.5, sy0 + 0.5, sw - 1, sh - 1);
+    g.fillStyle = 'rgba(120,214,238,0.7)';
+    g.font = '600 9px ui-monospace,"SF Mono",Menlo,monospace';
+    g.fillText('SPEC SHEET', sx0 + 10, sy0 + 18);
+    g.strokeStyle = 'rgba(120,214,238,0.18)';
+    g.beginPath(); g.moveTo(sx0 + 8, sy0 + 24.5); g.lineTo(sx0 + sw - 8, sy0 + 24.5); g.stroke();
+    const rows = [
+      ['HULL', hull.short],
+      ['HP', String(st.hp)],
+      ['SPD', String(st.speed)],
+      ['DPS', st.dps ? String(st.dps) : (WEAPONS[design.weapon].heal ? WEAPONS[design.weapon].heal + '/s' : '—')],
+      ['RNG', st.range ? String(st.range) : '—'],
+      ['CARGO', st.cargo ? String(st.cargo) : '—'],
+      ['BUILD', st.time.toFixed(1) + 's'],
+      ['COST', st.gold + 'G ' + st.edi + 'E']
+    ];
+    let ry = sy0 + 40;
+    for (const [k, v] of rows) {
+      g.fillStyle = 'rgba(110,170,196,0.85)';
+      g.font = '600 8.5px ui-monospace,"SF Mono",Menlo,monospace';
+      g.fillText(k, sx0 + 10, ry);
+      g.fillStyle = 'rgba(224,246,255,0.95)';
+      g.textAlign = 'right';
+      g.fillText(v, sx0 + sw - 10, ry);
+      g.textAlign = 'left';
+      ry += 19;
+    }
+
+    /* ---- hardpoint callout plates ---- */
+    const boxX = W - 268, boxW = 238, boxH = 60;
+    const n = slotList.length;
+    const gap = 64;
+    const boxY0 = clamp(cy - (n * gap) / 2 + 4, 132, H - 172);
+
+    for (let i = 0; i < n; i++) {
+      const s = slotList[i];
+      const sm = MOUNTS[s.type] || MOUNTS.bow;
+      const p = anchorOf(s);
+      const isSel = s.type === design.mount;
+      const isHov = DOCK_BP.hover === s.type;
+      const boxY = boxY0 + i * gap;
+
+      g.strokeStyle = isSel ? hexA(accent, 0.9) : 'rgba(120,214,238,0.42)';
+      g.lineWidth = isSel ? 2 : 1;
+      g.beginPath();
+      g.moveTo(boxX, boxY + boxH / 2);
+      g.lineTo(boxX - 24, boxY + boxH / 2);
+      g.lineTo(p.x + 19, p.y);
+      g.stroke();
+      g.fillStyle = isSel ? accent : 'rgba(150,220,240,0.7)';
+      g.fillRect(Math.round(p.x) - 2, Math.round(p.y) - 2, 4, 4);
+
+      const fs = 15;
+      if (isSel) {
+        g.fillStyle = hexA(accent, 0.16);
+        g.fillRect(Math.round(p.x) - fs, Math.round(p.y) - fs, fs * 2, fs * 2);
+      }
+      g.lineWidth = isSel ? 2 : 1;
+      g.strokeStyle = isSel ? accent : (isHov ? 'rgba(200,245,255,0.95)' : 'rgba(160,226,244,0.85)');
+      for (const [dx, dy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
+        const bx = Math.round(p.x) + dx * fs, by = Math.round(p.y) + dy * fs;
+        g.beginPath();
+        g.moveTo(bx - dx * 9, by); g.lineTo(bx, by); g.lineTo(bx, by - dy * 9);
+        g.stroke();
+      }
+      // code pill above the frame
+      g.fillStyle = isSel ? accent : 'rgba(4,16,24,0.9)';
+      g.fillRect(Math.round(p.x) - 11, Math.round(p.y) - fs - 15, 22, 11);
+      g.fillStyle = isSel ? '#04121a' : 'rgba(196,238,250,0.92)';
+      g.font = '700 9px ui-monospace,"SF Mono",Menlo,monospace';
+      g.textAlign = 'center';
+      g.fillText(sm.code, p.x, p.y - fs - 7);
+      g.textAlign = 'left';
+
+      g.fillStyle = isSel ? hexA(accent, 0.14) : 'rgba(6,24,34,0.86)';
+      g.fillRect(boxX, boxY, boxW, boxH);
+      g.strokeStyle = isSel ? accent : 'rgba(120,214,238,0.30)';
+      g.lineWidth = isSel ? 2 : 1;
+      g.strokeRect(boxX + 0.5, boxY + 0.5, boxW - 1, boxH - 1);
+      g.fillStyle = isSel ? accent : 'rgba(120,214,238,0.45)';
+      g.fillRect(boxX, boxY, 4, boxH);
+
+      g.fillStyle = isSel ? 'rgba(240,254,255,0.98)' : 'rgba(214,240,250,0.88)';
+      g.font = '700 13px "Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+      g.fillText(sm.name, boxX + 14, boxY + 22);
+      g.font = '600 9px ui-monospace,"SF Mono",Menlo,monospace';
+      g.fillStyle = isSel ? hexA(accent, 0.95) : 'rgba(120,214,238,0.55)';
+      g.fillText(sm.code + ' · ' + sm.en, boxX + 14, boxY + 37);
+      g.font = '500 11px "Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+      if (isSel) {
+        const wn = design.weapon === 'none' ? '빈 하드포인트' : (WEAPONS[design.weapon].names[faction] || '');
+        g.fillStyle = design.weapon === 'none' ? 'rgba(123,164,189,0.9)' : 'rgba(236,255,246,0.95)';
+        g.fillText((design.weapon === 'none' ? '' : '▸ ') + wn + ' 장착', boxX + 14, boxY + 54);
+      } else {
+        g.fillStyle = 'rgba(123,164,189,0.85)';
+        g.fillText('빈 슬롯 · 눌러 장착', boxX + 14, boxY + 54);
+      }
+      if (s.type === 'broadside') {
+        const pa = anchorOf({ type: s.type, x: 0, y: -s.y });
+        g.save();
+        g.strokeStyle = hexA(isSel ? accent : '#8fd6ea', isSel ? 0.85 : 0.4);
+        g.lineWidth = 1;
+        g.setLineDash([3, 4]);
+        g.beginPath();
+        g.moveTo(p.x, Math.min(p.y, pa.y) + 6);
+        g.lineTo(p.x, Math.max(p.y, pa.y) - 6);
+        g.stroke();
+        g.restore();
+        // twin pod tick on the opposite side
+        g.strokeStyle = hexA(isSel ? accent : '#8fd6ea', isSel ? 0.9 : 0.45);
+        g.beginPath();
+        g.moveTo(pa.x - 5, pa.y); g.lineTo(pa.x + 5, pa.y);
+        g.moveTo(pa.x, pa.y - 5); g.lineTo(pa.x, pa.y + 5);
+        g.stroke();
+      }
+      DOCK_BP.slots.push({ type: s.type, x: p.x, y: p.y, hit: 26 });
+    }
+
+    /* ---- AI core socket ---- */
+    const aiX = cx, aiY = clamp(cy + hh * sc + 34, 300, H - 116);
+    const chip = CHIPS[design.chip];
+    const chipSel = G.dockTab === 'chip';
+    g.fillStyle = chipSel ? 'rgba(142,240,192,0.16)' : 'rgba(6,24,34,0.86)';
+    g.fillRect(Math.round(aiX) - 16, Math.round(aiY) - 16, 32, 32);
+    g.strokeStyle = chipSel ? '#8ef0c0' : 'rgba(150,220,240,0.75)';
+    g.lineWidth = chipSel ? 2 : 1;
+    g.strokeRect(Math.round(aiX) - 16.5, Math.round(aiY) - 16.5, 33, 33);
+    g.fillStyle = chipSel ? '#8ef0c0' : 'rgba(180,240,225,0.9)';
+    g.font = '700 11px ui-monospace,"SF Mono",Menlo,monospace';
+    g.textAlign = 'center';
+    g.fillText('AI', aiX, aiY + 4);
+    g.textAlign = 'left';
+
+    const aiBoxX = 30, aiBoxY = H - 118, aiBoxW = 250, aiBoxH = 54;
+    g.strokeStyle = chipSel ? '#8ef0c0' : 'rgba(120,214,238,0.42)';
+    g.lineWidth = chipSel ? 2 : 1;
+    g.beginPath();
+    g.moveTo(aiX, aiY + 17);
+    g.lineTo(aiX, aiBoxY + aiBoxH / 2);
+    g.lineTo(aiBoxX + aiBoxW, aiBoxY + aiBoxH / 2);
+    g.stroke();
+    g.fillStyle = chipSel ? 'rgba(142,240,192,0.12)' : 'rgba(6,24,34,0.86)';
+    g.fillRect(aiBoxX, aiBoxY, aiBoxW, aiBoxH);
+    g.strokeStyle = chipSel ? '#8ef0c0' : 'rgba(120,214,238,0.30)';
+    g.lineWidth = chipSel ? 2 : 1;
+    g.strokeRect(aiBoxX + 0.5, aiBoxY + 0.5, aiBoxW - 1, aiBoxH - 1);
+    g.fillStyle = chipSel ? '#8ef0c0' : 'rgba(120,214,238,0.45)';
+    g.fillRect(aiBoxX, aiBoxY, 4, aiBoxH);
+    g.fillStyle = 'rgba(226,250,240,0.95)';
+    g.font = '700 13px "Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+    g.fillText('AI 코어 · ' + chip.icon + ' ' + chip.name, aiBoxX + 14, aiBoxY + 22);
+    g.font = '600 9px ui-monospace,"SF Mono",Menlo,monospace';
+    g.fillStyle = chipSel ? 'rgba(142,240,192,0.9)' : 'rgba(120,214,238,0.55)';
+    g.fillText('AI CORE SLOT · 무료 교체', aiBoxX + 14, aiBoxY + 36);
+    g.font = '500 10px "Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+    g.fillStyle = 'rgba(123,164,189,0.9)';
+    g.fillText(chip.name + ' — ' + (chip.key === 'trade' ? '수송선 자동 교역' : chip.key === 'escort' ? '모함 주변 순찰' : '선제 교전'), aiBoxX + 14, aiBoxY + 49);
+    DOCK_BP.slots.push({ type: 'ai', x: aiX, y: aiY, hit: 24 });
+
+    /* ---- footer strip ---- */
+    g.fillStyle = 'rgba(6,20,30,0.72)';
+    g.fillRect(0, H - 30, W, 30);
+    g.strokeStyle = 'rgba(120,214,238,0.22)';
+    g.beginPath(); g.moveTo(0, H - 30.5); g.lineTo(W, H - 30.5); g.stroke();
+    g.fillStyle = 'rgba(120,214,238,0.60)';
+    g.font = '600 10px ui-monospace,"SF Mono",Menlo,monospace';
+    g.fillText(`${ms.code} ${ms.fx}`, 30, H - 10);
+    g.textAlign = 'right';
+    g.fillStyle = 'rgba(120,214,238,0.35)';
+    g.fillText('CLICK A HARDPOINT TO MOUNT', W - 30, H - 10);
+    g.textAlign = 'left';
+  } else {
+    /* ---- compact: frames + short labels only ---- */
+    for (const s of slotList) {
+      const sm = MOUNTS[s.type] || MOUNTS.bow;
+      const p = anchorOf(s);
+      const isSel = s.type === design.mount;
+      const isHov = DOCK_BP.hover === s.type;
+      const fs = 12;
+      if (isSel) {
+        g.fillStyle = hexA(accent, 0.18);
+        g.fillRect(Math.round(p.x) - fs, Math.round(p.y) - fs, fs * 2, fs * 2);
+      }
+      g.lineWidth = isSel ? 2 : 1;
+      g.strokeStyle = isSel ? accent : (isHov ? 'rgba(200,245,255,0.9)' : 'rgba(160,226,244,0.85)');
+      for (const [dx, dy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
+        const bx = Math.round(p.x) + dx * fs, by = Math.round(p.y) + dy * fs;
+        g.beginPath();
+        g.moveTo(bx - dx * 7, by); g.lineTo(bx, by); g.lineTo(bx, by - dy * 7);
+        g.stroke();
+      }
+      g.fillStyle = isSel ? accent : 'rgba(4,16,24,0.9)';
+      g.fillRect(Math.round(p.x) - 10, Math.round(p.y) - fs - 13, 20, 10);
+      g.fillStyle = isSel ? '#04121a' : 'rgba(196,238,250,0.92)';
+      g.font = '700 11px ui-monospace,"SF Mono",Menlo,monospace';
+      g.textAlign = 'center';
+      g.fillText(sm.code, p.x, p.y - fs - 5);
+      // short label below the frame
+      g.font = '700 15px "Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+      g.fillStyle = isSel ? 'rgba(240,254,255,0.98)' : 'rgba(163,200,218,0.85)';
+      const ly = p.y + fs + 17;
+      g.fillText(sm.short, p.x, ly);
+      if (isSel) {
+        g.font = '600 8px ui-monospace,"SF Mono",Menlo,monospace';
+        g.fillStyle = hexA(accent, 0.9);
+        const wn = design.weapon === 'none' ? '' : (WEAPONS[design.weapon].names[faction] || '');
+        if (wn) g.fillText(wn, p.x, ly + 10);
+      }
+      g.textAlign = 'left';
+      DOCK_BP.slots.push({ type: s.type, x: p.x, y: p.y, hit: 22 });
+    }
+
+    // AI core node
+    const chip = CHIPS[design.chip];
+    const chipSel = G.dockTab === 'chip';
+    const aiX = cx, aiY = clamp(cy + hh * sc + 34, 232, H - 52);
+    g.fillStyle = chipSel ? 'rgba(142,240,192,0.16)' : 'rgba(6,24,34,0.86)';
+    g.fillRect(Math.round(aiX) - 13, Math.round(aiY) - 13, 26, 26);
+    g.strokeStyle = chipSel ? '#8ef0c0' : 'rgba(150,220,240,0.75)';
+    g.lineWidth = chipSel ? 2 : 1;
+    g.strokeRect(Math.round(aiX) - 13.5, Math.round(aiY) - 13.5, 27, 27);
+    g.fillStyle = chipSel ? '#8ef0c0' : 'rgba(180,240,225,0.9)';
+    g.font = '700 9px ui-monospace,"SF Mono",Menlo,monospace';
+    g.textAlign = 'center';
+    g.fillText('AI', aiX, aiY + 4);
+    g.font = '700 14px "Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+    g.fillStyle = 'rgba(200,232,222,0.9)';
+    g.fillText(chip.icon + ' ' + chip.name, aiX, aiY + 30);
+    g.textAlign = 'left';
+    DOCK_BP.slots.push({ type: 'ai', x: aiX, y: aiY, hit: 20 });
+
+    // footer hint
+    g.fillStyle = 'rgba(120,214,238,0.55)';
+    g.font = '600 12px ui-monospace,"SF Mono",Menlo,monospace';
+    g.fillText(ms.code + ' ' + ms.fx, 18, H - 10);
+    g.textAlign = 'right';
+    g.fillText('탭하여 장착 위치 변경', W - 14, H - 10);
+    g.textAlign = 'left';
+  }
+
+  // vignette
+  const vg = g.createLinearGradient(0, 0, 0, H);
+  vg.addColorStop(0, 'rgba(0,0,0,0.24)');
+  vg.addColorStop(0.35, 'rgba(0,0,0,0)');
+  vg.addColorStop(1, 'rgba(0,0,0,0.32)');
+  g.fillStyle = vg; g.fillRect(0, 0, W, H);
+}
+
+/* canvas hit testing */
+function dockCanvasPoint(ev) {
+  const cv = document.getElementById('dock-blueprint');
+  if (!cv) return null;
+  const r = cv.getBoundingClientRect();
+  if (!r.width || !r.height) return null;
+  return {
+    x: (ev.clientX - r.left) * (cv.width / r.width),
+    y: (ev.clientY - r.top) * (cv.height / r.height)
+  };
+}
+
+function dockHitSlot(p) {
+  if (!p) return null;
+  let best = null, bestD = Infinity;
+  for (const s of DOCK_BP.slots) {
+    const d = Math.hypot(p.x - s.x, p.y - s.y);
+    if (d <= s.hit + 12 && d < bestD) { bestD = d; best = s; }
+  }
+  return best;
+}
+
+function onDockPointerDown(ev) {
+  if (!G.buildOpen) return;
+  const cv = document.getElementById('dock-blueprint');
+  if (!cv || ev.target !== cv) return;
+  const hit = dockHitSlot(dockCanvasPoint(ev));
+  if (!hit) return;
+  ev.preventDefault();
+  if (hit.type === 'ai') {
+    G.dockTab = G.dockTab === 'chip' ? 'weapon' : 'chip';
+    Sfx.click();
+    refreshDock();
+    return;
+  }
+  if (G.design.mount !== hit.type) {
+    G.design.mount = hit.type;
+    G.dockWarn = '';
+    if (G.dockTab === 'hull') G.dockTab = 'weapon';
+    Sfx.click();
+    refreshDock();
+  }
+}
+
+function onDockPointerMove(ev) {
+  if (!G.buildOpen) return;
+  const cv = document.getElementById('dock-blueprint');
+  if (!cv || ev.target !== cv) {
+    if (DOCK_BP.hover) { DOCK_BP.hover = null; paintDesignPreview(); }
+    return;
+  }
+  const hit = dockHitSlot(dockCanvasPoint(ev));
+  const next = hit ? hit.type : null;
+  if (next !== DOCK_BP.hover) {
+    DOCK_BP.hover = next;
+    const el = cv;
+    el.style.cursor = hit ? 'pointer' : 'default';
+    paintDesignPreview();
+  }
+}
+
+function onDockPointerLeave() {
+  if (!G.buildOpen || !DOCK_BP.hover) return;
+  DOCK_BP.hover = null;
+  paintDesignPreview();
+}
+
+
 /* ===== 08_game.js ===== */
 'use strict';
 /* ============================================================
@@ -5455,7 +6230,7 @@ function spawnFleet(list, owner, mother) {
     const d = list[i];
     const p = G.map.randomOpenNear(mother.x, mother.y, mother.radius + 28 + i * 6, mother.radius + 120);
     const u = createUnit({
-      faction: faction, owner: owner, hull: d.hull, weapon: d.weapon, chip: d.chip,
+      faction: faction, owner: owner, hull: d.hull, weapon: d.weapon, chip: d.chip, mount: d.mount,
       x: p.x, y: p.y
     });
     u.angle = Math.atan2(mother.y - p.y, mother.x - p.x) + rand(-0.4, 0.4);
@@ -5503,7 +6278,7 @@ function startMission(idx, faction, difficulty) {
   G.kills = 0;
   G.losses = 0;
   G.produced = 0;
-  G.design = { hull: 'sub', weapon: 'light', chip: 'assault' };
+  G.design = { hull: 'sub', weapon: 'light', chip: 'assault', mount: 'bow' };
   G.mouse.inside = false;
   G.waveIndex = 0;
   G.waves = (m.layout.waves || []).slice();
@@ -5769,7 +6544,7 @@ window.__pantha = {
       errors: window.__panthaErrors.slice(0, 5)
     };
   },
-  design: function (h, w, c) { G.design = { hull: h, weapon: w, chip: c }; },
+  design: function (h, w, c, m) { G.design = { hull: h, weapon: w, chip: c, mount: m || defaultMount(h) }; },
   build: function () { buildDesign(); },
   dock: function () { openDock(); },
   closeDock: function () { closeDock(); },
@@ -5790,8 +6565,8 @@ window.__pantha = {
     for (const m of G.motherships) if (m.tag === tag) m.takeDamage(99999);
     return this.status();
   },
-  spawn: function (owner, hull, weapon, x, y) {
-    const u = createUnit({ owner, faction: ownerFaction(owner), hull, weapon, chip: 'assault', x, y });
+  spawn: function (owner, hull, weapon, x, y, mount) {
+    const u = createUnit({ owner, faction: ownerFaction(owner), hull, weapon, chip: 'assault', x, y, mount });
     return u.id;
   },
   camera: function (x, y, z) { G.cam.x = x; G.cam.y = y; if (z) { G.cam.zoom = z; G.cam.tzoom = z; } clampCamera(); }
