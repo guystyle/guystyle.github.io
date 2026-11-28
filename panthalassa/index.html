@@ -3026,9 +3026,18 @@ function closeDock() {
   lastFrame = performance.now();
 }
 
-let dockRaf = 0;
+let dockRaf = 0, dockLast = 0, dockTick = 0;
 function dockLoop(t) {
-  if (G.state !== 'dock') { dockRaf = 0; return; }
+  if (G.state !== 'dock') { dockRaf = 0; dockLast = 0; return; }
+  const dt = dockLast ? Math.min(.05, (t - dockLast) / 1000) : .016;
+  dockLast = t;
+  // production keeps running while the dock is open (combat stays paused)
+  if (G.buildQueue.length) updateBuildQueue(dt);
+  dockTick += dt;
+  if (dockTick > .2) {
+    dockTick = 0;
+    if (dockTab === 'fleet') renderRoster();
+  }
   if (dockTab === 'ship') drawDock(t / 1000);
   dockRaf = requestAnimationFrame(dockLoop);
 }
