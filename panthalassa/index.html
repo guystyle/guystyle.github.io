@@ -556,6 +556,130 @@ body{ text-rendering:optimizeSpeed; }
 .mcard{ border-radius:0 !important; }
 .btn{ border-radius:2px !important; box-shadow:inset 0 1px 0 rgba(160,240,255,.18), 0 2px 0 rgba(0,0,0,.3); }
 .btn.pri{ box-shadow:inset 0 1px 0 rgba(200,250,255,.3), 0 2px 0 rgba(0,0,0,.35); }
+
+/* ================= Skills, research, icons (deep-sea upgrade) ================= */
+#skills{position:absolute;right:12px;bottom:128px;display:flex;gap:6px;pointer-events:auto;z-index:6}
+.skill{
+  position:relative;width:54px;height:58px;border:1px solid rgba(120,214,238,.30);
+  background:linear-gradient(180deg,rgba(16,48,64,.95),rgba(5,20,30,.95));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  overflow:hidden;border-radius:2px;transition:.15s;
+  box-shadow:inset 0 1px 0 rgba(150,240,255,.16),0 2px 0 rgba(0,0,0,.35);
+}
+.skill:hover{border-color:rgba(150,240,255,.6);background:linear-gradient(180deg,rgba(28,80,104,.98),rgba(8,30,44,.98));transform:translateY(-1px)}
+.skill .sk-ic{font-size:17px;line-height:1;text-shadow:0 0 10px currentColor}
+.skill .sk-name{font-size:9px;color:#b6dcee;letter-spacing:.3px}
+.skill .sk-key{position:absolute;top:2px;left:4px;font-size:7.5px;color:#6fb2d0;font-family:var(--mono)}
+.skill .sk-cd{position:absolute;inset:0;pointer-events:none;display:flex;align-items:flex-end}
+.skill .sk-cd i{display:block;width:100%;height:0;background:rgba(2,8,14,.74);border-top:1px solid rgba(120,214,238,.4);transition:height .15s linear}
+.skill .sk-cd::after{content:attr(data-t);position:absolute;inset:0;display:none;place-items:center;font-size:13px;font-weight:700;color:#eafbff;font-family:var(--mono);text-shadow:0 1px 5px #000}
+.skill.cooling .sk-cd::after{display:grid}
+.skill.cooling{filter:saturate(.7)}
+.skill.cooling .sk-ic{opacity:.55}
+
+#overload-badge{
+  position:absolute;left:50%;top:86px;transform:translateX(-50%);display:none;z-index:6;pointer-events:none;
+  font-size:11px;letter-spacing:2px;color:#ffe4a4;padding:3px 14px;border-radius:2px;
+  background:rgba(40,26,4,.78);border:1px solid rgba(255,209,102,.55);
+  box-shadow:0 0 18px rgba(255,180,60,.25);
+}
+#overload-badge.show{display:block;animation:pulse 1.1s ease-in-out infinite}
+
+/* ---- dock part icons / locked parts ---- */
+.opt{display:grid !important;grid-template-columns:42px minmax(0,1fr);gap:8px;align-items:start}
+.opt .opt-body{min-width:0}
+.opt .opt-ico{
+  width:38px;height:38px;flex:none;image-rendering:pixelated;
+  border:1px solid rgba(120,214,238,.22);
+  background:radial-gradient(circle at 50% 45%,rgba(20,64,84,.6),rgba(2,10,16,.92));
+}
+.opt.locked{opacity:.74}
+.opt.locked .opt-ico{filter:grayscale(.9) brightness(.82)}
+.opt.locked .on:after{content:' 🔒'}
+.opt.locked:hover{border-color:rgba(255,209,102,.45)}
+.dock-tabs{grid-template-columns:repeat(4,1fr)}
+.dock-run{border:1px solid rgba(120,214,238,.2);background:rgba(6,22,34,.7);padding:6px 8px;margin-bottom:6px}
+.dr-head{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;color:#dff4ff}
+.dr-head b{font-weight:700}
+#dock-run-p{color:#ffd166;font-family:var(--mono)}
+.dr-sub{font-size:9px;color:#7ba4bd;margin-top:3px}
+.dock-run .bar{height:5px;margin-top:4px}
+.dock-tech-list{max-height:242px;overflow:auto;padding-right:2px}
+.dock-list.research{display:block !important}
+.dock-list.research .dock-tech-list{max-height:250px}
+.dock-tech-list .tech-row{margin-bottom:4px}
+
+/* ---- tech tree modal ---- */
+.sheet.tech-sheet{width:min(1180px,98vw)}
+.tech-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px}
+.tech-top h2{margin:0}
+.tech-run{border:1px solid rgba(120,214,238,.2);background:rgba(6,22,34,.72);padding:8px 10px;margin-bottom:10px;min-height:46px}
+.tech-run-empty{display:flex;gap:8px;align-items:center;font-size:10.5px;color:#7ba4bd;min-height:28px}
+.tech-run-empty i{font-style:normal;color:#4f87a3}
+.tech-run-active .tr-head{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;color:#cfeaf8}
+.tech-run-active .tr-name{font-weight:700}
+.tech-run-active .tr-time{color:#ffd166;font-family:var(--mono);font-size:10.5px}
+.tr-bar{height:8px;background:rgba(255,255,255,.08);margin:5px 0 4px;border:1px solid rgba(120,214,238,.15)}
+.tr-bar i{display:block;height:100%;background:linear-gradient(90deg,#2a9ecb,#9bf1ff);transition:width .2s}
+.tr-sub{font-size:9.5px;color:#7ba4bd}
+.tech-body{display:grid;grid-template-columns:minmax(0,1fr) 296px;gap:12px;align-items:start}
+.tech-tree-wrap{position:relative;border:1px solid rgba(120,214,238,.28);background:#04101a;overflow:hidden}
+.tech-tree-wrap canvas{display:block;width:100%;height:auto;image-rendering:pixelated;touch-action:manipulation;cursor:crosshair}
+.tech-hint{position:absolute;left:8px;bottom:6px;font-size:9px;color:#5d90ab;letter-spacing:1px;font-family:var(--mono);pointer-events:none}
+.tech-side{display:flex;flex-direction:column;gap:8px;min-width:0}
+.tech-detail{border:1px solid rgba(120,214,238,.22);background:rgba(6,22,34,.78);padding:10px}
+.td-head{display:flex;gap:10px;align-items:flex-start}
+.td-ico{width:54px;height:54px;flex:none;border:1px solid rgba(120,214,238,.2);background:rgba(2,12,18,.82);image-rendering:pixelated}
+.td-lane{font-size:9px;letter-spacing:1.4px;color:#5d90ab;font-family:var(--mono)}
+.td-name{font-size:14px;font-weight:700;color:#eafbff;margin:2px 0 5px;line-height:1.25}
+.tstate{font-size:9px;padding:1px 6px;border:1px solid;display:inline-block;letter-spacing:.5px}
+.tstate.done{color:#8ef0c0;border-color:rgba(142,240,192,.5);background:rgba(142,240,192,.1)}
+.tstate.run{color:#ffd166;border-color:rgba(255,209,102,.5);background:rgba(255,209,102,.1)}
+.tstate.lock{color:#8aa7b8;border-color:rgba(120,150,166,.4)}
+.tstate.ok{color:#8df1ff;border-color:rgba(141,241,255,.45)}
+.td-desc{font-size:10.5px;line-height:1.6;color:#9fc5d8;margin:9px 0}
+.td-meta{display:flex;flex-direction:column;gap:3px;font-size:9.5px;color:#7ba4bd;line-height:1.5}
+.td-meta b{color:#dff4ff}
+.td-warn{margin-top:7px;font-size:9.5px;color:#ffae9a;line-height:1.5}
+.td-warn.ok{color:#8ef0c0}
+.td-btn{width:100%;margin-top:9px;min-height:36px;font-size:11.5px}
+.tech-list-m{margin-top:2px}
+.tech-group{margin-bottom:10px}
+.tech-group-h{display:flex;justify-content:space-between;font-size:9px;letter-spacing:1.6px;color:#5b96b4;border-bottom:1px solid rgba(120,214,238,.14);padding-bottom:3px;margin-bottom:5px}
+.tech-row{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 7px;border:1px solid rgba(120,214,238,.14);background:rgba(6,22,34,.65);margin-bottom:4px;cursor:pointer;transition:.12s}
+.tech-row:hover{border-color:rgba(150,230,250,.5);background:rgba(14,46,64,.8)}
+.tech-row .tico{width:34px;height:34px;image-rendering:pixelated}
+.tech-row .trow-name{font-size:11px;color:#e2f8ff;font-weight:600}
+.tech-row .trow-cost{font-size:8.5px;color:#8aa7b8;font-family:var(--mono);margin-left:6px;white-space:nowrap}
+.tech-row .trow-desc{font-size:9px;color:#7ba4bd;line-height:1.4;margin-top:2px}
+.tech-row.done{opacity:.74}
+.tech-row.locked .trow-name{color:#9fb6c4}
+.tech-btn{min-height:30px;padding:4px 10px;font-size:10px;white-space:nowrap}
+.mobile-only{display:none !important}
+@media (max-width:760px){
+  .mobile-only{display:block !important}
+  .tech-body{grid-template-columns:1fr;gap:8px}
+  .tech-side{order:2}
+  .tech-list-m{margin-top:4px}
+  .tech-top{flex-wrap:wrap;gap:6px}
+  .tech-top h2{font-size:15px}
+  .tech-sheet{padding:10px 10px 8px}
+  .tech-detail{padding:8px}
+  #skills{right:8px;bottom:196px;gap:4px}
+  #toasts{bottom:252px;max-width:calc(100vw - 24px)}
+  .skill{width:44px;height:48px}
+  .skill .sk-ic{font-size:14px}
+  .skill .sk-name{font-size:8px}
+  .skill .sk-key{font-size:6.5px}
+  #overload-badge{top:118px;font-size:10px}
+  .opt{grid-template-columns:30px minmax(0,1fr) !important;gap:5px}
+  .opt .opt-ico{width:27px;height:27px}
+  .dock-tabs .dtab{font-size:9px;padding:5px 1px}
+  .tech-row{grid-template-columns:32px minmax(0,1fr) auto;gap:5px;padding:5px}
+  .tech-row .tico{width:27px;height:27px}
+  .tech-row .trow-cost{font-size:7.5px;margin-left:3px}
+  .tech-row .trow-desc{display:none}
+}
 </style>
 </head>
 <body>
@@ -578,6 +702,7 @@ body{ text-rendering:optimizeSpeed; }
         <button data-act="pause" id="btn-pause" title="일시정지 (Space)" aria-label="일시정지">❚❚</button>
         <button data-act="speed" id="btn-speed" title="게임 속도 (1/2)" aria-label="속도">1×</button>
         <button data-act="setom" id="btn-setom" class="on" title="SETOM 물결 효과 (S)" aria-label="물결 효과">≋</button>
+        <button data-act="sound" id="btn-sound" class="on" title="사운드 켜기/끄기" aria-label="음소거">♪</button>
         <button data-act="help" title="도움말 (H)" aria-label="도움말">?</button>
         <button data-act="menu" title="메뉴 (Esc)" aria-label="메뉴">☰</button>
       </div>
@@ -592,6 +717,8 @@ body{ text-rendering:optimizeSpeed; }
 
     <div id="toasts"></div>
     <div id="pause-badge">일시정지</div>
+    <div id="skills"></div>
+    <div id="overload-badge"></div>
 
     <div id="bottom">
       <div id="selpanel" class="pxframe"></div>
@@ -664,6 +791,252 @@ function drawSprUpright(g, name, cx, cy, scale, alpha) {
 function spriteURL(name) { return SPRITE_META[name] ? SPRITE_META[name].src : ''; }
 
 
+/* ===== 00b_icons.js ===== */
+'use strict';
+/* ============================================================
+   Part 0b. Pixel icons — hull / weapon / AI chip / tech glyphs
+   Every icon is painted on a small canvas with the same palette
+   pipeline as the sprite atlas, so the dock lists, the tech tree
+   and the HUD all read as one pixel-art set.
+   ============================================================ */
+
+function _px(g, x, y, w, h, color) {
+  g.fillStyle = color;
+  g.fillRect(Math.round(x), Math.round(y), Math.max(1, Math.round(w)), Math.max(1, Math.round(h)));
+}
+
+function _icoFrame(g, col) {
+  g.lineWidth = 2;
+  g.strokeStyle = hexA(col, 0.45);
+  const c = 9;
+  const P = [[3, 3, 1, 1], [61, 3, -1, 1], [3, 61, 1, -1], [61, 61, -1, -1]];
+  for (const [x, y, dx, dy] of P) {
+    g.beginPath();
+    g.moveTo(x + dx * c, y);
+    g.lineTo(x, y);
+    g.lineTo(x, y + dy * c);
+    g.stroke();
+  }
+}
+
+function drawHullIcon(g, key, faction, col) {
+  const rg = g.createRadialGradient(32, 32, 2, 32, 32, 30);
+  rg.addColorStop(0, hexA(col, 0.18));
+  rg.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = rg;
+  g.fillRect(0, 0, 64, 64);
+  const name = shipSprite(key, faction);
+  const s = SPR[name];
+  if (s && s.img && s.img.complete && s.img.naturalWidth) {
+    const sc = Math.min(52 / s.w, 42 / s.h);
+    drawSprUpright(g, name, 32, 33, sc);
+  } else {
+    _px(g, 14, 28, 34, 10, '#14303f');
+    _px(g, 20, 24, 24, 18, '#16384a');
+    _px(g, 46, 30, 6, 6, col);
+  }
+  // engine ticks below
+  _px(g, 26, 52, 4, 3, hexA(col, 0.55));
+  _px(g, 34, 52, 4, 3, hexA(col, 0.35));
+  _icoFrame(g, col);
+}
+
+function drawWeaponIcon(g, key, col) {
+  if (key === 'light') {
+    _px(g, 4, 26, 34, 14, 'rgba(3,14,22,0.95)');
+    _px(g, 6, 28, 30, 10, hexA(col, 0.22));
+    _px(g, 6, 26, 30, 3, col);
+    _px(g, 6, 35, 30, 2, hexA(col, 0.55));
+    _px(g, 34, 29, 18, 7, col);
+    _px(g, 50, 27, 6, 11, 'rgba(255,255,255,0.95)');
+    _px(g, 40, 14, 14, 3, 'rgba(255,255,255,0.85)');
+    _px(g, 44, 20, 10, 3, hexA(col, 0.9));
+    _px(g, 34, 44, 12, 3, hexA(col, 0.75));
+    _px(g, 40, 50, 8, 3, hexA(col, 0.45));
+    _px(g, 10, 22, 6, 4, '#0b232f');
+    _px(g, 20, 22, 6, 4, '#0b232f');
+  } else if (key === 'heavy') {
+    g.save();
+    g.translate(30, 32);
+    g.rotate(-0.38);
+    // wake bubbles trailing the torpedo
+    _px(g, -32, -4, 4, 4, hexA(col, 0.25));
+    _px(g, -27, 2, 3, 3, hexA(col, 0.35));
+    _px(g, -31, 7, 2, 2, hexA(col, 0.2));
+    // body
+    g.fillStyle = 'rgba(3,14,22,0.95)';
+    g.beginPath(); g.ellipse(0, 0, 23, 10, 0, 0, TAU); g.fill();
+    g.fillStyle = col;
+    g.beginPath(); g.ellipse(-1, 0, 20, 7, 0, 0, TAU); g.fill();
+    // nose cap
+    g.fillStyle = 'rgba(255,255,255,0.95)';
+    g.beginPath(); g.ellipse(16, 0, 4.5, 4.5, 0, 0, TAU); g.fill();
+    // tail fins
+    g.fillStyle = hexA(col, 0.95);
+    g.beginPath(); g.moveTo(-22, -9); g.lineTo(-11, -7); g.lineTo(-13, -2); g.closePath(); g.fill();
+    g.beginPath(); g.moveTo(-22, 9); g.lineTo(-11, 7); g.lineTo(-13, 2); g.closePath(); g.fill();
+    _px(g, -8, -3, 18, 2, 'rgba(255,255,255,0.45)');
+    g.restore();
+  } else if (key === 'plasma') {
+    const rg = g.createRadialGradient(32, 32, 2, 32, 32, 24);
+    rg.addColorStop(0, 'rgba(255,255,255,0.95)');
+    rg.addColorStop(0.25, hexA(col, 0.95));
+    rg.addColorStop(0.62, hexA(col, 0.38));
+    rg.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = rg;
+    g.beginPath(); g.arc(32, 32, 24, 0, TAU); g.fill();
+    g.fillStyle = 'rgba(255,255,255,0.98)';
+    g.beginPath(); g.arc(32, 32, 5, 0, TAU); g.fill();
+    _px(g, 22, 20, 10, 2, 'rgba(255,255,255,0.55)');
+    _px(g, 36, 44, 8, 2, 'rgba(255,255,255,0.35)');
+    g.strokeStyle = hexA(col, 0.5);
+    g.lineWidth = 2;
+    g.beginPath(); g.ellipse(32, 32, 27, 12, 0.55, 0, TAU); g.stroke();
+    _px(g, 52, 14, 3, 3, hexA(col, 0.85));
+    _px(g, 9, 48, 3, 3, hexA(col, 0.55));
+  } else if (key === 'support') {
+    _px(g, 28, 6, 8, 14, 'rgba(4,16,24,0.92)');
+    _px(g, 30, 8, 4, 10, hexA(col, 0.9));
+    _px(g, 30, 18, 4, 30, col);
+    _px(g, 18, 28, 28, 4, col);
+    _px(g, 22, 24, 4, 4, hexA(col, 0.55));
+    _px(g, 38, 36, 4, 4, hexA(col, 0.55));
+    _px(g, 8, 46, 46, 2, hexA(col, 0.35));
+    _px(g, 12, 50, 38, 2, hexA(col, 0.2));
+    _px(g, 24, 32, 16, 16, hexA(col, 0.14));
+  } else if (key === 'mine') {
+    g.strokeStyle = hexA(col, 0.9);
+    g.lineWidth = 3;
+    g.beginPath(); g.arc(32, 33, 13, 0, TAU); g.stroke();
+    _px(g, 24, 26, 16, 14, hexA(col, 0.18));
+    for (let i = 0; i < 8; i++) {
+      const a = i / 8 * TAU + 0.39;
+      const x = 32 + Math.cos(a) * 13, y = 33 + Math.sin(a) * 13;
+      const x2 = 32 + Math.cos(a) * 20, y2 = 33 + Math.sin(a) * 20;
+      g.strokeStyle = hexA(col, 0.85);
+      g.lineWidth = 3;
+      g.beginPath(); g.moveTo(Math.round(x), Math.round(y)); g.lineTo(Math.round(x2), Math.round(y2)); g.stroke();
+    }
+    _px(g, 29, 30, 6, 6, 'rgba(255,255,255,0.9)');
+    _px(g, 30, 8, 2, 8, hexA(col, 0.4));
+  } else {
+    // none — empty socket
+    g.strokeStyle = hexA(col, 0.35);
+    g.lineWidth = 2;
+    g.setLineDash([5, 6]);
+    g.beginPath(); g.arc(32, 32, 20, 0, TAU); g.stroke();
+    g.setLineDash([]);
+    _px(g, 20, 31, 24, 3, 'rgba(123,164,189,0.7)');
+  }
+  _icoFrame(g, col);
+}
+
+function drawChipIcon(g, key, col) {
+  const c = key === 'assault' ? '#ff9d6b' : key === 'escort' ? '#8ef0c0' : '#ffd166';
+  _px(g, 12, 12, 40, 40, 'rgba(4,16,24,0.94)');
+  _px(g, 14, 14, 36, 36, hexA(c, 0.12));
+  g.strokeStyle = hexA(c, 0.8);
+  g.lineWidth = 2;
+  g.strokeRect(13, 13, 38, 38);
+  // pins
+  for (let i = 0; i < 4; i++) {
+    const o = 20 + i * 8;
+    _px(g, o, 6, 4, 6, hexA(c, 0.55));
+    _px(g, o, 52, 4, 6, hexA(c, 0.55));
+    _px(g, 6, o, 6, 4, hexA(c, 0.55));
+    _px(g, 52, o, 6, 4, hexA(c, 0.55));
+  }
+  g.save();
+  g.translate(32, 32);
+  if (key === 'assault') {
+    g.strokeStyle = c;
+    g.lineWidth = 4;
+    g.beginPath(); g.moveTo(-10, 10); g.lineTo(10, -10); g.stroke();
+    g.beginPath(); g.moveTo(-10, -10); g.lineTo(10, 10); g.stroke();
+    _px(g, -4, -4, 8, 8, 'rgba(255,255,255,0.85)');
+  } else if (key === 'escort') {
+    g.fillStyle = hexA(c, 0.85);
+    g.beginPath();
+    g.moveTo(0, -13); g.lineTo(12, -7); g.lineTo(12, 4);
+    g.lineTo(0, 14); g.lineTo(-12, 4); g.lineTo(-12, -7);
+    g.closePath(); g.fill();
+    _px(g, -5, -4, 10, 3, 'rgba(4,20,16,0.85)');
+    _px(g, -2, -7, 3, 9, 'rgba(4,20,16,0.85)');
+  } else {
+    g.strokeStyle = c;
+    g.lineWidth = 3;
+    g.beginPath(); g.arc(0, 0, 11, 0, TAU); g.stroke();
+    _px(g, -3, -3, 6, 6, c);
+    _px(g, 8, -12, 3, 3, hexA(c, 0.7));
+    _px(g, -11, 8, 3, 3, hexA(c, 0.5));
+  }
+  g.restore();
+  _icoFrame(g, col);
+}
+
+/* generic glyph used by system research nodes */
+function drawTechGlyph(g, key, col) {
+  g.strokeStyle = hexA(col, 0.85);
+  g.lineWidth = 3;
+  if (key === 'sys_sonar') {
+    for (let i = 1; i <= 3; i++) {
+      g.strokeStyle = hexA(col, 0.85 - i * 0.2);
+      g.beginPath(); g.arc(32, 40, i * 9, -Math.PI * 0.85, -Math.PI * 0.15); g.stroke();
+    }
+    _px(g, 30, 38, 4, 8, col);
+    _px(g, 27, 46, 10, 4, hexA(col, 0.7));
+    g.strokeStyle = hexA(col, 0.35);
+    g.setLineDash([3, 5]);
+    g.beginPath(); g.arc(32, 40, 30, -Math.PI * 0.9, -Math.PI * 0.1); g.stroke();
+    g.setLineDash([]);
+  } else if (key === 'sys_armor') {
+    g.fillStyle = hexA(col, 0.75);
+    g.beginPath();
+    g.moveTo(32, 6); g.lineTo(52, 14); g.lineTo(52, 34);
+    g.lineTo(32, 58); g.lineTo(12, 34); g.lineTo(12, 14);
+    g.closePath(); g.fill();
+    g.strokeStyle = 'rgba(4,14,20,0.85)';
+    g.lineWidth = 2;
+    g.beginPath(); g.moveTo(32, 14); g.lineTo(32, 48); g.stroke();
+    g.beginPath(); g.moveTo(20, 26); g.lineTo(44, 26); g.stroke();
+    _px(g, 26, 20, 12, 32, hexA('#ffffff', 0.08));
+  } else {
+    g.beginPath(); g.arc(32, 32, 18, 0, TAU); g.stroke();
+    _px(g, 30, 18, 4, 28, col);
+    _px(g, 18, 30, 28, 4, col);
+  }
+  _icoFrame(g, col);
+}
+
+function drawPartIcon(g, slot, key, w, h, faction) {
+  const f = faction || (typeof G !== 'undefined' && G.faction) || 'earthian';
+  const fac = (typeof FACTIONS !== 'undefined' && FACTIONS[f]) ? FACTIONS[f] : { color: '#5fd0ff' };
+  const col = fac.color || '#5fd0ff';
+  const S = Math.min(w, h) / 64;
+  g.save();
+  g.imageSmoothingEnabled = false;
+  g.scale(S, S);
+  if (slot === 'hull') drawHullIcon(g, key, f, col);
+  else if (slot === 'weapon') drawWeaponIcon(g, key, col);
+  else if (slot === 'chip') drawChipIcon(g, key, col);
+  else drawTechGlyph(g, key, col);
+  g.restore();
+}
+
+/* Paint every <canvas data-ico="slot:key"> inside root. */
+function paintIcons(root) {
+  const el = root || document;
+  const list = el.querySelectorAll('canvas[data-ico]');
+  for (const cv of list) {
+    const spec = (cv.dataset.ico || '').split(':');
+    if (spec.length < 2) continue;
+    const g = cv.getContext('2d');
+    g.clearRect(0, 0, cv.width, cv.height);
+    drawPartIcon(g, spec[0], spec[1], cv.width, cv.height, cv.dataset.fac || undefined);
+  }
+}
+
+
 /* ===== 01_core.js ===== */
 'use strict';
 /* ============================================================
@@ -732,6 +1105,23 @@ const G = {
   paused: false,
   setom: true,
   sound: true,
+  tech: null,
+  techOpen: false,
+  techSel: null,
+  fog: null,
+  sites: [],
+  mines: [],
+  skills: null,
+  sonar: null,
+  pings: [],
+  reveals: [],
+  ruinsFound: 0,
+  shake: null,
+  rings: [],
+  orderFx: [],
+  alerts: [],
+  hitSparks: [],
+  overloadT: 0,
   gold: 0,
   edilium: 0,
   tradeProfit: 0,
@@ -848,7 +1238,38 @@ const Sfx = {
   boom(big) { this.noise(big ? 0.7 : 0.28, big ? 0.6 : 0.3, big ? 380 : 900); if (big) this.tone(70, 0.5, 'sine', 0.3, 35); },
   coin() { this.tone(1180, 0.06, 'sine', 0.08); setTimeout(() => this.tone(1560, 0.09, 'sine', 0.07), 55); },
   build() { this.tone(300, 0.12, 'triangle', 0.08, 450); },
-  warn() { this.tone(220, 0.18, 'square', 0.07); setTimeout(() => this.tone(180, 0.22, 'square', 0.07), 160); }
+  warn() { this.tone(220, 0.18, 'square', 0.07); setTimeout(() => this.tone(180, 0.22, 'square', 0.07), 160); },
+  ping() {
+    this.tone(1240, 0.55, 'sine', 0.16, 300);
+    setTimeout(() => this.tone(880, 0.5, 'sine', 0.09, 220), 90);
+    setTimeout(() => this.tone(560, 0.6, 'sine', 0.05, 150), 190);
+    this.noise(0.30, 0.10, 1800);
+  },
+  heal() {
+    this.tone(520, 0.16, 'sine', 0.10, 780);
+    setTimeout(() => this.tone(780, 0.22, 'sine', 0.09, 1040), 110);
+    setTimeout(() => this.tone(1040, 0.28, 'sine', 0.06, 1300), 230);
+  },
+  overload() {
+    this.tone(160, 0.28, 'sawtooth', 0.12, 420);
+    setTimeout(() => this.tone(420, 0.35, 'square', 0.08, 620), 120);
+    this.noise(0.22, 0.12, 1200);
+  },
+  research() {
+    this.tone(660, 0.10, 'square', 0.07);
+    setTimeout(() => this.tone(880, 0.10, 'square', 0.07), 90);
+    setTimeout(() => this.tone(1180, 0.22, 'sine', 0.09), 180);
+  },
+  loot() {
+    this.tone(1040, 0.05, 'square', 0.05);
+    setTimeout(() => this.tone(1420, 0.07, 'square', 0.045), 50);
+  },
+  crit() { this.tone(180, 0.06, 'square', 0.08, 90); this.tone(1400, 0.05, 'sine', 0.05); },
+  alarm() {
+    this.tone(300, 0.16, 'square', 0.09);
+    setTimeout(() => this.tone(240, 0.18, 'square', 0.09), 150);
+    setTimeout(() => this.tone(300, 0.20, 'square', 0.08), 330);
+  }
 };
 
 
@@ -1006,6 +1427,28 @@ const WEAPONS = {
     proj: { earthian: 'beam', atlantean: 'beam' },
     color: { earthian: '#7cf0c8', atlantean: '#8cffcf' }
   },
+  plasma: {
+    key: 'plasma', slot: 'plasma', dmg: 44, range: 360, cd: 1.9, projSpeed: 430, splash: 0, aoe: 0, pierce: 2,
+    costG: 190, costE: 18, buildTime: 3.2,
+    names: { earthian: '플라즈마 중화기', atlantean: '중력파 중화기' },
+    descs: {
+      earthian: '과열된 플라즈마를 일직선으로 발사한다. 느리지만 관통하여 여러 적을 태운다.',
+      atlantean: '응축한 중력파를 발사한다. 전방의 적 함선을 꿰뚫고 지나간다.'
+    },
+    proj: { earthian: 'plasma', atlantean: 'plasma' },
+    color: { earthian: '#ffa8f4', atlantean: '#c98bff' }
+  },
+  mine: {
+    key: 'mine', slot: 'mine', dmg: 52, range: 0, cd: 3.2, projSpeed: 0, splash: 68, aoe: 1,
+    costG: 150, costE: 14, buildTime: 3,
+    names: { earthian: '기뢰 부설기', atlantean: '음파 기뢰관' },
+    descs: {
+      earthian: '항로에 기뢰를 부설한다. 적이 접근하면 폭발해 광역 피해를 준다. 해역 봉쇄용.',
+      atlantean: '음파를 응축한 기뢰를 심는다. 접근한 적 함대를 갈라놓는다.'
+    },
+    proj: { earthian: 'mine', atlantean: 'mine' },
+    color: { earthian: '#8ef0c0', atlantean: '#7cf0c8' }
+  },
   none: {
     key: 'none', slot: 'none', dmg: 0, range: 0, cd: 1, projSpeed: 0, splash: 0, aoe: 0,
     costG: 0, costE: 0, buildTime: 0,
@@ -1049,9 +1492,10 @@ const MISSIONS = [
     budget: { gold: 1100, edilium: 150 },
     objectives: [
       { key: 'trade', type: 'trade', text: '교역 이익', target: 650, required: true },
-      { key: 'pirate', type: 'killTag', tag: 'pirateNest', text: '해적 모함 「그리마」 격파', required: true }
+      { key: 'pirate', type: 'killTag', tag: 'pirateNest', text: '해적 모함 「그리마」 격파', required: true },
+      { key: 'ruins', type: 'ruins', text: '해저 유적 조사 (보조)', target: 2, required: false }
     ],
-    hint: '수송선을 선택하고 ‘자동 교역’을 켜면 대도시에서 사서 개척도시에 팔아 줍니다. 해적이 항로를 노리니 호위함을 붙이세요.',
+    hint: '정찰정은 시야가 넓습니다. 안개 너머를 밝히며 유적과 광맥을 찾고, 수송선을 선택해 도시를 클릭하면 교역합니다. 연구(T)로 잠수함과 어뢰를 먼저 여세요.',
     layout: {
       player: { x: 620, y: 1880 },
       enemy: null,
@@ -1087,9 +1531,10 @@ const MISSIONS = [
     budget: { gold: 1500, edilium: 220 },
     objectives: [
       { key: 'enemy', type: 'killTag', tag: 'enemyMother', text: '적 모함 격파', required: true },
+      { key: 'explore', type: 'explore', text: '전장의 안개 탐험 (보조)', target: 55, required: false },
       { key: 'trade', type: 'trade', text: '교역 이익 (보조)', target: 600, required: false }
     ],
-    hint: '적은 60초 간격으로 증원 함대를 보냅니다. 수송선으로 경제를 돌리면서 구축함과 호위함을 섞어 편성하세요. 모함을 직접 이동시켜 전선을 밀 수도 있습니다.',
+    hint: '소나 핑(Q)으로 안개 너머 적 증원을 미리 찍으세요. 해저 유적과 광맥은 골드·에딜륨·연구 가속을 줍니다. 연구(T)로 구축함과 플라즈마 중화기를 여세요.',
     layout: {
       player: { x: 620, y: 1900 },
       enemy: { x: 3020, y: 560, hp: 3600, name: '적 모함' },
@@ -1672,16 +2117,29 @@ function unitDisplayName(u) {
 
 function entityRadius(e) { return e.radius || 10; }
 
+/* Tech bonuses applied to newly produced player hulls. */
+function playerHpMul() {
+  let m = 1;
+  if (typeof techDone === 'function' && techDone('sys_armor')) m *= 1.15;
+  return m;
+}
+function overloadMul(owner) {
+  return (owner === 'player' && G.overloadT > 0) ? 1.45 : 1;
+}
+
 function findNearestEnemy(unit, range, includeMotherships) {
   let best = null, bestD = range * range;
+  const playerVision = unit.owner === 'player' && typeof G.fog !== 'undefined' && G.fog;
   for (const u of G.units) {
     if (u.dead || u === unit || !isHostile(unit.owner, u.owner)) continue;
+    if (playerVision && !fogVisibleEntity(u)) continue;
     const d = dist2(unit.x, unit.y, u.x, u.y);
     if (d < bestD) { bestD = d; best = u; }
   }
   if (includeMotherships !== false) {
     for (const m of G.motherships) {
       if (m.dead || !isHostile(unit.owner, m.owner)) continue;
+      if (playerVision && !fogVisibleEntity(m)) continue;
       const rr = range + m.radius * 0.7;
       const d = dist2(unit.x, unit.y, m.x, m.y);
       if (d < rr * rr && d < bestD) { bestD = d; best = m; }
@@ -1845,8 +2303,9 @@ class Unit {
     this.docking = false;
   }
 
-  takeDamage(amount, fromX, fromY) {
+  takeDamage(amount, fromX, fromY, fromOwner) {
     if (this.dead) return;
+    if (fromOwner) this.lastHitBy = fromOwner;
     const dmg = Math.max(1, amount - this.armor * 0.6);
     this.hp -= dmg;
     this.dmgTaken += dmg;
@@ -1865,7 +2324,18 @@ class Unit {
     if (this.dead) return;
     this.dead = true;
     this.hp = 0;
-    spawnExplosion(this.x, this.y, this.radius * 2.2, this.color);
+    const big = this.hullKey === 'destroyer' || this.hullKey === 'freighter';
+    spawnExplosion(this.x, this.y, this.radius * (big ? 2.6 : 2.2), this.color);
+    spawnParticles(this.x, this.y, Math.min(16, Math.max(5, Math.round(this.radius))), this.color, 'debris', 100);
+    shakeScreen(big ? 7 : 3, 0.32);
+    if (this.owner !== 'player' && this.lastHitBy === 'player') {
+      const g = randInt(14, 38);
+      const e = Math.random() < 0.38 ? randInt(2, 7) : 0;
+      G.gold += g;
+      addFloater(this.x, this.y - this.radius - 10, '+' + g + 'G', '#ffd166');
+      if (e) { G.edilium += e; addFloater(this.x + 18, this.y - this.radius - 26, '+' + e + 'E', '#8ef0c0'); }
+      Sfx.loot();
+    }
     if (this.owner === 'player') { G.losses++; toast('아군 ' + HULLS[this.hullKey].short + ' 격침', 'bad'); }
     else if (this.owner === 'enemy') G.kills++;
     else if (this.owner === 'pirate' && this.tag !== 'pirateNest') G.kills += 0.5;
@@ -2060,12 +2530,16 @@ class Unit {
   /* ------------ combat ------------ */
   tryFire(target) {
     if (!target || target.dead || this.cd > 0) return;
-    if (this.weaponKey === 'support' || this.weaponKey === 'none') return;
+    if (this.weaponKey === 'support' || this.weaponKey === 'none' || this.weaponKey === 'mine') return;
     const dx = target.x - this.x, dy = target.y - this.y;
     const d = Math.hypot(dx, dy);
     if (d > this.range + target.radius * 0.6) return;
     if (!G.map.lineClear(this.x, this.y, target.x, target.y, 0)) return;
     this.cd = this.cdMax;
+    const wspec = WEAPONS[this.weaponKey] || {};
+    const crit = Math.random() < 0.12;
+    let dmg = this.dmg * overloadMul(this.owner);
+    if (crit) dmg *= 2;
     let tx = target.x, ty = target.y;
     if (this.projType === 'pulse' || this.projType === 'plasma') {
       const tt = d / Math.max(200, this.projSpeed);
@@ -2084,12 +2558,14 @@ class Unit {
     const ox = mx, oy = my;
     G.projectiles.push(new Projectile({
       x: ox, y: oy, target: target, faction: this.faction, owner: this.owner,
-      speed: this.projSpeed, dmg: this.dmg, splash: this.splash, kind: this.projType,
-      color: this.weaponColor, angle: ang, radius: this.radius
+      speed: this.projSpeed, dmg: dmg, splash: this.splash, kind: this.projType,
+      color: this.weaponColor, angle: ang, radius: this.radius,
+      crit: crit, pierce: wspec.pierce || 0
     }));
     if (this.owner === 'player' && Math.random() < 0.35) Sfx.fire(this.projType);
+    if (crit) Sfx.crit();
     // muzzle flash
-    spawnParticles(ox, oy, 2, this.weaponColor, 'spark', 60);
+    spawnParticles(ox, oy, crit ? 4 : 2, this.weaponColor, 'spark', 60);
     this.mountFlash = 0.12;
     this.angle = angleLerp(this.angle, ang, 0.35);
   }
@@ -2099,6 +2575,12 @@ class Unit {
     this.age += dt;
     this.cd -= dt;
     this.retarget -= dt;
+    if (this.weaponKey === 'mine' && this.cd <= 0) {
+      if (this.owner === 'player' || this.order.type === 'move' || Math.random() < 0.04) {
+        layMine(this);
+        this.cd = this.cdMax;
+      }
+    }
     this.repathTimer -= dt;
     this.tradeWait -= dt;
     this.hitFlash = Math.max(0, this.hitFlash - dt);
@@ -2162,7 +2644,7 @@ class Unit {
     // AI target selection
     if (this.retarget <= 0) {
       this.retarget = rand(0.35, 0.6);
-      const isSupport = this.weaponKey === 'support';
+      const isSupport = this.weaponKey === 'support' || this.weaponKey === 'mine';
       if (!isSupport && this.weaponKey !== 'none') {
         let manual = this.order.type === 'attack' ? this.order.target : null;
         if (manual && (manual.dead)) { this.order = { type: 'idle' }; manual = null; }
@@ -2235,13 +2717,13 @@ class Unit {
     }
 
     // auto-fire while repositioning (turreted weapons)
-    if (this.target && !this.target.dead && this.weaponKey !== 'support' && this.weaponKey !== 'none' && this.order.type !== 'attack') {
+    if (this.target && !this.target.dead && this.weaponKey !== 'support' && this.weaponKey !== 'none' && this.weaponKey !== 'mine' && this.order.type !== 'attack') {
       const dd = dist(this.x, this.y, this.target.x, this.target.y);
       if (dd <= this.range + this.target.radius * 0.6) this.tryFire(this.target);
     }
 
     // return fire at nearby attackers while closing on a distant ordered target
-    if (this.order.type === 'attack' && this.target && !this.target.dead && this.weaponKey !== 'support' && this.weaponKey !== 'none') {
+    if (this.order.type === 'attack' && this.target && !this.target.dead && this.weaponKey !== 'support' && this.weaponKey !== 'none' && this.weaponKey !== 'mine') {
       const dd = dist(this.x, this.y, this.target.x, this.target.y);
       if (dd > this.range + this.target.radius * 0.6) {
         const near = findNearestEnemy(this, this.range, true);
@@ -2311,13 +2793,16 @@ class Projectile {
     this.kind = o.kind || 'pulse';
     this.color = o.color || '#9ff0ff';
     this.angle = o.angle || 0;
+    this.crit = !!o.crit;
+    this.pierce = o.pierce || 0;
+    this.hitSet = null;
     this.life = 3.2;
     this.dead = false;
     this.trail = [];
     const a = this.angle;
     this.vx = Math.cos(a) * this.speed;
     this.vy = Math.sin(a) * this.speed;
-    this.size = this.kind === 'torpedo' ? 4.5 : this.kind === 'sonic' ? 10 : 2.6;
+    this.size = this.kind === 'torpedo' ? 4.5 : this.kind === 'sonic' ? 10 : this.kind === 'plasma' ? 7 : 2.6;
     this.age = 0;
     this.radius = o.radius || 10;
   }
@@ -2333,8 +2818,8 @@ class Projectile {
       this.vx = Math.cos(this.angle) * this.speed;
       this.vy = Math.sin(this.angle) * this.speed;
     }
-    this.trail.push({ x: this.x, y: this.y, t: 0.35 });
-    if (this.trail.length > 12) this.trail.shift();
+    this.trail.push({ x: this.x, y: this.y, t: this.kind === 'plasma' ? 0.3 : 0.35 });
+    if (this.trail.length > (this.kind === 'plasma' ? 16 : 12)) this.trail.shift();
     for (const p of this.trail) p.t -= dt;
     const steps = Math.max(1, Math.ceil(this.speed * dt / 18));
     for (let s = 0; s < steps; s++) {
@@ -2342,7 +2827,23 @@ class Projectile {
       this.y += this.vy * dt / steps;
       if (this.x < 0 || this.y < 0 || this.x > G.map.w || this.y > G.map.h) { this.dead = true; return; }
       const hit = this.checkHit();
-      if (hit) { this.impact(hit); return; }
+      if (hit) {
+        if (this.kind === 'plasma' && this.pierce > 0) {
+          if (!this.hitSet) this.hitSet = new Set();
+          if (!this.hitSet.has(hit)) {
+            this.hitSet.add(hit);
+            hit.takeDamage(this.dmg, this.x, this.y, this.owner);
+            impactSpark(this.x, this.y, this.color, this.crit, this.crit ? 22 : 16);
+            if (this.crit) addFloater(hit.x, hit.y - (hit.radius || 12) - 6, '치명타!', '#ffe08a');
+            spawnParticles(this.x, this.y, 6, this.color, 'spark', 60);
+            this.pierce--;
+          }
+          if (this.pierce <= 0) { this.dead = true; return; }
+        } else {
+          this.impact(hit);
+          return;
+        }
+      }
     }
     if (Math.random() < 0.4) {
       spawnParticles(this.x, this.y, 1, this.color, this.kind === 'torpedo' ? 'bubble' : 'spark', 8);
@@ -2355,37 +2856,63 @@ class Projectile {
     let best = null, bestD = Infinity;
     for (const u of G.units) {
       if (u.dead || u.owner === this.owner || !isHostile(u.owner, this.owner)) continue;
+      if (this.hitSet && this.hitSet.has(u)) continue;
       const d = dist(this.x, this.y, u.x, u.y);
       if (d < u.radius + 5 && d < bestD) { bestD = d; best = u; }
     }
     for (const m of G.motherships) {
       if (m.dead || m.owner === this.owner || !isHostile(m.owner, this.owner)) continue;
+      if (this.hitSet && this.hitSet.has(m)) continue;
       const d = dist(this.x, this.y, m.x, m.y);
       if (d < m.radius + 5 && d < bestD) { bestD = d; best = m; }
+    }
+    if (G.sites) {
+      for (const s of G.sites) {
+        if (s.dead || s.siteType !== 'outpost') continue;
+        if (s.owner === this.owner || !isHostile(s.owner, this.owner)) continue;
+        if (this.hitSet && this.hitSet.has(s)) continue;
+        const d = dist(this.x, this.y, s.x, s.y);
+        if (d < s.radius + 5 && d < bestD) { bestD = d; best = s; }
+      }
     }
     return best;
   }
   impact(target) {
     this.dead = true;
+    impactSpark(this.x, this.y, this.color, this.crit, this.kind === 'sonic' ? 24 : 14);
     spawnParticles(this.x, this.y, this.kind === 'sonic' ? 12 : 5, this.color, 'spark', 70);
     if (this.splash > 0) {
       G.explosions.push({ x: this.x, y: this.y, r: 4, maxR: this.splash, life: 0.32, maxLife: 0.32, color: this.color });
+      addRing(this.x, this.y, 4, this.splash, 0.32, this.color);
+      shakeScreen(this.splash > 60 ? 4 : 2, 0.2);
       for (const u of G.units) {
         if (u.dead || !isHostile(u.owner, this.owner)) continue;
         const d = dist(this.x, this.y, u.x, u.y);
         if (d < this.splash + u.radius) {
           const fall = 1 - clamp(d / (this.splash + u.radius), 0, 1);
-          u.takeDamage(this.dmg * (0.55 + 0.45 * fall), this.x, this.y);
+          u.takeDamage(this.dmg * (0.55 + 0.45 * fall), this.x, this.y, this.owner);
         }
       }
       for (const m of G.motherships) {
         if (m.dead || !isHostile(m.owner, this.owner)) continue;
         const d = dist(this.x, this.y, m.x, m.y);
-        if (d < this.splash + m.radius * 0.5) m.takeDamage(this.dmg * 0.8, this.x, this.y);
+        if (d < this.splash + m.radius * 0.5) m.takeDamage(this.dmg * 0.8, this.x, this.y, this.owner);
       }
+      if (G.sites) {
+        for (const s of G.sites) {
+          if (s.dead || s.siteType !== 'outpost' || !isHostile(s.owner, this.owner)) continue;
+          if (dist(this.x, this.y, s.x, s.y) < this.splash + s.radius) siteTakeDamage(s, this.dmg * 0.8, this.x, this.y, this.owner);
+        }
+      }
+      if (this.crit) addFloater(this.x, this.y - 20, '치명타!', '#ffe08a');
+      Sfx.hit();
     } else {
-      if (target && !target.dead) target.takeDamage(this.dmg, this.x, this.y);
-      if (Math.random() < 0.35) Sfx.hit();
+      if (target && !target.dead) {
+        if (target.siteType === 'outpost') siteTakeDamage(target, this.dmg, this.x, this.y, this.owner);
+        else target.takeDamage(this.dmg, this.x, this.y, this.owner);
+      }
+      if (this.crit) addFloater(this.x, this.y - 18, '치명타!', '#ffe08a');
+      if (Math.random() < 0.5) Sfx.hit();
     }
   }
 }
@@ -2531,12 +3058,12 @@ class Mothership {
 
   spawnUnit(design, announce) {
     const p = G.map.randomOpenNear(this.x, this.y, this.radius + 26, this.radius + 90);
+    const hpMul = this.owner === 'player' ? playerHpMul() : (this.owner === 'pirate' ? 0.85 : 1);
     const u = new Unit({
       faction: this.owner === 'player' ? G.faction : (this.owner === 'enemy' ? ownerFaction('enemy') : 'pirate'),
       owner: this.owner, hull: design.hull, weapon: design.weapon, chip: design.chip,
-      mount: design.mount, x: p.x, y: p.y, tag: this.tag
+      mount: design.mount, x: p.x, y: p.y, tag: this.tag, hpMul: hpMul
     });
-    if (this.owner === 'pirate') u.hpMul = 0.85;
     G.units.push(u);
     spawnParticles(p.x, p.y, 8, u.color, 'bubble', 30);
     if (announce && this.owner === 'player') {
@@ -2559,11 +3086,13 @@ class Mothership {
     return { ok: true, cost: st };
   }
 
-  takeDamage(amount) {
+  takeDamage(amount, fromX, fromY, fromOwner) {
     if (this.dead) return;
+    if (fromOwner) this.lastHitBy = fromOwner;
     const dmg = Math.max(1, amount * 0.9);
     this.hp -= dmg;
     this.hitFlash = 0.18;
+    impactSpark(fromX !== undefined ? fromX : this.x, fromY !== undefined ? fromY : this.y, this.color, false, 16);
     if (this.hp <= 0) this.die();
   }
 
@@ -2577,6 +3106,9 @@ class Mothership {
       }, i * 130);
     }
     spawnExplosion(this.x, this.y, this.radius * 2.6, this.color);
+    spawnParticles(this.x, this.y, 40, this.color, 'debris', 180);
+    shakeScreen(16, 0.9);
+    addRing(this.x, this.y, 20, 520, 1.2, this.color);
     Sfx.boom(true);
     if (this.owner === 'player') {
       toast('모함이 파괴되었습니다', 'bad');
@@ -2616,10 +3148,12 @@ function spawnParticles(x, y, n, color, type, power) {
   for (let i = 0; i < n; i++) {
     const a = rand(0, TAU);
     const sp = rand(0.2, 1) * (power || 40) * (type === 'bubble' ? 0.5 : 1);
+    const debris = type === 'debris';
     G.particles.push({
       x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - (type === 'bubble' ? rand(15, 45) : 0),
-      life: rand(0.5, 1.4), maxLife: 1.4, size: rand(1.2, type === 'smoke' ? 7 : 3.4),
-      color, type: type || 'spark', drag: type === 'bubble' ? 0.4 : 2.2, wob: rand(0, TAU)
+      life: debris ? rand(1.4, 2.6) : rand(0.5, 1.4), maxLife: debris ? 2.6 : 1.4,
+      size: rand(1.2, type === 'smoke' ? 7 : debris ? 4 : 3.4),
+      color, type: type || 'spark', drag: type === 'bubble' ? 0.4 : debris ? 0.7 : 2.2, wob: rand(0, TAU)
     });
   }
 }
@@ -2760,7 +3294,8 @@ function updateAI(dt) {
         G.waveIndex++;
         spawnEnemyWave(w.units, em);
         toast('적 증원 함대 접근 — ' + w.units.length + '척', 'bad');
-        Sfx.warn();
+        addAlert(em.x, em.y, '적 증원', 6);
+        Sfx.alarm();
       }
     }
   }
@@ -2797,7 +3332,15 @@ function updateAI(dt) {
         const close = G.units.filter(u => u.owner === 'player' && !u.dead && dist(p.x, p.y, u.x, u.y) < 620);
         if (close.length) cand = pick(close);
       }
-      if (cand) p.issueAttack(cand);
+      if (cand) {
+        p.issueAttack(cand);
+        if (G.time - (G.lastRaidWarn || -99) > 12 && dist(p.x, p.y, (G.player || p).x, (G.player || p).y) < 1400) {
+          G.lastRaidWarn = G.time;
+          addAlert(p.x, p.y, '해적 기습', 4);
+          toast('해적이 항로를 습격합니다 — 호위함을 배치하세요', 'bad');
+          Sfx.alarm();
+        }
+      }
     }
   }
 }
@@ -2818,6 +3361,8 @@ function tagAlive(tag) {
 function objectiveProgress(o) {
   if (o.type === 'trade') return G.tradeProfit;
   if (o.type === 'killTag') return tagAlive(o.tag) ? 0 : 1;
+  if (o.type === 'ruins') return G.ruinsFound || 0;
+  if (o.type === 'explore') return fogExplorePct();
   return 0;
 }
 
@@ -2832,6 +3377,7 @@ function checkObjectives(dt) {
     let done = false;
     if (o.type === 'trade') done = p >= o.target;
     else if (o.type === 'killTag') done = p >= 1;
+    else if (o.type === 'ruins' || o.type === 'explore') done = p >= o.target;
     if (done) {
       o.done = true;
       changed = true;
@@ -3420,6 +3966,10 @@ function renderScene(tReal) {
   CX.translate(VW / 2, VH / 2);
   CX.scale(z, z);
   CX.translate(-G.cam.x, -G.cam.y);
+  if (G.shake && G.shake.t > 0) {
+    const k = G.shake.mag * (G.shake.t / (G.shake.dur || 0.4));
+    CX.translate(rand(-k, k), rand(-k, k));
+  }
   CX.imageSmoothingEnabled = false;
 
   if (terrainCanvas) CX.drawImage(terrainCanvas, 0, 0);
@@ -3428,14 +3978,24 @@ function renderScene(tReal) {
   drawFloorHaze(tReal, viewL, viewR, viewT, viewB);
   drawVentPlumes(tReal, viewL, viewR, viewT, viewB);
   drawFishSchools(tReal, viewL, viewR, viewT, viewB);
-  drawTradeRoutes(tReal);
   drawCityPlatforms(tReal);
+  drawSites(tReal);
+  if (G.fog) drawFogOverlay();
+  drawSiteMarkers(tReal);
+  drawTradeRoutes(tReal);
   drawOrderLines(tReal);
   drawMotherships(tReal, viewL, viewR, viewT, viewB);
   drawUnits(tReal, viewL, viewR, viewT, viewB);
+  drawMines(tReal);
   drawProjectiles(tReal);
   drawExplosions();
+  drawHitSparks();
   drawParticles();
+  drawRings();
+  drawSonarWave(tReal);
+  drawPings(tReal);
+  drawAlerts(tReal);
+  drawOrderFx(tReal);
   drawFloaters();
   drawMothershipLabels(tReal);
   drawSelectionBox();
@@ -3735,9 +4295,39 @@ function drawOrderLines(t) {
 /* ------------------------------------------------------------------ motherships */
 const MOTHER_SCALE = 0.86;
 
+function drawSiteMarkers(t) {
+  if (!G.sites) return;
+  for (const s of G.sites) {
+    if (s.dead) continue;
+    if (fogCellVisibleAt(s.x, s.y)) continue;
+    if (!fogCellExploredAt(s.x, s.y)) continue;
+    const col = s.siteType === 'ruin' ? '#8df1ff' : s.siteType === 'vein' ? '#8ef0c0' : '#ff8659';
+    const a = s.used ? 0.24 : 0.5 + Math.sin(t * 2 + s.seed) * 0.12;
+    CX.save();
+    CX.translate(s.x, s.y);
+    if (s.siteType === 'outpost') {
+      CX.fillStyle = hexA(col, a);
+      CX.fillRect(-4, -4, 8, 8);
+      CX.strokeStyle = hexA(col, a * 0.7);
+      CX.lineWidth = 1;
+      CX.strokeRect(-7.5, -7.5, 15, 15);
+    } else {
+      CX.strokeStyle = hexA(col, a);
+      CX.lineWidth = 1.5;
+      CX.beginPath();
+      CX.moveTo(0, -7); CX.lineTo(7, 0); CX.lineTo(0, 7); CX.lineTo(-7, 0);
+      CX.closePath(); CX.stroke();
+      CX.fillStyle = hexA(col, a * 0.5);
+      CX.fillRect(-2, -2, 4, 4);
+    }
+    CX.restore();
+  }
+}
+
 function drawMotherships(t, l, r, tp, bt) {
   for (const m of G.motherships) {
     if (m.dead) continue;
+    if (m.owner !== 'player' && !fogVisibleEntity(m)) continue;
     if (m.x < l - 260 || m.x > r + 260 || m.y < tp - 260 || m.y > bt + 260) continue;
     const bobY = Math.sin(m.bob + t * 0.7) * 3.4;
     const moving = m.order && m.order.type === 'move';
@@ -3840,6 +4430,7 @@ function drawMothershipLabels(t) {
   CX.textAlign = 'center';
   for (const m of G.motherships) {
     if (m.dead) continue;
+    if (m.owner !== 'player' && !fogVisibleEntity(m)) continue;
     const bobY = Math.sin(m.bob + t * 0.7) * 3.4;
     const by = m.y + bobY - m.radius - 26;
     const bw = Math.max(120, m.radius * 2.1);
@@ -3888,6 +4479,7 @@ function drawMothershipShape(g, faction, color, x, y, ang, radius, t, silhouette
 function drawUnits(t, l, r, tp, bt) {
   for (const u of G.units) {
     if (u.dead) continue;
+    if (u.owner !== 'player' && !fogVisibleEntity(u)) continue;
     if (u.x < l - 40 || u.x > r + 40 || u.y < tp - 40 || u.y > bt + 40) continue;
     drawUnit(u, t);
   }
@@ -3905,6 +4497,23 @@ function drawUnit(u, t) {
   halo.addColorStop(1, 'rgba(0,0,0,0)');
   CX.fillStyle = halo;
   CX.beginPath(); CX.arc(0, 0, r * 1.9, 0, TAU); CX.fill();
+
+  // overload aura — firepower buff readout on the hull
+  if (u.owner === 'player' && G.overloadT > 0) {
+    CX.strokeStyle = 'rgba(255,209,102,' + (0.35 + Math.sin(t * 9 + u.id) * 0.2) + ')';
+    CX.lineWidth = 1.5;
+    CX.beginPath(); CX.arc(0, 0, r + 7, 0, TAU); CX.stroke();
+  }
+  // sonar ping target diamond
+  if (u.pingT > 0) {
+    const a = clamp(u.pingT / 4.2, 0, 1);
+    CX.strokeStyle = 'rgba(255,120,120,' + (a * 0.9) + ')';
+    CX.lineWidth = 1;
+    const s = r + 9;
+    CX.beginPath();
+    CX.moveTo(0, -s); CX.lineTo(s, 0); CX.lineTo(0, s); CX.lineTo(-s, 0); CX.closePath();
+    CX.stroke();
+  }
 
   // shadow on the seabed
   CX.save();
@@ -4078,6 +4687,7 @@ function drawFreighterBody(g, style, col, u, t) {
 function drawProjectiles(t) {
   for (const p of G.projectiles) {
     if (p.dead) continue;
+    if (p.owner !== 'player' && !fogCellVisibleAt(p.x, p.y)) continue;
     const fac = p.owner === 'player' ? G.faction : (p.owner === 'enemy' ? (G.faction === 'earthian' ? 'atlantean' : 'earthian') : 'pirate');
     const fk = fac === 'atlantean' ? 'a' : 'e';
     CX.save();
@@ -4104,13 +4714,23 @@ function drawProjectiles(t) {
     } else if (p.kind === 'sonic') {
       drawSpr(CX, 'sonic', 0, 0, t * 3, 1, 0.9);
     } else if (p.kind === 'plasma') {
-      drawSpr(CX, 'plasma', 0, 0, t * 4, 1);
+      for (let i = 0; i < p.trail.length; i++) {
+        const tr = p.trail[i];
+        if (tr.t <= 0) continue;
+        CX.fillStyle = hexA(p.color, tr.t * 0.55);
+        CX.fillRect((tr.x - p.x) | 0, (tr.y - p.y) | 0, 2, 2);
+      }
+      CX.save();
+      CX.rotate(p.angle);
       CX.globalCompositeOperation = 'lighter';
-      const gr = CX.createRadialGradient(0, 0, 0, 0, 0, 9);
-      gr.addColorStop(0, hexA(p.color, 0.35));
-      gr.addColorStop(1, 'rgba(0,0,0,0)');
-      CX.fillStyle = gr;
-      CX.beginPath(); CX.arc(0, 0, 9, 0, TAU); CX.fill();
+      const pg = CX.createRadialGradient(0, 0, 0, 0, 0, 16);
+      pg.addColorStop(0, 'rgba(255,255,255,0.95)');
+      pg.addColorStop(0.35, hexA(p.color, 0.6));
+      pg.addColorStop(1, 'rgba(0,0,0,0)');
+      CX.fillStyle = pg;
+      CX.beginPath(); CX.ellipse(0, 0, 16, 7, 0, 0, TAU); CX.fill();
+      CX.restore();
+      drawSpr(CX, 'plasma', 0, 0, t * 4, 1.6, 0.95);
     } else {
       CX.save();
       CX.rotate(p.angle);
@@ -4156,6 +4776,16 @@ function drawParticles() {
       CX.fillStyle = hexA(p.color, a * 0.10);
       const s = p.size * (2 - a);
       CX.fillRect((p.x - s / 2) | 0, (p.y - s / 2) | 0, s, s);
+    } else if (p.type === 'debris') {
+      CX.save();
+      CX.translate(p.x, p.y);
+      CX.rotate((p.wob || 0) + (1 - a) * 4);
+      CX.fillStyle = hexA(p.color, a * 0.9);
+      const s = Math.max(1, Math.round(p.size * 0.9));
+      CX.fillRect(-s / 2, -s / 2, s, s);
+      CX.fillStyle = 'rgba(255,255,255,' + (a * 0.35) + ')';
+      CX.fillRect(-s / 2, -s / 2, Math.max(1, s - 1), 1);
+      CX.restore();
     } else {
       CX.fillStyle = hexA(p.color, a * 0.9);
       const s = Math.max(1, Math.round(p.size * a));
@@ -4306,18 +4936,33 @@ function drawMinimap() {
   if (!G.map) return;
   const sx = w / G.map.w, sy = h / G.map.h;
 
-  // pixel grid overlay
+  // fog covers the map first; only remembered terrain shows through
+  drawMinimapFog(g, w, h);
+
   g.fillStyle = 'rgba(120,220,255,0.04)';
   for (let x = 0; x < w; x += 16) g.fillRect(x, 0, 1, h);
 
   for (const c of G.cities) {
+    if (!fogCellExploredAt(c.x, c.y)) continue;
     g.fillStyle = c.type === 'metro' ? '#ffd166' : '#ff9d6b';
     g.fillRect((c.x * sx - 2) | 0, (c.y * sy - 2) | 0, 4, 4);
     g.fillStyle = 'rgba(0,0,0,0.6)';
     g.fillRect((c.x * sx) | 0, (c.y * sy) | 0, 1, 1);
   }
+
+  for (const s of (G.sites || [])) {
+    if (s.dead) continue;
+    if (!fogCellExploredAt(s.x, s.y)) continue;
+    if (s.siteType === 'ruin') g.fillStyle = s.used ? '#4a7f8c' : '#8df1ff';
+    else if (s.siteType === 'vein') g.fillStyle = s.used ? '#3d6a58' : '#8ef0c0';
+    else g.fillStyle = '#ff8659';
+    const px = (s.x * sx) | 0, py = (s.y * sy) | 0;
+    g.fillRect(px - 1, py - 1, 3, 3);
+  }
+
   for (const m of G.motherships) {
     if (m.dead) continue;
+    if (m.owner !== 'player' && !fogVisibleEntity(m)) continue;
     g.fillStyle = m.owner === 'player' ? '#9ff0ff' : (m.owner === 'enemy' ? '#ff8080' : '#ffab6b');
     g.fillRect((m.x * sx - 3) | 0, (m.y * sy - 3) | 0, 6, 6);
     g.strokeStyle = 'rgba(0,0,0,0.6)';
@@ -4325,9 +4970,20 @@ function drawMinimap() {
   }
   for (const u of G.units) {
     if (u.dead) continue;
+    if (u.owner !== 'player' && !fogVisibleEntity(u)) continue;
     g.fillStyle = u.owner === 'player' ? '#7fe3ff' : (u.owner === 'enemy' ? '#ff9a9a' : '#ffb98a');
     g.fillRect((u.x * sx) | 0, (u.y * sy) | 0, 2, 2);
   }
+
+  if (G.pings) {
+    for (const p of G.pings) {
+      const a = clamp(p.t / 4.2, 0, 1);
+      g.strokeStyle = 'rgba(255,' + (p.kind === 'unit' ? '154' : '209') + ',120,' + a + ')';
+      g.lineWidth = 1;
+      g.strokeRect((p.x * sx - 2) | 0, (p.y * sy - 2) | 0, 4, 4);
+    }
+  }
+
   const vw = VW / G.cam.zoom * sx, vh = VH / G.cam.zoom * sy;
   const vx = (G.cam.x - VW / (2 * G.cam.zoom)) * sx;
   const vy = (G.cam.y - VH / (2 * G.cam.zoom)) * sy;
@@ -4443,6 +5099,10 @@ function showTitle() {
   G.ended = false;
   G.time = 0;
   G.buildOpen = false;
+  G.techOpen = false;
+  G.fog = null;
+  G.sites = [];
+  G.mines = [];
   setHudVisible(false);
   showModal(`
   <div class="backdrop title-bg">
@@ -4455,6 +5115,7 @@ function showTitle() {
         <div class="title-deco">심해 전략 시뮬레이션</div>
         <p class="title-desc">혜성 티아마트 이후, 육지는 사라지고 바다만이 남았다.<br>
         지구인과 아틀란티스인 — 두 문명의 모함이 심해에서 마주친다.<br>
+        전장의 안개를 걷고, 해저 유적을 찾고, 테크트리를 연구하라.<br>
         유닛을 조합하고, 에딜륨을 교역하고, 적 모함을 격침하라.</p>
         <div class="title-menu">
           <button class="btn pri" data-act="mode" data-val="campaign">캠페인 시작</button>
@@ -4672,7 +5333,9 @@ function showHelp(from) {
         <div><span class="k">방향키</span> 화면 이동 · 가장자리 자동 이동</div>
         <div><span class="k">Space</span> 일시정지</div>
         <div><span class="k">1 / 2</span> 게임 속도 1배 / 2배</div>
-        <div><span class="k">B</span> 모함 도크(유닛 설계)</div>
+        <div><span class="k">B</span> 모함 도크(유닛 설계·생산)</div>
+        <div><span class="k">T</span> 연구 · 테크트리</div>
+        <div><span class="k">Q / W / E</span> 소나 핑 · 긴급 수리 · 화력 과부하</div>
         <div><span class="k">A</span> 전체 유닛 선택</div>
         <div><span class="k">S</span> SETOM 물결 효과 토글</div>
         <div><span class="k">H</span> 이 도움말</div>
@@ -4682,10 +5345,13 @@ function showHelp(from) {
       <hr>
       <h2 style="font-size:14px">심해 지휘 요령</h2>
       <ul class="tips">
-        <li><b>모함</b>을 선택하고 빈 해역을 클릭하면 본진을 직접 옮길 수 있습니다. 도크는 모함에서만 열립니다.</li>
-        <li><b>도크(B)</b>에서 선체·무장·AI 칩을 조합해 생산하세요. 설계도에서 <b>하드포인트(선수·포탑·선미·현측)</b>를 눌러 무장 위치를 고르면 외형·발사구·성능이 바뀝니다. 수송선에는 ‘교역 자동화’ 칩이 유용합니다.</li>
-        <li><b>수송선</b>을 선택하고 도시를 클릭하면 접안해 에딜륨을 사고팝니다. ‘자동 교역’을 켜면 최저가 도시와 최고가 도시를 스스로 오갑니다.</li>
-        <li><b>호위형</b> 유닛은 모함을 지키며 교전하고, <b>공격형</b> 유닛은 탐색 범위의 적을 선제 공격합니다.</li>
+        <li><b>전장의 안개</b> — 지도는 미탐험/탐험/시야 3단계입니다. <b>정찰정</b>은 시야가 가장 넓으니 앞세워 안개를 걷으세요. 모함·유닛 주변만 적의 움직임이 보입니다.</li>
+        <li><b>소나 핑(Q)</b> — 음파 링이 퍼지며 안개 너머의 적과 유적을 수 초간 투시합니다. 쿨타임이 있으니 적 증원이 예상될 때 쓰세요.</li>
+        <li><b>연구(T)</b> — 처음에는 정찰정·수송선·펄스 캐논·공격형 칩만 열려 있습니다. 골드와 에딜륨을 들여 8~18초 연구하면 잠수함·어뢰·수리등·플라즈마·기뢰·구축함 등이 열립니다. 도크의 잠긴 항목에는 필요한 연구가 표시됩니다.</li>
+        <li><b>탐험 보상</b> — 안개 속 <b>고대 유적</b>(골드·에딜륨·연구 가속), <b>에딜륨 광맥</b>(유닛을 붙여 채굴), <b>해적 전초기지</b>(부수면 큰 보상과 주변 해역 탐지)를 찾아가세요.</li>
+        <li><b>모함</b>을 선택하고 빈 해역을 클릭하면 본진을 직접 옮길 수 있습니다. 도크는 모함이 있어야 열립니다.</li>
+        <li><b>도크(B)</b>에서 선체·무장·AI 칩을 조합해 생산하세요. 설계도에서 <b>하드포인트(선수·포탑·선미·현측)</b>를 눌러 무장 위치를 고르면 외형·발사구·성능이 바뀝니다.</li>
+        <li><b>수송선</b>을 선택하고 도시를 클릭하면 접안해 에딜륨을 사고팝니다. ‘자동 교역’을 켜면 스스로 오갑니다.</li>
         <li>적 모함 격침이 승리 조건입니다. 아군 모함이 파괴되면 패배합니다. 해적은 양쪽 모두를 노립니다.</li>
       </ul>
       <div class="btn-row">
@@ -4709,6 +5375,7 @@ function showMenu() {
       <p class="sub">${MISSIONS[G.missionIndex].stage} · ${MISSIONS[G.missionIndex].name}</p>
       <div class="menu-list">
         <button class="btn pri" data-act="resume">계속 <small>${fmtTime(G.time)}</small></button>
+        <button class="btn" data-act="tech-open">연구 · 테크트리</button>
         <button class="btn" data-act="help" data-val="menu">조작법</button>
         <button class="btn ghost" data-act="restart">작전 재시작</button>
         <button class="btn ghost" data-act="title">타이틀로</button>
@@ -4842,7 +5509,9 @@ function onActionClick(e) {
       G.sound = !G.sound;
       Sfx.on = G.sound;
       if (G.sound) Sfx.init();
-      showHelp(G.helpReturn || 'game');
+      updateTopButtons();
+      if (modalOpen() && UI.modal.querySelector('.help-grid')) showHelp(G.helpReturn || 'game');
+      else toast(G.sound ? '사운드 켜짐' : '사운드 꺼짐', '');
       break;
     case 'resume':
       closeModal();
@@ -4878,16 +5547,47 @@ function onActionClick(e) {
     case 'dock':
       openDock();
       break;
+    case 'tech-open':
+      openTech();
+      break;
+    case 'tech-close':
+      closeTech();
+      break;
+    case 'research':
+      startResearch(val);
+      break;
+    case 'techsel':
+      G.techSel = val;
+      refreshTechUI(true);
+      break;
+    case 'skill':
+      useSkill(val);
+      break;
     case 'dock-close':
       closeDock();
       break;
     case 'part':
       if (btn.dataset.slot === 'hull') {
         const nh = btn.dataset.val;
+        if (!partUnlocked('hull', nh)) {
+          G.dockWarn = '연구 필요 — ' + partLockTechName('hull', nh);
+          refreshDock();
+          toast('잠긴 선체 — 연구(T): ' + partLockTechName('hull', nh), 'bad');
+          Sfx.warn();
+          break;
+        }
         G.design.hull = nh;
         if (!hullMounts(nh).some(s => s.type === G.design.mount)) G.design.mount = defaultMount(nh);
       } else {
-        G.design[btn.dataset.slot] = val;
+        const slot = btn.dataset.slot;
+        if (!partUnlocked(slot, val)) {
+          G.dockWarn = '연구 필요 — ' + partLockTechName(slot, val);
+          refreshDock();
+          toast('잠긴 부품 — 연구(T): ' + partLockTechName(slot, val), 'bad');
+          Sfx.warn();
+          break;
+        }
+        G.design[slot] = val;
       }
       G.dockWarn = '';
       refreshDock();
@@ -4936,16 +5636,41 @@ function updateTopButtons() {
   const bp = document.getElementById('btn-pause');
   const bs = document.getElementById('btn-speed');
   const bset = document.getElementById('btn-setom');
+  const bsnd = document.getElementById('btn-sound');
   if (bp) bp.textContent = G.paused ? '▶' : '❚❚';
   const badge = document.getElementById('pause-badge');
   if (badge) badge.classList.toggle('show', !!G.paused);
   if (bs) bs.textContent = G.speed + '×';
   if (bset) bset.classList.toggle('on', G.setom);
+  if (bsnd) {
+    bsnd.textContent = G.sound ? '♪' : '✕';
+    bsnd.classList.toggle('on', !!G.sound);
+    bsnd.classList.toggle('muted', !G.sound);
+    bsnd.setAttribute('aria-label', G.sound ? '음소거' : '소리 켜기');
+  }
 }
 
 function buildDesign() {
   const m = G.player;
   if (!m || m.dead) { toast('모함이 없습니다', 'bad'); return; }
+  if (!partUnlocked('hull', G.design.hull)) {
+    G.dockWarn = '연구 필요 — ' + partLockTechName('hull', G.design.hull);
+    refreshDock();
+    Sfx.warn();
+    return;
+  }
+  if (!partUnlocked('weapon', G.design.weapon)) {
+    G.dockWarn = '연구 필요 — ' + partLockTechName('weapon', G.design.weapon);
+    refreshDock();
+    Sfx.warn();
+    return;
+  }
+  if (!partUnlocked('chip', G.design.chip)) {
+    G.dockWarn = '연구 필요 — ' + partLockTechName('chip', G.design.chip);
+    refreshDock();
+    Sfx.warn();
+    return;
+  }
   const res = m.enqueue({ ...G.design });
   if (!res.ok) {
     G.dockWarn = res.msg;
@@ -5017,6 +5742,8 @@ function renderObjectives() {
     let prog = '';
     if (o.done) prog = ' <span class="p" style="color:#8ef0c0">완료</span>';
     else if (o.type === 'trade') prog = ' <span class="p">' + fmt(Math.min(o.progress, o.target)) + '/' + fmt(o.target) + '</span>';
+    else if (o.type === 'explore') prog = ' <span class="p">' + Math.min(o.progress, o.target) + '% / ' + o.target + '%</span>';
+    else if (o.target > 0) prog = ' <span class="p">' + fmt(Math.min(o.progress, o.target)) + '/' + fmt(o.target) + '</span>';
     html += '<div class="obj ' + (o.done ? 'done' : '') + '"><i>✓</i><span>' + o.text + prog + '</span></div>';
   }
   UI.obj.innerHTML = html;
@@ -5064,6 +5791,17 @@ function renderSelPanel() {
     return;
   }
   const e = sel[0];
+  if (e.kind === 'site') {
+    const pct = clamp(e.hp / e.maxHp * 100, 0, 100);
+    UI.sel.innerHTML = '<div class="sel-main">' +
+      '<div class="sel-head"><span class="sel-name">' + e.name + '</span><span class="sel-tag gold">해적</span></div>' +
+      '<div class="bar ' + (pct < 40 ? 'red' : '') + '"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="bar-label"><span>구조물 내구도</span><b>' + Math.round(e.hp) + ' / ' + Math.round(e.maxHp) + '</b></div>' +
+      '<div class="sel-stats desk-only"><span>방어포 <b>7</b></span><span>보상 <b>380G · 55E</b></span></div>' +
+      '<div class="sel-sub">아군을 선택한 뒤 이 전초기지를 클릭하면 공격합니다. 부수면 주변 해역이 밝혀집니다.</div>' +
+      '</div>';
+    return;
+  }
   if (e.kind === 'mother') {
     const isPlayer = e.owner === 'player';
     const pct = clamp(e.hp / e.maxHp * 100, 0, 100);
@@ -5164,6 +5902,7 @@ function renderCommands() {
   const mother = sel.find(e => e.kind === 'mother' && e.owner === 'player');
   const traders = units.filter(u => u.cargoMax > 0);
   let html = '<button class="cmd pri" data-act="dock"><span class="ic">▣</span>도크 <kbd>B</kbd></button>';
+  html += '<button class="cmd" data-act="tech-open"><span class="ic">✧</span>연구 <kbd>T</kbd></button>';
   if (!sel.length) {
     html += '<button class="cmd" data-act="selectall"><span class="ic">⬚</span>전체 선택 <kbd>A</kbd></button>' +
       '<button class="cmd" data-act="help" data-val="game"><span class="ic">?</span>도움말</button>' +
@@ -5209,6 +5948,12 @@ function updateHUD(dt) {
     renderSelPanel();
   }
   if (UI.cmdT <= 0) { UI.cmdT = 1.5; renderCommands(); }
+  UI.skillT = (UI.skillT || 0) - dt;
+  if (UI.skillT <= 0) { UI.skillT = 0.2; updateSkillsUI(); }
+  if (G.techOpen) {
+    UI.techT = (UI.techT || 0) - dt;
+    if (UI.techT <= 0) { UI.techT = 0.25; if (document.getElementById('tech-canvas')) paintTechTree(); updateTechLive(); }
+  }
   if (G.buildOpen) {
     UI.dockT -= dt;
     if (UI.dockT <= 0) { UI.dockT = 0.4; updateDockQueue(); }
@@ -5228,6 +5973,15 @@ function updateDockQueue() {
     h += '<div><span>대기 — ' + HULLS[q.design.hull].short + ' · ' + (WEAPONS[q.design.weapon].names[faction] || '') + '</span><b>' + q.time.toFixed(1) + 's</b></div>';
   }
   el.innerHTML = h || '<div style="color:#5b96b4">대기열 없음</div>';
+  // research strip inside the dock's research tab
+  const r = G.tech && G.tech.research;
+  const rb = document.getElementById('dock-run-bar');
+  const rp = document.getElementById('dock-run-p');
+  if (r && rb && rp) {
+    const p = Math.round(clamp(r.t / r.time, 0, 1) * 100);
+    rb.style.width = p + '%';
+    rp.textContent = p + '% (' + Math.max(0, Math.ceil(r.time - r.t)) + 's)';
+  }
 }
 
 /* ------------------------------ input ------------------------------ */
@@ -5327,13 +6081,23 @@ function pickAt(wx, wy) {
   let best = null, bestD = 1e9;
   for (const u of G.units) {
     if (u.dead) continue;
+    if (u.owner !== 'player' && !fogVisibleEntity(u)) continue;
     const d = dist(wx, wy, u.x, u.y);
     if (d < u.radius + 10 && d < bestD) { bestD = d; best = u; }
   }
   for (const m of G.motherships) {
     if (m.dead) continue;
+    if (m.owner !== 'player' && !fogVisibleEntity(m)) continue;
     const d = dist(wx, wy, m.x, m.y);
     if (d < m.radius * 0.95 && d < bestD) { bestD = d; best = m; }
+  }
+  if (G.sites) {
+    for (const s of G.sites) {
+      if (s.dead || s.siteType !== 'outpost') continue;
+      if (!fogCellExploredAt(s.x, s.y)) continue;
+      const d = dist(wx, wy, s.x, s.y);
+      if (d < s.radius + 10 && d < bestD) { bestD = d; best = s; }
+    }
   }
   return best;
 }
@@ -5351,7 +6115,7 @@ function clickAt(wx, wy, shift) {
     selectOnly(hit);
     return;
   }
-  const city = G.cities.find(c => dist(wx, wy, c.x, c.y) < c.radius);
+  const city = G.cities.find(c => dist(wx, wy, c.x, c.y) < c.radius && fogCellExploredAt(c.x, c.y));
   const units = selectedUnits();
   if (city && units.length) {
     const traders = units.filter(u => u.cargoMax > 0);
@@ -5377,6 +6141,7 @@ function clickAt(wx, wy, shift) {
       if (p) {
         mother.issueMove(p.cx * G.map.tile + 20, p.cy * G.map.tile + 20);
         Sfx.order();
+        addOrderFx(p.cx * G.map.tile + 20, p.cy * G.map.tile + 20, 'move');
         toast('모함 항로 지정', '');
         G.selDirty = true;
       }
@@ -5421,13 +6186,25 @@ function moveWithFormation(units, x, y) {
     u.autoTrade = false;
     u.issueMove(p.x, p.y);
   });
+  addOrderFx(x, y, 'move');
   G.selDirty = true;
 }
 
 function attackWith(units, target) {
-  const combat = units.filter(u => u.weaponKey !== 'support' && u.weaponKey !== 'none');
-  if (!combat.length) { toast('공격 가능한 유닛이 없습니다', 'bad'); return; }
+  const combat = units.filter(u => u.weaponKey !== 'support' && u.weaponKey !== 'none' && u.weaponKey !== 'mine');
+  if (!combat.length) {
+    const miners = units.filter(u => u.weaponKey === 'mine');
+    if (miners.length) {
+      for (const u of miners) u.issueMove(target.x, target.y);
+      toast('기뢰 부설함 이동 — 접근하면 기뢰를 부설합니다', '');
+      Sfx.order();
+      G.selDirty = true;
+      return;
+    }
+    toast('공격 가능한 유닛이 없습니다', 'bad'); return;
+  }
   for (const u of combat) u.issueAttack(target);
+  addOrderFx(target.x, target.y, 'attack');
   toast('교전 개시 — ' + (target.name || '적 함선'), '');
   Sfx.order();
   G.selDirty = true;
@@ -5455,7 +6232,7 @@ function onContextMenu(e) {
   if (hit && hit.owner !== 'player') {
     if (units.length) attackWith(units, hit);
   } else if (units.length) {
-    const city = G.cities.find(c => dist(w.x, w.y, c.x, c.y) < c.radius);
+    const city = G.cities.find(c => dist(w.x, w.y, c.x, c.y) < c.radius && fogCellExploredAt(c.x, c.y));
     if (city) {
       const traders = units.filter(u => u.cargoMax > 0);
       if (traders.length) {
@@ -5505,6 +6282,7 @@ function onKeyDown(e) {
     return;
   }
   if (k === 'Escape') {
+    if (G.techOpen) { closeTech(); return; }
     if (G.buildOpen) { closeDock(); return; }
     if (modalOpen()) {
       closeModal();
@@ -5520,7 +6298,11 @@ function onKeyDown(e) {
   if (k === '2') { G.speed = 2; updateTopButtons(); }
   if (k === 's' || k === 'S') { G.setom = !G.setom; updateTopButtons(); }
   if (k === 'b' || k === 'B') { if (!modalOpen()) openDock(); }
+  if (k === 't' || k === 'T') { if (!modalOpen()) openTech(); }
   if (k === 'a' || k === 'A') { if (!modalOpen()) selectAllUnits(); }
+  if (k === 'q' || k === 'Q') { if (!modalOpen()) useSkill('sonar'); }
+  if (k === 'w' || k === 'W') { if (!modalOpen()) useSkill('repair'); }
+  if (k === 'e' || k === 'E') { if (!modalOpen()) useSkill('overload'); }
   if (k === 'h' || k === 'H' || k === '?') { if (!modalOpen()) showHelp('game'); }
 }
 function onKeyUp(e) {
@@ -5588,39 +6370,81 @@ function dockSlotRow() {
   return html;
 }
 
+function partIconHTML(slot, key) {
+  return '<canvas class="opt-ico" data-ico="' + slot + ':' + key + '" data-fac="' + G.faction + '" width="68" height="68"></canvas>';
+}
+
 function dockPartsHTML() {
   const faction = G.faction;
   const tab = G.dockTab || 'hull';
   if (tab === 'hull') {
     return Object.values(HULLS).map(h => {
       const slots = hullMounts(h.key).length;
-      return `<button class="opt ${G.design.hull === h.key ? 'sel' : ''}" data-act="part" data-slot="hull" data-val="${h.key}">
-        <div class="ot"><span class="on">${h.name}</span><span class="oc">${h.costG}G · ${faction === 'atlantean' ? Math.round(h.costE * 0.8) : h.costE}E</span></div>
-        <div class="od">${h.desc}</div>
-        <div class="ometa">하드포인트 ${slots}곳 · 내구도 ${h.hp} · 속도 ${h.speed}</div>
+      const unlocked = partUnlocked('hull', h.key);
+      const techName = partLockTechName('hull', h.key);
+      return `<button class="opt ${G.design.hull === h.key ? 'sel' : ''} ${unlocked ? '' : 'locked'}" data-act="part" data-slot="hull" data-val="${h.key}">
+        ${partIconHTML('hull', h.key)}
+        <div class="opt-body">
+          <div class="ot"><span class="on">${h.name}</span><span class="oc">${unlocked ? h.costG + 'G · ' + (faction === 'atlantean' ? Math.round(h.costE * 0.8) : h.costE) + 'E' : '🔒 연구'}</span></div>
+          <div class="od">${unlocked ? h.desc : '필요 연구 — ' + techName}</div>
+          <div class="ometa">${unlocked ? '하드포인트 ' + slots + '곳 · 내구도 ' + h.hp + ' · 속도 ' + h.speed : '연구(T)에서 해금'}</div>
+        </div>
       </button>`;
     }).join('');
   }
   if (tab === 'weapon') {
     const ms = mountSpec(G.design);
-    return ['heavy', 'light', 'support', 'none'].map(k => {
+    return ['light', 'heavy', 'support', 'plasma', 'mine', 'none'].map(k => {
       const w = WEAPONS[k];
       const nm = w.names[faction] || w.names.earthian;
       const dsc = w.descs[faction] || w.descs.earthian;
+      const unlocked = partUnlocked('weapon', k);
+      const techName = partLockTechName('weapon', k);
       const perf = w.dmg
-        ? `${Math.round(w.dmg * ms.dmg * 10) / 10} 피해 · ${Math.round(w.range * ms.range)} 사거리 · ${((w.cd || 1) * ms.cd).toFixed(2)}s`
+        ? `${Math.round(w.dmg * ms.dmg * 10) / 10} 피해 · ${w.range ? Math.round(w.range * ms.range) + ' 사거리' : '근접 부설'} · ${((w.cd || 1) * ms.cd).toFixed(2)}s`
         : (w.heal ? `${w.heal}/s 수리 · ${Math.round(w.range * ms.range)} 사거리` : '무장 없음');
-      return `<button class="opt ${G.design.weapon === k ? 'sel' : ''}" data-act="part" data-slot="weapon" data-val="${k}">
-        <div class="ot"><span class="on">${nm}</span><span class="oc">${w.costG}G · ${faction === 'atlantean' ? Math.round(w.costE * 0.8) : w.costE}E</span></div>
-        <div class="od">${dsc}</div>
-        <div class="ometa">${perf} · ${ms.short} 장착</div>
+      return `<button class="opt ${G.design.weapon === k ? 'sel' : ''} ${unlocked ? '' : 'locked'}" data-act="part" data-slot="weapon" data-val="${k}">
+        ${partIconHTML('weapon', k)}
+        <div class="opt-body">
+          <div class="ot"><span class="on">${nm}</span><span class="oc">${unlocked ? (k === 'none' ? '무료' : w.costG + 'G · ' + (faction === 'atlantean' ? Math.round(w.costE * 0.8) : w.costE) + 'E') : '🔒 연구'}</span></div>
+          <div class="od">${unlocked ? dsc : '필요 연구 — ' + techName}</div>
+          <div class="ometa">${unlocked ? perf + ' · ' + ms.short + ' 장착' : '연구(T)에서 해금'}</div>
+        </div>
       </button>`;
     }).join('');
   }
-  return Object.values(CHIPS).map(c => `<button class="opt ${G.design.chip === c.key ? 'sel' : ''}" data-act="part" data-slot="chip" data-val="${c.key}">
-      <div class="ot"><span class="on">${c.icon} ${c.name}</span><span class="oc">무료</span></div>
-      <div class="od">${c.desc}</div>
-    </button>`).join('');
+  if (tab === 'research') return dockResearchHTML();
+  return Object.values(CHIPS).map(c => {
+    const unlocked = partUnlocked('chip', c.key);
+    const techName = partLockTechName('chip', c.key);
+    return `<button class="opt ${G.design.chip === c.key ? 'sel' : ''} ${unlocked ? '' : 'locked'}" data-act="part" data-slot="chip" data-val="${c.key}">
+      ${partIconHTML('chip', c.key)}
+      <div class="opt-body">
+        <div class="ot"><span class="on">${c.icon} ${c.name}</span><span class="oc">${unlocked ? '무료' : '🔒 연구'}</span></div>
+        <div class="od">${unlocked ? c.desc : '필요 연구 — ' + techName}</div>
+      </div>
+    </button>`;
+  }).join('');
+}
+
+function dockResearchHTML() {
+  const r = G.tech && G.tech.research;
+  let h = '';
+  if (r) {
+    const n = TECH_BY_ID[r.id];
+    const p = Math.round(clamp(r.t / r.time, 0, 1) * 100);
+    h += '<div class="dock-run"><div class="dr-head"><b>' + n.name + '</b><span id="dock-run-p">' + p + '%</span></div>' +
+      '<div class="bar"><i id="dock-run-bar" style="width:' + p + '%"></i></div>' +
+      '<div class="dr-sub">' + Math.max(0, Math.ceil(r.time - r.t)) + '초 남음 · ' + TECH_LANE_LABEL[n.lane] + ' 라인</div></div>';
+  } else {
+    h += '<div class="dr-sub" style="padding:2px 2px 6px;color:#7ba4bd">진행 중인 연구 없음 — 아래에서 연구를 시작하세요.</div>';
+  }
+  const order = { available: 0, researching: 1, locked: 2, done: 3 };
+  const nodes = TECHNODES.filter(n => techState(n) !== 'done')
+    .sort((a, b) => order[techState(a)] - order[techState(b)] || a.lane - b.lane || a.col - b.col);
+  h += '<div class="dock-tech-list">' + nodes.slice(0, 6).map(n => techRowHTML(n, G.faction)).join('') + '</div>';
+  h += '<button class="btn" data-act="tech-open" style="margin-top:6px;width:100%">전체 테크트리 열기</button>';
+  return h;
 }
 
 function dockHTML() {
@@ -5632,8 +6456,10 @@ function dockHTML() {
   const wname = G.design.weapon === 'none' ? '무장 없음' : (WEAPONS[G.design.weapon].names[faction] || '');
   const canGold = G.gold >= st.gold;
   const canEdi = G.edilium >= st.edi;
+  const lockedDesign = !partUnlocked('hull', G.design.hull) || !partUnlocked('weapon', G.design.weapon) || !partUnlocked('chip', G.design.chip);
+  const canBuild = canGold && canEdi && !lockedDesign;
   if (!G.dockTab) G.dockTab = 'hull';
-  const tabs = [['weapon', '무장'], ['hull', '선체'], ['chip', 'AI 칩']].map(t =>
+  const tabs = [['hull', '선체'], ['weapon', '무장'], ['chip', 'AI 칩'], ['research', '연구']].map(t =>
     `<button class="dtab ${G.dockTab === t[0] ? 'sel' : ''}" data-act="docktab" data-val="${t[0]}">${t[1]}</button>`).join('');
 
   const queue = G.player ? G.player.queue : [];
@@ -5678,14 +6504,14 @@ function dockHTML() {
 
         <div class="dock-side">
           <div class="dock-tabs">${tabs}</div>
-          <div class="dock-list">${dockPartsHTML()}</div>
-          <div class="mount-note">
+          <div class="dock-list ${G.dockTab === 'research' ? 'research' : ''}">${dockPartsHTML()}</div>
+          ${G.dockTab === 'research' ? '<div class="mount-note"><b>연구</b> — 골드와 에딜륨을 들여 8~18초 연구합니다. 완료되면 도크에서 바로 생산할 수 있습니다. <span>소나 핑(Q)으로 안개를 걷고 유적을 찾으세요.</span></div>' : `<div class="mount-note">
             <b>${ms.short}</b> · ${ms.tagline}<br>
             <span>${ms.desc}</span>
-          </div>
+          </div>`}
           <div class="dock-actions">
-            <div class="cost-warn" id="dock-warn">${G.dockWarn || ''}</div>
-            <button class="btn pri" data-act="build" ${canGold && canEdi ? '' : 'disabled'}>생산 — ${hull.short} · ${wname}</button>
+            <div class="cost-warn" id="dock-warn">${G.dockWarn || (lockedDesign ? '연구가 필요한 부품이 있습니다 — 연구 탭(T)' : '')}</div>
+            <button class="btn pri" data-act="build" ${canBuild ? '' : 'disabled'}>생산 — ${hull.short} · ${wname}</button>
             <button class="btn ghost" data-act="dock-close">닫기</button>
           </div>
           <div class="queue-list" id="dock-queue">${qhtml}</div>
@@ -5698,7 +6524,7 @@ function dockHTML() {
 
       <div class="dock-mobile-bar">
         <div class="cost"><b>${st.gold}G · ${st.edi}E</b>${hull.short} · ${ms.short}</div>
-        <button class="btn pri" data-act="build" ${canGold && canEdi ? '' : 'disabled'}>생산</button>
+        <button class="btn pri" data-act="build" ${canBuild ? '' : 'disabled'}>생산</button>
         <button class="btn ghost" data-act="dock-close">닫기</button>
       </div>
     </div>
@@ -5709,14 +6535,24 @@ function openDock() {
   if (!G.player || G.player.dead || G.screen !== 'playing') return;
   const tok = G.player.id;
   G.buildOpen = true;
+  G.techOpen = false;
   G.dockWarn = '';
   G.dockStart = tok;
   if (!G.dockTab) G.dockTab = 'hull';
   if (!G.design.mount || !hullMounts(G.design.hull).some(s => s.type === G.design.mount)) {
     G.design.mount = defaultMount(G.design.hull);
   }
+  // never sit on a locked part when the dock opens
+  if (!partUnlocked('hull', G.design.hull)) {
+    const firstHull = Object.keys(HULLS).find(k => partUnlocked('hull', k)) || 'scout';
+    G.design.hull = firstHull;
+    G.design.mount = defaultMount(firstHull);
+  }
+  if (!partUnlocked('weapon', G.design.weapon)) G.design.weapon = 'light';
+  if (!partUnlocked('chip', G.design.chip)) G.design.chip = 'assault';
   showModal(dockHTML());
   paintDesignPreview();
+  paintIcons(UI.modal);
 }
 function refreshDock() {
   if (!G.buildOpen) return;
@@ -5730,6 +6566,7 @@ function refreshDock() {
   const lc2 = UI.modal.querySelector('.dock-list');
   if (lc2) lc2.scrollTop = lcs;
   paintDesignPreview();
+  paintIcons(UI.modal);
 }
 function closeDock() {
   G.buildOpen = false;
@@ -6095,17 +6932,7 @@ function paintDockBlueprint(cv, design, faction) {
       g.font = '700 11px ui-monospace,"SF Mono",Menlo,monospace';
       g.textAlign = 'center';
       g.fillText(sm.code, p.x, p.y - fs - 5);
-      // short label below the frame
-      g.font = '700 15px "Apple SD Gothic Neo","Malgun Gothic",sans-serif';
-      g.fillStyle = isSel ? 'rgba(240,254,255,0.98)' : 'rgba(163,200,218,0.85)';
-      const ly = p.y + fs + 17;
-      g.fillText(sm.short, p.x, ly);
-      if (isSel) {
-        g.font = '600 8px ui-monospace,"SF Mono",Menlo,monospace';
-        g.fillStyle = hexA(accent, 0.9);
-        const wn = design.weapon === 'none' ? '' : (WEAPONS[design.weapon].names[faction] || '');
-        if (wn) g.fillText(wn, p.x, ly + 10);
-      }
+      // compact keeps only the code pill — the slot buttons below name the mount
       g.textAlign = 'left';
       DOCK_BP.slots.push({ type: s.type, x: p.x, y: p.y, hit: 22 });
     }
@@ -6113,7 +6940,7 @@ function paintDockBlueprint(cv, design, faction) {
     // AI core node
     const chip = CHIPS[design.chip];
     const chipSel = G.dockTab === 'chip';
-    const aiX = cx, aiY = clamp(cy + hh * sc + 34, 232, H - 52);
+    const aiX = cx, aiY = clamp(cy + hh * sc + 34, 232, H - 66);
     g.fillStyle = chipSel ? 'rgba(142,240,192,0.16)' : 'rgba(6,24,34,0.86)';
     g.fillRect(Math.round(aiX) - 13, Math.round(aiY) - 13, 26, 26);
     g.strokeStyle = chipSel ? '#8ef0c0' : 'rgba(150,220,240,0.75)';
@@ -6214,6 +7041,1569 @@ function onDockPointerLeave() {
 }
 
 
+/* ===== 09_tech.js ===== */
+'use strict';
+/* ============================================================
+   Part 9. Research / tech tree
+   Ships and weapons are not all available from the start: the
+   player researches nodes (8–18s, gold + edilium) along four
+   linked lanes — hull, weapon, AI chip, support system.
+   ============================================================ */
+
+const TECH_LANES = [
+  { key: 'hull', label: '선체 라인', en: 'HULL LINE' },
+  { key: 'weapon', label: '무장 라인', en: 'WEAPON LINE' },
+  { key: 'chip', label: 'AI 칩 라인', en: 'AI CHIP LINE' },
+  { key: 'system', label: '지원 시스템', en: 'SUPPORT SYSTEMS' }
+];
+
+const TECHNODES = [
+  /* ---------------- hull ---------------- */
+  {
+    id: 'hull_scout', name: '정찰정 도면', short: '정찰정', cat: 'hull', lane: 0, col: 0,
+    slot: 'hull', part: 'scout', start: true, costG: 0, costE: 0, time: 0, req: [],
+    desc: '가볍고 빠른 초계 선체. 시야 반경이 넓어 전장의 안개를 걷는 정찰에 쓰인다.'
+  },
+  {
+    id: 'hull_sub', name: '표준 잠수함 도면', short: '잠수함', cat: 'hull', lane: 0, col: 1,
+    slot: 'hull', part: 'sub', costG: 420, costE: 45, time: 12, req: ['hull_scout'],
+    desc: '균형 잡힌 주력 선체. 어떤 무장과도 무난하게 조합되는 함대의 척추.'
+  },
+  {
+    id: 'hull_destroyer', name: '중장갑 구축함 도면', short: '구축함', cat: 'hull', lane: 0, col: 2,
+    slot: 'hull', part: 'destroyer', costG: 900, costE: 95, time: 18, req: ['hull_sub'],
+    desc: '두꺼운 장갑과 이중 추진. 느리지만 전선을 버티는 닻이다.'
+  },
+  /* ---------------- weapon ---------------- */
+  {
+    id: 'wpn_light', name: '펄스 캐논', short: '펄스', cat: 'weapon', lane: 1, col: 0,
+    slot: 'weapon', part: 'light', start: true, costG: 0, costE: 0, time: 0, req: [],
+    desc: '고속 연사 기본 무장. 명중률이 높고 소형 함선을 빠르게 정리한다.'
+  },
+  {
+    id: 'wpn_heavy', name: '어뢰 발사관', short: '어뢰', cat: 'weapon', lane: 1, col: 1,
+    slot: 'weapon', part: 'heavy', costG: 340, costE: 32, time: 10, req: ['wpn_light'],
+    desc: '유도 어뢰. 느리지만 명중 시 광역 폭발 피해를 준다. 다수 적에게 강하다.'
+  },
+  {
+    id: 'wpn_support', name: '나노 수리등', short: '수리', cat: 'weapon', lane: 1, col: 1,
+    slot: 'weapon', part: 'support', costG: 300, costE: 26, time: 9, req: ['wpn_light'],
+    desc: '아군 선체를 회복하는 지원 광선. 공격 능력은 없지만 함대 생존력을 크게 올린다.'
+  },
+  {
+    id: 'wpn_plasma', name: '플라즈마 중화기', short: '플라즈마', cat: 'weapon', lane: 1, col: 2,
+    slot: 'weapon', part: 'plasma', costG: 780, costE: 85, time: 17, req: ['wpn_heavy'],
+    desc: '고위력 관통탄. 일직선상의 적 여러 척을 꿰뚫는다. 구축함의 주포로 적합하다.'
+  },
+  {
+    id: 'wpn_mine', name: '기뢰 부설기', short: '기뢰', cat: 'weapon', lane: 1, col: 2,
+    slot: 'weapon', part: 'mine', costG: 640, costE: 62, time: 14, req: ['wpn_heavy'],
+    desc: '항로에 기뢰를 부설해 해역을 봉쇄한다. 적이 접근하면 폭발해 광역 피해를 준다.'
+  },
+  /* ---------------- AI chip ---------------- */
+  {
+    id: 'chip_assault', name: '공격형 AI 칩', short: '공격', cat: 'chip', lane: 2, col: 0,
+    slot: 'chip', part: 'assault', start: true, costG: 0, costE: 0, time: 0, req: [],
+    desc: '탐색 반경 안의 적을 먼저 공격한다. 적이 없으면 전선 쪽으로 전진한다.'
+  },
+  {
+    id: 'chip_escort', name: '호위형 AI 칩', short: '호위', cat: 'chip', lane: 2, col: 1,
+    slot: 'chip', part: 'escort', costG: 240, costE: 20, time: 8, req: ['chip_assault'],
+    desc: '모함 주변을 순찰하며 접근하는 적을 요격한다. 수송선 호위에 적합하다.'
+  },
+  {
+    id: 'chip_trade', name: '교역 자동화 AI 칩', short: '교역', cat: 'chip', lane: 2, col: 1,
+    slot: 'chip', part: 'trade', costG: 260, costE: 22, time: 8, req: ['chip_assault'],
+    desc: '수송선 전용. 최저가 도시에서 사서 최고가 도시에 자동 판매한다.'
+  },
+  /* ---------------- support system ---------------- */
+  {
+    id: 'hull_freighter', name: '에딜륨 수송선 도면', short: '수송선', cat: 'system', lane: 3, col: 0,
+    slot: 'hull', part: 'freighter', start: true, costG: 0, costE: 0, time: 0, req: [],
+    desc: '에딜륨 화물창을 갖춘 민간 선체. 대도시에서 사서 개척도시에 팔면 골드가 된다.'
+  },
+  {
+    id: 'sys_sonar', name: '장거리 소나 배열', short: '소나', cat: 'system', lane: 3, col: 1,
+    slot: 'system', part: 'sonar', costG: 320, costE: 36, time: 10, req: [],
+    desc: '모든 아군 유닛의 시야가 30% 넓어지고 소나 핑의 탐지 반경이 커진다.'
+  },
+  {
+    id: 'sys_armor', name: '장갑 강화 도금', short: '장갑', cat: 'system', lane: 3, col: 2,
+    slot: 'system', part: 'armor', costG: 840, costE: 90, time: 18, req: ['hull_sub'],
+    desc: '새로 생산되는 모든 아군 유닛의 최대 내구도가 15% 증가한다.'
+  }
+];
+
+const TECH_BY_ID = {};
+for (const n of TECHNODES) TECH_BY_ID[n.id] = n;
+
+const TECH_LANE_LABEL = ['선체', '무장', 'AI 칩', '지원'];
+
+/* ------------------------------------------------------------------ state */
+function initTech() {
+  G.tech = { done: {}, research: null, total: 0 };
+  for (const n of TECHNODES) if (n.start) G.tech.done[n.id] = true;
+  G.techSel = 'hull_sub';
+  G.techOpen = false;
+}
+
+function techDone(id) { return !!(G.tech && G.tech.done[id]); }
+
+function techPrereqMet(n) {
+  const r = n.req || [];
+  for (const id of r) if (!techDone(id)) return false;
+  return true;
+}
+
+function techState(n) {
+  if (techDone(n.id)) return 'done';
+  if (G.tech && G.tech.research && G.tech.research.id === n.id) return 'researching';
+  if (!techPrereqMet(n)) return 'locked';
+  return 'available';
+}
+
+function techForPart(slot, key) {
+  for (const n of TECHNODES) if (n.slot === slot && n.part === key) return n;
+  return null;
+}
+
+function partUnlocked(slot, key) {
+  if (!key || key === 'none') return true;
+  const n = techForPart(slot, key);
+  if (!n) return true;
+  return techDone(n.id);
+}
+
+function partLockTechName(slot, key) {
+  const n = techForPart(slot, key);
+  return n ? n.name : '';
+}
+
+function techReqText(n) {
+  if (!n.req || !n.req.length) return '선행 연구 없음';
+  return '선행 — ' + n.req.map(id => (TECH_BY_ID[id] ? TECH_BY_ID[id].name : id)).join(', ');
+}
+
+function researchBlockReason(n) {
+  if (techDone(n.id)) return '이미 완료된 연구입니다';
+  if (G.tech.research) return '이미 연구 중 — ' + (TECH_BY_ID[G.tech.research.id] ? TECH_BY_ID[G.tech.research.id].name : '');
+  if (!techPrereqMet(n)) return '선행 연구 필요 — ' + (n.req || []).map(id => (TECH_BY_ID[id] ? TECH_BY_ID[id].name : id)).join(', ');
+  if (G.gold < n.costG) return '골드 부족 (' + fmt(n.costG) + ' 필요)';
+  if (G.edilium < n.costE) return '에딜륨 부족 (' + n.costE + ' 필요)';
+  return '';
+}
+
+function startResearch(id) {
+  const n = TECH_BY_ID[id];
+  if (!n) return { ok: false, msg: '알 수 없는 연구입니다' };
+  const why = researchBlockReason(n);
+  if (why) {
+    if (G.techOpen || G.buildOpen) { refreshTechUI(false); }
+    toast(why, 'bad');
+    Sfx.warn();
+    return { ok: false, msg: why };
+  }
+  G.gold -= n.costG;
+  G.edilium -= n.costE;
+  G.tech.research = { id: id, t: 0, time: n.time };
+  Sfx.click();
+  toast('연구 착수 — ' + n.name + ' · ' + n.time + '초', '');
+  G.selDirty = true;
+  refreshTechUI(true);
+  if (G.buildOpen) refreshDock();
+  return { ok: true };
+}
+
+function boostResearch(frac) {
+  const r = G.tech && G.tech.research;
+  if (!r) return false;
+  r.t = Math.min(r.time, r.t + r.time * frac);
+  return true;
+}
+
+function updateResearch(dt) {
+  const r = G.tech && G.tech.research;
+  if (!r) return;
+  r.t += dt;
+  if (r.t >= r.time) {
+    const n = TECH_BY_ID[r.id];
+    G.tech.done[r.id] = true;
+    G.tech.research = null;
+    G.tech.total++;
+    toast('연구 완료 — ' + n.name + (n.slot !== 'system' ? ' · 도크에서 생산 가능' : ''), 'good');
+    Sfx.research();
+    if (G.player && !G.player.dead) addRing(G.player.x, G.player.y, 20, 200, 0.9, '#8ef0c0');
+    G.selDirty = true;
+    if (G.buildOpen) refreshDock();
+    refreshTechUI(true);
+  } else {
+    updateTechLive();
+  }
+}
+
+function unlockAllTech() {
+  for (const n of TECHNODES) G.tech.done[n.id] = true;
+  if (G.tech) G.tech.research = null;
+  refreshTechUI(true);
+  if (G.buildOpen) refreshDock();
+}
+
+/* ------------------------------------------------------------------ UI */
+function techRunHTML() {
+  const r = G.tech && G.tech.research;
+  if (!r) {
+    return '<div class="tech-run-empty"><i>◌</i><span>진행 중인 연구 없음 — 노드를 골라 연구를 시작하세요.</span></div>';
+  }
+  const n = TECH_BY_ID[r.id];
+  const p = clamp(r.t / r.time, 0, 1);
+  return '<div class="tech-run-active">' +
+    '<div class="tr-head"><span class="tr-name">' + n.name + '</span>' +
+    '<span class="tr-time" id="tech-run-txt">' + Math.max(0, Math.ceil(r.time - r.t)) + '초 남음</span></div>' +
+    '<div class="tr-bar"><i id="tech-run-bar" style="width:' + Math.round(p * 100) + '%"></i></div>' +
+    '<div class="tr-sub">' + TECH_LANE_LABEL[n.lane] + ' 라인 · 완료 시 ' + (n.slot === 'system' ? '즉시 함대에 적용' : '도크에서 생산 해금') + '</div>' +
+    '</div>';
+}
+
+function techNodeButton(n, compact) {
+  const st = techState(n);
+  if (st === 'done') return '<span class="tstate done">완료 ✓</span>';
+  if (st === 'researching') {
+    const r = G.tech.research;
+    const p = Math.round(clamp(r.t / r.time, 0, 1) * 100);
+    return '<span class="tstate run">연구 ' + p + '%</span>';
+  }
+  if (st === 'locked') return '<span class="tstate lock">잠김</span>';
+  const afford = G.gold >= n.costG && G.edilium >= n.costE && !G.tech.research;
+  return '<button class="btn tech-btn ' + (afford ? 'pri' : '') + '" data-act="research" data-val="' + n.id + '"' +
+    (compact ? '' : ' ') + '>연구</button>';
+}
+
+function techRowHTML(n, faction) {
+  const st = techState(n);
+  return '<div class="tech-row ' + st + '" data-act="techsel" data-val="' + n.id + '">' +
+    '<canvas class="tico" data-ico="' + (n.slot === 'system' ? 'tech:' + n.id : n.slot + ':' + n.part) + '" data-fac="' + faction + '" width="68" height="68"></canvas>' +
+    '<div class="trow-body">' +
+    '<div class="trow-top"><span class="trow-name">' + n.name + '</span><span class="trow-cost">' +
+    (n.costG ? n.costG + 'G · ' + n.costE + 'E · ' + n.time + 's' : '기본 해금') + '</span></div>' +
+    '<div class="trow-desc">' + n.desc + '</div>' +
+    '</div>' +
+    '<div class="trow-act">' + techNodeButton(n, true) + '</div>' +
+    '</div>';
+}
+
+function techListHTML() {
+  let html = '';
+  TECH_LANES.forEach((lane, li) => {
+    const nodes = TECHNODES.filter(n => n.lane === li);
+    html += '<div class="tech-group"><div class="tech-group-h"><b>' + lane.label + '</b><span>' + lane.en + '</span></div>';
+    for (const n of nodes) html += techRowHTML(n, G.faction);
+    html += '</div>';
+  });
+  return html;
+}
+
+function techSideHTML() {
+  const n = TECH_BY_ID[G.techSel] || TECHNODES[0];
+  const st = techState(n);
+  const why = researchBlockReason(n);
+  const stTxt = st === 'done' ? '연구 완료' : st === 'researching' ? '연구 진행 중' : st === 'locked' ? '선행 연구 잠김' : '연구 가능';
+  const stCls = st === 'done' ? 'done' : st === 'researching' ? 'run' : st === 'locked' ? 'lock' : 'ok';
+  return '<div class="tech-detail">' +
+    '<div class="td-head"><canvas class="td-ico" data-ico="' + (n.slot === 'system' ? 'tech:' + n.id : n.slot + ':' + n.part) + '" data-fac="' + G.faction + '" width="80" height="80"></canvas>' +
+    '<div><div class="td-lane">' + TECH_LANE_LABEL[n.lane] + ' · ' + (n.start ? '기본 해금' : '티어 ' + (n.col)) + '</div>' +
+    '<div class="td-name">' + n.name + '</div>' +
+    '<div class="tstate ' + stCls + '">' + stTxt + '</div></div></div>' +
+    '<div class="td-desc">' + n.desc + '</div>' +
+    '<div class="td-meta"><span>' + techReqText(n) + '</span>' +
+    '<span>' + (n.costG ? '비용 <b>' + n.costG + 'G · ' + n.costE + 'E</b> · <b>' + n.time + '초</b>' : '기본 해금') + '</span></div>' +
+    (why && st !== 'done' ? '<div class="td-warn">' + why + '</div>' : '') +
+    (st === 'available' ? '<button class="btn pri td-btn" data-act="research" data-val="' + n.id + '">연구 시작 — ' + n.time + '초</button>' : '') +
+    (n.slot === 'system' && st === 'done' ? '<div class="td-warn ok">이미 함대에 적용 중입니다.</div>' : '') +
+    '</div>';
+}
+
+function techHTML() {
+  const fac = FACTIONS[G.faction];
+  return `
+  <div class="backdrop">
+    <div class="sheet wide tech-sheet">
+      <div class="tech-top">
+        <div>
+          <div class="kicker">RESEARCH LAB · ${fac.ship} · TECH TREE</div>
+          <h2>함선 · 무기 테크트리</h2>
+        </div>
+        <div class="dock-res">
+          <span class="dg"><i>◆</i><b id="tech-gold">${fmt(G.gold)}</b></span>
+          <span class="de"><i>◈</i><b id="tech-edi">${fmt(G.edilium)}</b></span>
+          <span class="df"><i>✓</i><b>${G.tech ? G.tech.total : 0}/${TECHNODES.filter(n => !n.start).length}</b></span>
+        </div>
+      </div>
+      <div class="tech-run" id="tech-run">${techRunHTML()}</div>
+      <div class="tech-body">
+        <div class="tech-tree-wrap desk-only">
+          <canvas id="tech-canvas" width="960" height="452"></canvas>
+          <div class="tech-hint">노드를 눌러 선택 · 아래 패널에서 연구 시작</div>
+        </div>
+        <div class="tech-side" id="tech-side">${techSideHTML()}</div>
+      </div>
+      <div class="tech-list-m mobile-only" id="tech-list">${techListHTML()}</div>
+      <div class="btn-row"><button class="btn pri" data-act="tech-close">닫기</button></div>
+    </div>
+  </div>`;
+}
+
+function openTech() {
+  if (G.screen !== 'playing' || !G.tech) return;
+  G.buildOpen = false;
+  G.techOpen = true;
+  if (!G.techSel || !TECH_BY_ID[G.techSel]) G.techSel = 'hull_sub';
+  showModal(techHTML());
+  paintIcons(UI.modal);
+  paintTechTree();
+  bindTechCanvas();
+}
+
+function closeTech() {
+  G.techOpen = false;
+  closeModal();
+}
+
+function refreshTechUI(full) {
+  if (!G.techOpen) return;
+  if (full && G.tech) {
+    const sheet = UI.modal.querySelector('.sheet');
+    const sc = sheet ? sheet.scrollTop : 0;
+    const list = document.getElementById('tech-list');
+    const ls = list ? list.scrollTop : 0;
+    UI.modal.innerHTML = techHTML();
+    const s2 = UI.modal.querySelector('.sheet');
+    if (s2) s2.scrollTop = sc;
+    const l2 = document.getElementById('tech-list');
+    if (l2) l2.scrollTop = ls;
+    paintIcons(UI.modal);
+    bindTechCanvas();
+  }
+  paintTechTree();
+  updateTechLive();
+}
+
+function updateTechLive() {
+  if (!G.techOpen || !G.tech) return;
+  const gEl = document.getElementById('tech-gold');
+  if (gEl) gEl.textContent = fmt(G.gold);
+  const eEl = document.getElementById('tech-edi');
+  if (eEl) eEl.textContent = fmt(G.edilium);
+  const r = G.tech.research;
+  const run = document.getElementById('tech-run');
+  if (run) {
+    const txt = document.getElementById('tech-run-txt');
+    const bar = document.getElementById('tech-run-bar');
+    if (r && txt && bar) {
+      txt.textContent = Math.max(0, Math.ceil(r.time - r.t)) + '초 남음';
+      bar.style.width = Math.round(clamp(r.t / r.time, 0, 1) * 100) + '%';
+    } else if (!r && run.querySelector('.tech-run-active')) {
+      run.innerHTML = techRunHTML();
+    }
+  }
+  // refresh research buttons affordance (cheap: only buttons in list)
+  const list = document.getElementById('tech-list');
+  if (list && r === null) {
+    // if a research just finished, the list is stale — rebuild it
+    if (list.dataset.wasRun === '1') { list.dataset.wasRun = '0'; list.innerHTML = techListHTML(); paintIcons(list); }
+  } else if (list && r) {
+    list.dataset.wasRun = '1';
+  }
+}
+
+/* ------------------------------------------------------------------ painter */
+const TECH_LAYOUT = { W: 960, H: 452, colX: [26, 336, 646], laneY: [58, 152, 246, 340], nw: 288, nh: 88 };
+
+function techNodeRect(n) {
+  const L = TECH_LAYOUT;
+  return { x: L.colX[n.col] || L.colX[0], y: L.laneY[n.lane] || L.laneY[0], w: L.nw, h: L.nh };
+}
+
+function paintTechTree() {
+  const cv = document.getElementById('tech-canvas');
+  if (!cv) return;
+  const g = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  const fac = FACTIONS[G.faction] || FACTIONS.earthian;
+  const accent = fac.color;
+  g.clearRect(0, 0, W, H);
+  g.imageSmoothingEnabled = false;
+
+  // backdrop
+  const bg = g.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, '#06151f');
+  bg.addColorStop(0.6, '#04101a');
+  bg.addColorStop(1, '#020a11');
+  g.fillStyle = bg;
+  g.fillRect(0, 0, W, H);
+  g.strokeStyle = 'rgba(120,214,238,0.045)';
+  g.lineWidth = 1;
+  for (let x = 0; x <= W; x += 24) { g.beginPath(); g.moveTo(x + 0.5, 0); g.lineTo(x + 0.5, H); g.stroke(); }
+  for (let y = 0; y <= H; y += 24) { g.beginPath(); g.moveTo(0, y + 0.5); g.lineTo(W, y + 0.5); g.stroke(); }
+
+  // lane labels — vertical along the left border so they never sit on a node
+  g.font = '700 9px ui-monospace,"SF Mono",Menlo,monospace';
+  g.textAlign = 'center';
+  TECH_LANES.forEach((lane, li) => {
+    const y = TECH_LAYOUT.laneY[li] + TECH_LAYOUT.nh / 2;
+    g.save();
+    g.translate(11, y);
+    g.rotate(-Math.PI / 2);
+    g.fillStyle = 'rgba(110,180,205,0.55)';
+    g.fillText(lane.en, 0, 3);
+    g.restore();
+    g.strokeStyle = 'rgba(120,214,238,0.10)';
+    g.lineWidth = 1;
+    g.beginPath(); g.moveTo(22, TECH_LAYOUT.laneY[li] + 6); g.lineTo(22, TECH_LAYOUT.laneY[li] + TECH_LAYOUT.nh - 6); g.stroke();
+  });
+  g.textAlign = 'left';
+
+  // links first
+  for (const n of TECHNODES) {
+    if (!n.req || !n.req.length) continue;
+    const to = techNodeRect(n);
+    for (const rid of n.req) {
+      const p = TECH_BY_ID[rid];
+      if (!p) continue;
+      const from = techNodeRect(p);
+      const x1 = from.x + from.w, y1 = from.y + from.h / 2;
+      const x2 = to.x, y2 = to.y + to.h / 2;
+      const midX = (x1 + x2) / 2;
+      const lit = techDone(rid);
+      g.strokeStyle = lit ? hexA(accent, 0.7) : 'rgba(96,140,160,0.35)';
+      g.lineWidth = lit ? 2.5 : 1.5;
+      g.beginPath();
+      g.moveTo(x1, y1);
+      g.lineTo(midX, y1);
+      g.lineTo(midX, y2);
+      g.lineTo(x2, y2);
+      g.stroke();
+      // connector pixel node
+      g.fillStyle = lit ? hexA(accent, 0.9) : 'rgba(96,140,160,0.5)';
+      g.fillRect(Math.round(midX) - 2, Math.round(y2) - 2, 4, 4);
+    }
+  }
+
+  // nodes
+  for (const n of TECHNODES) {
+    const r = techNodeRect(n);
+    const st = techState(n);
+    const sel = G.techSel === n.id;
+    const run = st === 'researching';
+    const done = st === 'done';
+    const locked = st === 'locked';
+    const edge = done ? '#8ef0c0' : run ? '#ffd166' : locked ? 'rgba(90,120,140,0.55)' : accent;
+    g.fillStyle = sel ? 'rgba(12,44,62,0.98)' : done ? 'rgba(8,34,34,0.94)' : 'rgba(6,24,36,0.94)';
+    g.fillRect(r.x, r.y, r.w, r.h);
+    g.strokeStyle = sel ? '#e9fbff' : hexA(edge, sel ? 0.95 : 0.55);
+    g.lineWidth = sel ? 2 : 1.5;
+    g.strokeRect(r.x + 0.5, r.y + 0.5, r.w - 1, r.h - 1);
+    // left status strip
+    g.fillStyle = hexA(edge, done ? 0.95 : 0.8);
+    g.fillRect(r.x, r.y, 4, r.h);
+
+    // icon plate
+    const ix = r.x + 12, iy = r.y + 12, isz = 60;
+    g.fillStyle = 'rgba(2,12,18,0.8)';
+    g.fillRect(ix, iy, isz, isz);
+    g.strokeStyle = 'rgba(120,214,238,0.18)';
+    g.strokeRect(ix + 0.5, iy + 0.5, isz - 1, isz - 1);
+    g.save();
+    g.translate(ix, iy);
+    drawPartIcon(g, n.slot === 'system' ? 'tech' : n.slot, n.slot === 'system' ? n.id : n.part, isz, isz, G.faction);
+    g.restore();
+    if (done) {
+      g.fillStyle = 'rgba(3,18,14,0.62)';
+      g.fillRect(ix, iy, isz, isz);
+      g.fillStyle = '#8ef0c0';
+      g.font = '700 26px ui-monospace,Menlo,monospace';
+      g.textAlign = 'center';
+      g.fillText('✓', ix + isz / 2, iy + isz / 2 + 9);
+      g.textAlign = 'left';
+    }
+    if (locked && !done) {
+      g.fillStyle = 'rgba(3,10,16,0.55)';
+      g.fillRect(ix, iy, isz, isz);
+    }
+
+    // texts
+    const tx = ix + isz + 10;
+    g.textAlign = 'left';
+    g.fillStyle = locked ? 'rgba(150,180,196,0.8)' : 'rgba(234,251,255,0.97)';
+    g.font = '700 15px "Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+    g.fillText(n.name, tx, r.y + 30);
+    g.font = '600 9.5px ui-monospace,"SF Mono",Menlo,monospace';
+    g.fillStyle = done ? '#8ef0c0' : run ? '#ffd166' : locked ? 'rgba(120,150,166,0.75)' : hexA(accent, 0.85);
+    const stTxt = done ? 'RESEARCHED' : run ? 'RESEARCHING' : locked ? 'LOCKED' : (n.costG ? n.costG + 'G · ' + n.costE + 'E · ' + n.time + 's' : 'UNLOCKED');
+    g.fillText(stTxt, tx, r.y + 47);
+    g.fillStyle = 'rgba(150,190,208,0.72)';
+    g.font = '500 10.5px "Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+    g.fillText(n.short + (n.req && n.req.length ? '  ← ' + n.req.map(id => TECH_BY_ID[id] ? TECH_BY_ID[id].short : '').join('/') : ''), tx, r.y + 63);
+
+    // progress bar inside node
+    if (run && G.tech.research) {
+      const p = clamp(G.tech.research.t / G.tech.research.time, 0, 1);
+      g.fillStyle = 'rgba(255,255,255,0.10)';
+      g.fillRect(r.x + 10, r.y + r.h - 12, r.w - 20, 4);
+      g.fillStyle = '#ffd166';
+      g.fillRect(r.x + 10, r.y + r.h - 12, Math.round((r.w - 20) * p), 4);
+    } else if (!done && n.costG && !locked) {
+      g.fillStyle = 'rgba(120,214,238,0.12)';
+      g.fillRect(r.x + 10, r.y + r.h - 12, r.w - 20, 2);
+    }
+    if (sel) {
+      // selection corners
+      g.strokeStyle = 'rgba(233,251,255,0.95)';
+      g.lineWidth = 2;
+      const c = 10;
+      g.beginPath();
+      g.moveTo(r.x + c, r.y); g.lineTo(r.x, r.y); g.lineTo(r.x, r.y + c);
+      g.moveTo(r.x + r.w - c, r.y); g.lineTo(r.x + r.w, r.y); g.lineTo(r.x + r.w, r.y + c);
+      g.moveTo(r.x + c, r.y + r.h); g.lineTo(r.x, r.y + r.h); g.lineTo(r.x, r.y + r.h - c);
+      g.moveTo(r.x + r.w - c, r.y + r.h); g.lineTo(r.x + r.w, r.y + r.h); g.lineTo(r.x + r.w, r.y + r.h - c);
+      g.stroke();
+    }
+  }
+
+  // vignette + corner marks
+  const vg = g.createLinearGradient(0, 0, 0, H);
+  vg.addColorStop(0, 'rgba(0,0,0,0.20)');
+  vg.addColorStop(0.4, 'rgba(0,0,0,0)');
+  vg.addColorStop(1, 'rgba(0,0,0,0.28)');
+  g.fillStyle = vg;
+  g.fillRect(0, 0, W, H);
+  g.strokeStyle = 'rgba(140,224,248,0.5)';
+  g.lineWidth = 2;
+  for (const [px, py, sx, sy] of [[6, 6, 1, 1], [W - 6, 6, -1, 1], [6, H - 6, 1, -1], [W - 6, H - 6, -1, -1]]) {
+    g.beginPath();
+    g.moveTo(px + sx * 16, py); g.lineTo(px, py); g.lineTo(px, py + sy * 16);
+    g.stroke();
+  }
+}
+
+function bindTechCanvas() {
+  const cv = document.getElementById('tech-canvas');
+  if (!cv || cv.dataset.bound === '1') return;
+  cv.dataset.bound = '1';
+  cv.addEventListener('pointerdown', onTechCanvasClick);
+}
+
+function onTechCanvasClick(ev) {
+  const cv = document.getElementById('tech-canvas');
+  if (!cv) return;
+  const r = cv.getBoundingClientRect();
+  if (!r.width) return;
+  const x = (ev.clientX - r.left) * (cv.width / r.width);
+  const y = (ev.clientY - r.top) * (cv.height / r.height);
+  for (const n of TECHNODES) {
+    const b = techNodeRect(n);
+    if (x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h) {
+      G.techSel = n.id;
+      Sfx.click();
+      refreshTechUI(true);
+      return;
+    }
+  }
+}
+
+
+/* ===== 10_fog.js ===== */
+'use strict';
+/* ============================================================
+   Part 10. Fog of war & sonar
+   Three states per cell: 0 unexplored, 1 explored, 2 visible.
+   Unexplored cells are fully dark, explored cells keep a dim
+   memory of the terrain, visible cells are lit by the fleet.
+   ============================================================ */
+
+const FOG_UNSEEN = '#01050a';
+const FOG_MEMORY = 'rgba(1,7,12,0.66)';
+
+function initFog(map) {
+  const cols = map.cols, rows = map.rows, n = cols * rows;
+  G.fog = {
+    cols: cols, rows: rows, tile: map.tile,
+    explored: new Uint8Array(n),
+    visible: new Uint8Array(n),
+    prev: new Uint8Array(n),
+    canvas: document.createElement('canvas'),
+    ctx: null,
+    exploredCount: 0,
+    dirty: true
+  };
+  G.fog.canvas.width = Math.ceil(map.w / 2);
+  G.fog.canvas.height = Math.ceil(map.h / 2);
+  G.fog.ctx = G.fog.canvas.getContext('2d');
+  G.sonar = null;
+  G.reveals = [];
+  fogRecompute(true);
+}
+
+function fogCellVisibleAt(wx, wy) {
+  const f = G.fog;
+  if (!f) return true;
+  const cx = Math.floor(wx / f.tile), cy = Math.floor(wy / f.tile);
+  if (cx < 0 || cy < 0 || cx >= f.cols || cy >= f.rows) return false;
+  return !!f.visible[cy * f.cols + cx];
+}
+
+function fogCellExploredAt(wx, wy) {
+  const f = G.fog;
+  if (!f) return true;
+  const cx = Math.floor(wx / f.tile), cy = Math.floor(wy / f.tile);
+  if (cx < 0 || cy < 0 || cx >= f.cols || cy >= f.rows) return false;
+  return !!f.explored[cy * f.cols + cx];
+}
+
+function visionOf(e) {
+  let base = 320;
+  if (e.kind === 'mother') base = 560;
+  else if (e.hullKey === 'scout') base = 430;
+  else if (e.hullKey === 'freighter') base = 270;
+  else if (e.hullKey === 'destroyer') base = 335;
+  if (e.owner === 'player' && techDone('sys_sonar')) base *= 1.3;
+  return base;
+}
+
+/* Stamp a circle of visibility. When markExplored is true the
+   cells stay remembered after the fleet moves away. */
+function fogStamp(x, y, r, markExplored) {
+  const f = G.fog;
+  if (!f) return;
+  const t = f.tile;
+  const cx = Math.floor(x / t), cy = Math.floor(y / t);
+  const cr = Math.ceil(r / t);
+  const r2 = r * r;
+  for (let yy = cy - cr; yy <= cy + cr; yy++) {
+    if (yy < 0 || yy >= f.rows) continue;
+    for (let xx = cx - cr; xx <= cx + cr; xx++) {
+      if (xx < 0 || xx >= f.cols) continue;
+      const dx = (xx * t + t / 2) - x;
+      const dy = (yy * t + t / 2) - y;
+      if (dx * dx + dy * dy > r2) continue;
+      const i = yy * f.cols + xx;
+      f.visible[i] = 1;
+      if (markExplored && !f.explored[i]) {
+        f.explored[i] = 1;
+        f.exploredCount++;
+        f.dirty = true;
+      }
+    }
+  }
+}
+
+function fogRecompute(force) {
+  const f = G.fog;
+  if (!f) return;
+  f.visible.fill(0);
+  for (const m of G.motherships) {
+    if (m.dead || m.owner !== 'player') continue;
+    fogStamp(m.x, m.y, visionOf(m), true);
+  }
+  for (const u of G.units) {
+    if (u.dead || u.owner !== 'player') continue;
+    fogStamp(u.x, u.y, visionOf(u), true);
+  }
+  // sonar pulse — temporary x-ray reveal, not remembered
+  if (G.sonar && G.sonar.t < G.sonar.dur && G.player && !G.player.dead) {
+    fogStamp(G.player.x, G.player.y, Math.max(40, G.sonar.r), false);
+  }
+  // one-shot reveal bursts (destroyed outposts, ancient charts)
+  if (G.reveals && G.reveals.length) {
+    G.reveals = G.reveals.filter(rv => rv.t > 0);
+    for (const rv of G.reveals) {
+      rv.t -= 0.001;
+      fogStamp(rv.x, rv.y, rv.r, true);
+    }
+  }
+  let changed = false;
+  for (let i = 0; i < f.visible.length; i++) {
+    if (f.visible[i] !== f.prev[i]) { changed = true; break; }
+  }
+  if (changed) {
+    f.prev.set(f.visible);
+    f.dirty = true;
+  }
+  if (f.dirty || force) paintFog();
+}
+
+function paintFog() {
+  const f = G.fog;
+  if (!f || !f.ctx) return;
+  const ctx = f.ctx;
+  const s = f.canvas.width / (f.cols * f.tile);
+  const cell = f.tile * s;
+  ctx.clearRect(0, 0, f.canvas.width, f.canvas.height);
+  for (let y = 0; y < f.rows; y++) {
+    const y0 = Math.round(y * cell), y1 = Math.round((y + 1) * cell);
+    for (let x = 0; x < f.cols; x++) {
+      const i = y * f.cols + x;
+      if (f.explored[i] && f.visible[i]) continue;
+      const x0 = Math.round(x * cell), x1 = Math.round((x + 1) * cell);
+      ctx.fillStyle = f.explored[i] ? FOG_MEMORY : FOG_UNSEEN;
+      ctx.fillRect(x0, y0, Math.max(1, x1 - x0), Math.max(1, y1 - y0));
+    }
+  }
+  f.dirty = false;
+}
+
+function drawFogOverlay() {
+  const f = G.fog;
+  if (!f || !G.map) return;
+  CX.save();
+  CX.imageSmoothingEnabled = false;
+  CX.drawImage(f.canvas, 0, 0, G.map.w, G.map.h);
+  CX.restore();
+}
+
+function fogExplorePct() {
+  const f = G.fog;
+  if (!f) return 100;
+  return Math.round((f.exploredCount / (f.cols * f.rows)) * 100);
+}
+
+function fogVisibleEntity(e) {
+  if (!e) return false;
+  if (!G.fog) return true;
+  if (e.owner === 'player') return true;
+  if (e.pingT > 0) return true;
+  const f = G.fog;
+  const cx = Math.floor(e.x / f.tile), cy = Math.floor(e.y / f.tile);
+  if (cx < 0 || cy < 0 || cx >= f.cols || cy >= f.rows) return false;
+  return !!f.visible[cy * f.cols + cx];
+}
+
+function drawMinimapFog(g, w, h) {
+  const f = G.fog;
+  if (!f) return;
+  const cw = w / f.cols, ch = h / f.rows;
+  for (let y = 0; y < f.rows; y++) {
+    const y0 = Math.round(y * ch), y1 = Math.round((y + 1) * ch);
+    for (let x = 0; x < f.cols; x++) {
+      const i = y * f.cols + x;
+      if (f.explored[i] && f.visible[i]) continue;
+      const x0 = Math.round(x * cw), x1 = Math.round((x + 1) * cw);
+      g.fillStyle = f.explored[i] ? 'rgba(1,7,12,0.55)' : '#01060b';
+      g.fillRect(x0, y0, Math.max(1, x1 - x0), Math.max(1, y1 - y0));
+    }
+  }
+}
+
+
+/* ===== 11_sites.js ===== */
+'use strict';
+/* ============================================================
+   Part 11. Exploration sites — ancient ruins, edilium veins,
+   pirate outposts. The reason to lift the fog.
+   ============================================================ */
+
+function makeSite(siteType, x, y) {
+  const s = {
+    kind: 'site', siteType: siteType, x: x, y: y,
+    seed: rand(0, 100), t: rand(0, 6), used: false, dead: false,
+    radius: 30, owner: 'neutral', name: '',
+    cd: rand(1.2, 2.6), harvestT: 0
+  };
+  if (siteType === 'ruin') {
+    s.radius = 34;
+    s.name = '고대 유적';
+    s.owner = 'neutral';
+  } else if (siteType === 'vein') {
+    s.radius = 30;
+    s.amount = 72;
+    s.maxAmount = 72;
+    s.name = '에딜륨 광맥';
+  } else {
+    s.radius = 30;
+    s.hp = 280;
+    s.maxHp = 280;
+    s.name = '해적 전초기지';
+    s.owner = 'pirate';
+    s.turretAngle = rand(0, TAU);
+  }
+  s.takeDamage = function (amount, fx, fy, fromOwner) {
+    siteTakeDamage(s, amount, fx, fy, fromOwner);
+  };
+  return s;
+}
+
+function initSites(layout) {
+  G.sites = [];
+  G.ruinsFound = 0;
+  G.mines = [];
+  const map = G.map;
+  if (!map) return;
+  const plan = ['ruin', 'ruin', 'vein', 'vein', 'vein', 'outpost', 'outpost'];
+  const avoid = [];
+  for (const c of G.cities) avoid.push({ x: c.x, y: c.y, r: 210 });
+  for (const m of G.motherships) {
+    if (m.tag === 'playerMother') avoid.push({ x: m.x, y: m.y, r: 780 });
+    else avoid.push({ x: m.x, y: m.y, r: 340 });
+  }
+  let placed = 0;
+  for (let tries = 0; tries < 160 && placed < plan.length; tries++) {
+    const x = rand(240, map.w - 240), y = rand(240, map.h - 240);
+    if (map.isBlockedWorld(x, y, 74)) continue;
+    let bad = false;
+    for (const a of avoid) if (dist(x, y, a.x, a.y) < a.r) { bad = true; break; }
+    if (!bad) for (const s of G.sites) if (dist(x, y, s.x, s.y) < 300) { bad = true; break; }
+    if (bad) continue;
+    const s = makeSite(plan[placed], x, y);
+    G.sites.push(s);
+    placed++;
+  }
+  // any leftovers fall back near the map edges
+  while (placed < plan.length) {
+    const s = makeSite(plan[placed], rand(300, map.w - 300), rand(300, map.h - 300));
+    G.sites.push(s);
+    placed++;
+  }
+}
+
+function nearPlayerSite(s, r) {
+  for (const u of G.units) {
+    if (u.dead || u.owner !== 'player') continue;
+    if (dist(u.x, u.y, s.x, s.y) < s.radius + r) return u;
+  }
+  const pm = G.mothershipOf('player');
+  if (pm && !pm.dead && dist(pm.x, pm.y, s.x, s.y) < s.radius + r + 46) return pm;
+  return null;
+}
+
+function activateRuin(s) {
+  s.used = true;
+  G.ruinsFound = (G.ruinsFound || 0) + 1;
+  spawnParticles(s.x, s.y - 6, 16, '#8df1ff', 'spark', 70);
+  addRing(s.x, s.y, 10, 120, 0.8, '#8df1ff');
+  const roll = Math.random();
+  if (roll < 0.42) {
+    const g = randInt(160, 320);
+    G.gold += g;
+    addFloater(s.x, s.y - 34, '+' + fmt(g) + ' 골드', '#ffd166');
+    toast('고대 유적 — 봉인된 금고에서 ' + fmt(g) + ' 골드를 회수했습니다', 'gold');
+    Sfx.loot();
+  } else if (roll < 0.72) {
+    const e = randInt(26, 50);
+    G.edilium += e;
+    addFloater(s.x, s.y - 34, '+' + e + ' 에딜륨', '#8ef0c0');
+    toast('고대 유적 — 에딜륨 결정 ' + e + '을(를) 회수했습니다', 'good');
+    Sfx.loot();
+  } else if (roll < 0.88 && G.tech && G.tech.research) {
+    boostResearch(0.38);
+    addFloater(s.x, s.y - 34, '연구 가속 +38%', '#8df1ff');
+    toast('고대 유적 — 고대 데이터베이스로 연구가 크게 진전되었습니다', 'good');
+    Sfx.research();
+  } else {
+    G.reveals.push({ x: s.x, y: s.y, r: 720, t: 10 });
+    addFloater(s.x, s.y - 34, '해역 탐지', '#8df1ff');
+    toast('고대 유적 — 항로도 발견, 주변 해역이 밝혀집니다', 'good');
+    Sfx.ping();
+  }
+  G.selDirty = true;
+}
+
+function updateSites(dt) {
+  if (!G.sites) return;
+  const f = G.fog;
+  for (const s of G.sites) {
+    if (s.dead) continue;
+    s.t += dt;
+    if (s.siteType === 'outpost') {
+      s.cd -= dt;
+      if (s.cd <= 0 && (!f || fogCellVisibleAt(s.x, s.y))) {
+        let best = null, bd = 340 * 340;
+        for (const u of G.units) {
+          if (u.dead || u.owner !== 'player') continue;
+          const d = dist2(s.x, s.y, u.x, u.y);
+          if (d < bd) { bd = d; best = u; }
+        }
+        if (best && G.map.lineClear(s.x, s.y, best.x, best.y, 0)) {
+          const ang = Math.atan2(best.y - s.y, best.x - s.x);
+          s.turretAngle = ang;
+          s.cd = 1.9;
+          G.projectiles.push(new Projectile({
+            x: s.x + Math.cos(ang) * 18, y: s.y + Math.sin(ang) * 18,
+            target: best, owner: 'pirate', faction: 'pirate',
+            speed: 480, dmg: 7, splash: 0, kind: 'pulse', color: '#ff9d6b', angle: ang, radius: 20
+          }));
+          Sfx.fire('light');
+        }
+      }
+      continue;
+    }
+    if (s.used) continue;
+    if (f && !fogCellExploredAt(s.x, s.y)) continue;
+    const near = nearPlayerSite(s, 26);
+    if (s.siteType === 'ruin') {
+      if (near) activateRuin(s);
+    } else if (s.siteType === 'vein') {
+      if (near) {
+        s.harvestT -= dt;
+        if (s.harvestT <= 0) {
+          s.harvestT = 0.4;
+          const take = Math.min(4, s.amount);
+          s.amount -= take;
+          G.edilium += take;
+          addFloater(s.x + rand(-12, 12), s.y - 24, '+' + take + 'E', '#8ef0c0');
+          spawnParticles(s.x + rand(-8, 8), s.y - 6, 2, '#8ef0c0', 'spark', 26);
+          Sfx.loot();
+          if (s.amount <= 0) {
+            s.used = true;
+            toast('광맥 고갈 — 에딜륨을 모두 캐냈습니다', '');
+          }
+        }
+      } else s.harvestT = 0.4;
+    }
+  }
+}
+
+function siteTakeDamage(s, amount, fromX, fromY, fromOwner) {
+  if (s.dead) return;
+  if (fromOwner) s.lastHitBy = fromOwner;
+  s.hp -= Math.max(1, amount);
+  s.hitFlash = 0.18;
+  spawnParticles(s.x + rand(-10, 10), s.y + rand(-10, 10), 2, '#ffb08a', 'spark', 40);
+  if (s.hp <= 0) destroyOutpost(s);
+}
+
+function destroyOutpost(s) {
+  if (s.dead) return;
+  s.dead = true;
+  spawnExplosion(s.x, s.y, 150, '#ff9d6b');
+  spawnParticles(s.x, s.y, 22, '#ffd0a0', 'debris', 120);
+  shakeScreen(11, 0.6);
+  G.reveals.push({ x: s.x, y: s.y, r: 700, t: 12 });
+  if (s.lastHitBy === 'player') {
+    G.gold += 380;
+    G.edilium += 55;
+    G.kills += 2;
+    addFloater(s.x, s.y - 40, '+380 골드', '#ffd166');
+    addFloater(s.x, s.y - 20, '+55 에딜륨', '#8ef0c0');
+    toast('해적 전초기지 파괴 — 380 골드 · 55 에딜륨 회수, 주변 해역이 밝혀집니다', 'good');
+  }
+  G.selDirty = true;
+}
+
+/* ------------------------------------------------------------------ render */
+function drawSites(t) {
+  if (!G.sites) return;
+  const f = G.fog;
+  for (const s of G.sites) {
+    if (s.dead) continue;
+    if (f && !fogCellVisibleAt(s.x, s.y)) continue;
+    if (s.siteType === 'ruin') drawRuin(s, t);
+    else if (s.siteType === 'vein') drawVein(s, t);
+    else drawOutpost(s, t);
+  }
+}
+
+function drawRuin(s, t) {
+  const live = s.used ? 0.12 : 0.5 + Math.sin(t * 1.6 + s.seed) * 0.22;
+  const col = '#8df1ff';
+  const rg = CX.createRadialGradient(s.x, s.y, 4, s.x, s.y, 120);
+  rg.addColorStop(0, hexA(col, 0.18 * live));
+  rg.addColorStop(0.6, hexA(col, 0.05 * live));
+  rg.addColorStop(1, 'rgba(0,0,0,0)');
+  CX.fillStyle = rg;
+  CX.beginPath(); CX.arc(s.x, s.y, 120, 0, TAU); CX.fill();
+
+  // stone platform
+  CX.fillStyle = 'rgba(4,12,16,0.85)';
+  CX.beginPath(); CX.ellipse(s.x, s.y + 8, 34, 20, 0, 0, TAU); CX.fill();
+  CX.fillStyle = 'rgba(20,44,50,0.95)';
+  CX.beginPath(); CX.ellipse(s.x, s.y + 4, 28, 16, 0, 0, TAU); CX.fill();
+
+  // broken pillars
+  const pillars = [[-18, -4, 14], [14, -6, 18], [-4, 4, 10]];
+  for (const [dx, dy, h] of pillars) {
+    const px = s.x + dx, py = s.y + dy;
+    CX.fillStyle = 'rgba(10,24,30,0.95)';
+    CX.fillRect(px - 4, py - h, 8, h);
+    CX.fillStyle = hexA(col, s.used ? 0.15 : 0.30);
+    CX.fillRect(px - 4, py - h, 8, 2);
+    CX.fillStyle = 'rgba(30,64,70,0.9)';
+    CX.fillRect(px - 4, py - 3, 8, 3);
+  }
+
+  // rotating rune ring
+  if (!s.used) {
+    CX.save();
+    CX.strokeStyle = hexA(col, 0.55 * live + 0.15);
+    CX.lineWidth = 1;
+    CX.setLineDash([5, 7]);
+    CX.lineDashOffset = -t * 12 + s.seed;
+    CX.beginPath(); CX.arc(s.x, s.y + 4, 24, 0, TAU); CX.stroke();
+    CX.setLineDash([]);
+    CX.restore();
+    // floating core
+    const bob = Math.sin(t * 2 + s.seed) * 3;
+    CX.fillStyle = hexA(col, 0.85);
+    CX.fillRect(s.x - 2, s.y - 16 + bob, 4, 4);
+    CX.fillStyle = 'rgba(255,255,255,0.9)';
+    CX.fillRect(s.x - 1, s.y - 15 + bob, 2, 2);
+  } else {
+    CX.fillStyle = 'rgba(60,90,100,0.5)';
+    CX.fillRect(s.x - 2, s.y - 10, 4, 4);
+  }
+}
+
+function drawVein(s, t) {
+  const pct = s.used ? 0 : clamp(s.amount / s.maxAmount, 0, 1);
+  const live = s.used ? 0.12 : 0.35 + Math.sin(t * 2.2 + s.seed) * 0.2 + pct * 0.2;
+  const col = '#8ef0c0';
+  const rg = CX.createRadialGradient(s.x, s.y, 4, s.x, s.y, 96);
+  rg.addColorStop(0, hexA(col, 0.22 * live));
+  rg.addColorStop(1, 'rgba(0,0,0,0)');
+  CX.fillStyle = rg;
+  CX.beginPath(); CX.arc(s.x, s.y, 96, 0, TAU); CX.fill();
+
+  // crystal cluster
+  const shards = [[-12, 4, 7, 18], [2, 0, 8, 26], [14, 6, 6, 14], [-2, 8, 5, 10]];
+  for (let i = 0; i < shards.length; i++) {
+    const [dx, dy, w, h] = shards[i];
+    const bob = Math.sin(t * 1.6 + i + s.seed) * 1.6;
+    const px = s.x + dx, py = s.y + dy;
+    CX.fillStyle = 'rgba(6,26,24,0.9)';
+    CX.beginPath();
+    CX.moveTo(px, py - h + bob); CX.lineTo(px + w / 2, py);
+    CX.lineTo(px, py + 4); CX.lineTo(px - w / 2, py);
+    CX.closePath(); CX.fill();
+    CX.fillStyle = hexA(col, 0.35 + pct * 0.4);
+    CX.beginPath();
+    CX.moveTo(px, py - h + 3 + bob); CX.lineTo(px + w / 2 - 2, py - 1);
+    CX.lineTo(px, py + 2); CX.lineTo(px - w / 2 + 2, py - 1);
+    CX.closePath(); CX.fill();
+    CX.fillStyle = 'rgba(230,255,244,0.75)';
+    CX.fillRect(Math.round(px - 1), Math.round(py - h + 6 + bob), 2, Math.max(2, h - 10));
+  }
+  // drifting motes
+  if (!s.used) {
+    for (let i = 0; i < 3; i++) {
+      const ph = (t * 0.5 + i / 3 + s.seed) % 1;
+      CX.fillStyle = hexA(col, (1 - ph) * 0.5);
+      CX.fillRect(Math.round(s.x + Math.sin(ph * 6 + i) * 16), Math.round(s.y - 8 - ph * 36), 1, 1);
+    }
+  }
+  if (pct < 1 && !s.used) {
+    CX.fillStyle = 'rgba(1,10,12,0.7)';
+    CX.fillRect(s.x - 20, s.y + 14, 40, 3);
+    CX.fillStyle = col;
+    CX.fillRect(s.x - 20, s.y + 14, Math.round(40 * pct), 3);
+  }
+}
+
+function drawOutpost(s, t) {
+  const col = '#ff8659';
+  const pulse = 0.5 + Math.sin(t * 3 + s.seed) * 0.5;
+  const rg = CX.createRadialGradient(s.x, s.y, 6, s.x, s.y, 110);
+  rg.addColorStop(0, hexA(col, 0.14 + pulse * 0.08));
+  rg.addColorStop(1, 'rgba(0,0,0,0)');
+  CX.fillStyle = rg;
+  CX.beginPath(); CX.arc(s.x, s.y, 110, 0, TAU); CX.fill();
+
+  // hex platform
+  CX.save();
+  CX.translate(s.x, s.y);
+  CX.fillStyle = 'rgba(6,14,18,0.95)';
+  CX.beginPath();
+  for (let i = 0; i < 6; i++) {
+    const a = i / 6 * TAU + Math.PI / 6;
+    const px = Math.cos(a) * 30, py = Math.sin(a) * 24;
+    if (i === 0) CX.moveTo(px, py); else CX.lineTo(px, py);
+  }
+  CX.closePath(); CX.fill();
+  CX.strokeStyle = hexA(col, 0.55);
+  CX.lineWidth = 1.5;
+  CX.stroke();
+  // hull plates
+  CX.fillStyle = 'rgba(28,36,40,0.95)';
+  CX.fillRect(-16, -12, 32, 24);
+  CX.fillStyle = hexA(col, 0.30);
+  CX.fillRect(-16, -12, 32, 3);
+  // turret
+  CX.save();
+  CX.rotate(s.turretAngle || 0);
+  CX.fillStyle = 'rgba(10,20,24,0.95)';
+  CX.fillRect(-6, -6, 12, 12);
+  CX.fillStyle = col;
+  CX.fillRect(4, -2, 14, 4);
+  CX.restore();
+  // beacon
+  CX.fillStyle = hexA(col, 0.4 + pulse * 0.6);
+  CX.fillRect(-2, -18, 4, 5);
+  CX.restore();
+
+  if (s.hp < s.maxHp) {
+    const bw = 54;
+    CX.fillStyle = 'rgba(2,9,14,0.8)';
+    CX.fillRect(s.x - bw / 2, s.y - 40, bw, 4);
+    CX.fillStyle = col;
+    CX.fillRect(s.x - bw / 2, s.y - 40, Math.round(bw * clamp(s.hp / s.maxHp, 0, 1)), 4);
+  }
+}
+
+/* ------------------------------------------------------------------ mines */
+function layMine(u) {
+  if (!G.mines) G.mines = [];
+  if (G.mines.length > 60) G.mines.shift();
+  const ea = u.angle + Math.PI;
+  G.mines.push({
+    x: u.x + Math.cos(ea) * (u.radius + 6),
+    y: u.y + Math.sin(ea) * (u.radius + 6),
+    owner: u.owner, faction: u.faction,
+    dmg: Math.max(18, u.dmg), splash: u.splash || 62,
+    arm: 1.1, life: 55, dead: false, seed: rand(0, 6), t: 0, radius: 8
+  });
+  addRing(u.x, u.y, 4, 26, 0.4, u.weaponColor || '#8ef0c0');
+}
+
+function updateMines(dt) {
+  if (!G.mines || !G.mines.length) return;
+  for (const m of G.mines) {
+    if (m.dead) continue;
+    m.t += dt;
+    m.life -= dt;
+    if (m.life <= 0) { m.dead = true; continue; }
+    if (m.arm > 0) { m.arm -= dt; continue; }
+    let best = null, bd = 38 * 38;
+    for (const u of G.units) {
+      if (u.dead || !isHostile(u.owner, m.owner)) continue;
+      const d = dist2(m.x, m.y, u.x, u.y);
+      if (d < bd) { bd = d; best = u; }
+    }
+    if (!best) {
+      for (const mo of G.motherships) {
+        if (mo.dead || !isHostile(mo.owner, m.owner)) continue;
+        const rr = 42 + mo.radius * 0.4;
+        const d = dist2(m.x, m.y, mo.x, mo.y);
+        if (d < rr * rr && d < bd) { bd = d; best = mo; }
+      }
+    }
+    if (best) mineExplode(m);
+  }
+  G.mines = G.mines.filter(m => !m.dead);
+}
+
+function mineExplode(m) {
+  m.dead = true;
+  spawnExplosion(m.x, m.y, m.splash * 1.5, '#8ef0c0');
+  G.explosions.push({ x: m.x, y: m.y, r: 6, maxR: m.splash, life: 0.4, maxLife: 0.4, color: '#c8ffe4' });
+  shakeScreen(5, 0.3);
+  for (const u of G.units) {
+    if (u.dead || !isHostile(u.owner, m.owner)) continue;
+    const d = dist(m.x, m.y, u.x, u.y);
+    if (d < m.splash + u.radius) {
+      const fall = 1 - clamp(d / (m.splash + u.radius), 0, 1);
+      u.takeDamage(m.dmg * (0.6 + 0.4 * fall), m.x, m.y, m.owner);
+    }
+  }
+  for (const mo of G.motherships) {
+    if (mo.dead || !isHostile(mo.owner, m.owner)) continue;
+    if (dist(m.x, m.y, mo.x, mo.y) < m.splash + mo.radius * 0.5) mo.takeDamage(m.dmg * 0.9, m.x, m.y, m.owner);
+  }
+  for (const s of (G.sites || [])) {
+    if (s.dead || s.siteType !== 'outpost') continue;
+    if (dist(m.x, m.y, s.x, s.y) < m.splash + s.radius) siteTakeDamage(s, m.dmg, m.x, m.y, m.owner);
+  }
+  Sfx.boom(false);
+}
+
+function drawMines(t) {
+  if (!G.mines) return;
+  for (const m of G.mines) {
+    if (m.dead) continue;
+    if (m.owner !== 'player' && !fogCellVisibleAt(m.x, m.y)) continue;
+    const blink = (Math.sin(t * 6 + m.seed) * 0.5 + 0.5) * (m.arm > 0 ? 0.3 : 1);
+    CX.save();
+    CX.translate(m.x, m.y);
+    CX.strokeStyle = hexA('#8ef0c0', 0.5 + blink * 0.4);
+    CX.lineWidth = 1;
+    CX.beginPath(); CX.arc(0, 0, 7, 0, TAU); CX.stroke();
+    const col = m.owner === 'player' ? '#8ef0c0' : '#ff9d6b';
+    for (let i = 0; i < 6; i++) {
+      const a = i / 6 * TAU + t * 0.4;
+      CX.fillStyle = hexA(col, 0.5);
+      CX.fillRect(Math.round(Math.cos(a) * 8), Math.round(Math.sin(a) * 8), 1, 1);
+    }
+    CX.fillStyle = hexA(col, 0.45 + blink * 0.5);
+    CX.fillRect(-1, -1, 3, 3);
+    CX.restore();
+  }
+}
+
+
+/* ===== 12_skills.js ===== */
+'use strict';
+/* ============================================================
+   Part 12. Mothership active skills — sonar ping, emergency
+   repair wave, weapon overload. Cooldown-bound buttons on the
+   HUD so the player always has a hand in the fight.
+   ============================================================ */
+
+const SKILL_DEFS = [
+  {
+    key: 'sonar', name: '소나 핑', short: '소나', icon: '◎', hint: 'Q', cd: 22, color: '#8df1ff',
+    desc: '수중 음파를 사방으로 퍼뜨려 전장의 안개 너머 적과 유적을 수 초간 투시합니다. 탐지된 적은 핑 표식으로 표시됩니다.'
+  },
+  {
+    key: 'repair', name: '긴급 수리 파동', short: '수리', icon: '✚', hint: 'W', cd: 36, color: '#8ef0c0',
+    desc: '모함 주변 900 반경의 모든 아군 유닛을 즉시 최대 내구도의 30%만큼 수리하고 모함을 8% 회복합니다.'
+  },
+  {
+    key: 'overload', name: '화력 과부하', short: '과부하', icon: '⚡', hint: 'E', cd: 44, color: '#ffd166',
+    desc: '8초 동안 모든 아군 무장의 피해량이 45% 증가합니다. 결전이나 해적 기습을 밀어낼 때 사용하세요.'
+  }
+];
+
+function initSkills() {
+  G.skills = {};
+  for (const d of SKILL_DEFS) G.skills[d.key] = { cd: 0 };
+  G.overloadT = 0;
+  G.pings = [];
+  G.sonar = null;
+}
+
+function skillCd(key) {
+  return (G.skills && G.skills[key]) ? G.skills[key].cd : 0;
+}
+
+function skillReady(key) {
+  return skillCd(key) <= 0.001;
+}
+
+function useSkill(key) {
+  if (G.screen !== 'playing' || G.mode !== 'playing') return false;
+  if (G.paused) { toast('일시정지 중에는 사용할 수 없습니다', 'bad'); return false; }
+  if (modalOpen()) return false;
+  const def = SKILL_DEFS.find(d => d.key === key);
+  if (!def || !G.skills) return false;
+  if (!G.player || G.player.dead) return false;
+  if (G.skills[key].cd > 0) {
+    toast(def.name + ' 재사용 대기 — ' + Math.ceil(G.skills[key].cd) + '초', 'bad');
+    Sfx.warn();
+    return false;
+  }
+  const pm = G.player;
+  if (key === 'sonar') {
+    const radius = 1500 * (techDone('sys_sonar') ? 1.35 : 1);
+    G.sonar = { t: 0, dur: 3.4, max: radius, r: 80 };
+    G.pings = [];
+    for (const u of G.units) {
+      if (u.dead || u.owner === 'player') continue;
+      if (dist(pm.x, pm.y, u.x, u.y) > radius) continue;
+      u.pingT = 4.2;
+      G.pings.push({ x: u.x, y: u.y, t: 4.2, kind: 'unit' });
+    }
+    for (const s of (G.sites || [])) {
+      if (s.dead || s.owner === 'player') continue;
+      if (dist(pm.x, pm.y, s.x, s.y) > radius) continue;
+      G.pings.push({ x: s.x, y: s.y, t: 4.2, kind: s.siteType || 'site' });
+    }
+    for (const m of G.motherships) {
+      if (m.dead || m.owner === 'player') continue;
+      if (dist(pm.x, pm.y, m.x, m.y) > radius * 1.15) continue;
+      m.pingT = 4.2;
+      G.pings.push({ x: m.x, y: m.y, t: 4.2, kind: 'mother' });
+    }
+    fogRecompute(true);
+    Sfx.ping();
+    toast('소나 핑 — 음파가 심해로 퍼집니다' + (G.pings.filter(p => p.kind === 'unit').length ? ' · 적 ' + G.pings.filter(p => p.kind === 'unit').length + '척 포착' : ''), 'good');
+  } else if (key === 'repair') {
+    let healed = 0;
+    for (const u of G.units) {
+      if (u.dead || u.owner !== 'player') continue;
+      if (dist(pm.x, pm.y, u.x, u.y) > 900) continue;
+      if (u.hp >= u.maxHp) continue;
+      u.hp = Math.min(u.maxHp, u.hp + u.maxHp * 0.30);
+      healed++;
+      spawnParticles(u.x, u.y, 4, '#8effc9', 'spark', 40);
+    }
+    pm.hp = Math.min(pm.maxHp, pm.hp + pm.maxHp * 0.08);
+    addRing(pm.x, pm.y, 30, 900, 1.1, '#8ef0c0');
+    addRing(pm.x, pm.y, 20, 520, 0.8, '#c8ffe4');
+    Sfx.heal();
+    toast('긴급 수리 파동 — ' + (healed ? healed + '척 수리' : '수리할 유닛 없음') + ' · 모함 8% 회복', 'good');
+  } else if (key === 'overload') {
+    G.overloadT = 8;
+    addRing(pm.x, pm.y, 20, 260, 0.7, '#ffd166');
+    Sfx.overload();
+    toast('화력 과부하 — 8초간 모든 무기 피해 +45%', 'gold');
+  }
+  G.skills[key].cd = def.cd * (key === 'sonar' && techDone('sys_sonar') ? 0.8 : 1);
+  updateSkillsUI();
+  return true;
+}
+
+function updateSkills(dt) {
+  if (!G.skills) return;
+  for (const d of SKILL_DEFS) {
+    const s = G.skills[d.key];
+    if (s && s.cd > 0) s.cd = Math.max(0, s.cd - dt);
+  }
+  if (G.overloadT > 0) G.overloadT = Math.max(0, G.overloadT - dt);
+  if (G.sonar) {
+    G.sonar.t += dt;
+    const p = clamp(G.sonar.t / G.sonar.dur, 0, 1);
+    G.sonar.r = G.sonar.max * (1 - Math.pow(1 - p, 2));
+    if (G.sonar.t >= G.sonar.dur) {
+      G.sonar = null;
+      fogRecompute(true);
+    } else if (((G.sonar.t * 60) | 0) % 6 === 0) {
+      fogRecompute(false);
+    }
+  }
+  if (G.pings && G.pings.length) {
+    for (const p of G.pings) p.t -= dt;
+    G.pings = G.pings.filter(p => p.t > 0);
+  }
+  for (const list of [G.units, G.motherships]) {
+    for (const e of list) if (e.pingT > 0) e.pingT = Math.max(0, e.pingT - dt);
+  }
+}
+
+/* ------------------------------------------------------------------ HUD */
+function renderSkills() {
+  const host = document.getElementById('skills');
+  if (!host) return;
+  host.innerHTML = SKILL_DEFS.map(function (d) {
+    return '<button class="skill" data-act="skill" data-val="' + d.key + '" title="' + d.name + ' (' + d.hint + ')">' +
+      '<span class="sk-ic" style="color:' + d.color + '">' + d.icon + '</span>' +
+      '<span class="sk-name">' + d.short + '</span>' +
+      '<span class="sk-key">' + d.hint + '</span>' +
+      '<span class="sk-cd"><i></i></span>' +
+      '</button>';
+  }).join('');
+  updateSkillsUI();
+}
+
+function updateSkillsUI() {
+  const host = document.getElementById('skills');
+  if (!host || !G.skills) return;
+  for (const d of SKILL_DEFS) {
+    const btn = host.querySelector('[data-val="' + d.key + '"]');
+    if (!btn) continue;
+    const cd = G.skills[d.key] ? G.skills[d.key].cd : 0;
+    const p = cd > 0 ? clamp(cd / (d.cd * (d.key === 'sonar' && techDone('sys_sonar') ? 0.8 : 1)), 0, 1) : 0;
+    btn.classList.toggle('cooling', cd > 0);
+    const fill = btn.querySelector('.sk-cd i');
+    if (fill) fill.style.height = Math.round(p * 100) + '%';
+    const cdEl = btn.querySelector('.sk-cd');
+    if (cdEl) cdEl.dataset.t = cd > 0 ? String(Math.ceil(cd)) : '';
+    btn.setAttribute('aria-label', d.name + (cd > 0 ? ' 재사용 대기 ' + Math.ceil(cd) + '초' : ' 사용 가능'));
+  }
+  // overload banner state
+  const banner = document.getElementById('overload-badge');
+  if (banner) {
+    banner.classList.toggle('show', G.overloadT > 0);
+    if (G.overloadT > 0) banner.textContent = '화력 과부하 ' + G.overloadT.toFixed(1) + 's';
+  }
+}
+
+/* ------------------------------------------------------------------ render */
+function drawSonarWave(t) {
+  if (!G.sonar || !G.player) return;
+  const pm = G.player;
+  const p = clamp(G.sonar.t / G.sonar.dur, 0, 1);
+  CX.save();
+  CX.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 3; i++) {
+    const rp = clamp(p - i * 0.16, 0, 1);
+    if (rp <= 0) continue;
+    const r = G.sonar.max * rp;
+    const a = (1 - rp) * 0.35;
+    CX.strokeStyle = 'rgba(141,241,255,' + a + ')';
+    CX.lineWidth = 3;
+    CX.beginPath(); CX.arc(pm.x, pm.y, r, 0, TAU); CX.stroke();
+    CX.strokeStyle = 'rgba(255,255,255,' + (a * 0.6) + ')';
+    CX.lineWidth = 1;
+    CX.beginPath(); CX.arc(pm.x, pm.y, r * 0.94, 0, TAU); CX.stroke();
+  }
+  CX.restore();
+}
+
+function drawPings(t) {
+  if (!G.pings || !G.pings.length) return;
+  CX.save();
+  for (const p of G.pings) {
+    const a = clamp(p.t / 4.2, 0, 1);
+    const col = p.kind === 'unit' ? '#ff9a9a' : p.kind === 'mother' ? '#ff6f6f' : '#ffd166';
+    const s = 1 + (1 - a) * 10;
+    CX.strokeStyle = hexA(col, a);
+    CX.lineWidth = 1.5;
+    CX.beginPath();
+    CX.moveTo(p.x, p.y - s); CX.lineTo(p.x + s, p.y); CX.lineTo(p.x, p.y + s); CX.lineTo(p.x - s, p.y);
+    CX.closePath(); CX.stroke();
+    if (p.kind === 'unit' && a > 0.4) {
+      CX.fillStyle = hexA(col, a * 0.8);
+      CX.fillRect(p.x - 1, p.y - 1, 3, 3);
+    }
+  }
+  CX.restore();
+}
+
+
+/* ===== 13_fx.js ===== */
+'use strict';
+/* ============================================================
+   Part 13. Combat feel — screen shake, shock rings, order
+   feedback, warning markers and target reticles.
+   ============================================================ */
+
+function shakeScreen(mag, dur) {
+  const cur = G.shake;
+  if (cur && cur.t > 0 && cur.mag > mag) return;
+  G.shake = { mag: mag, t: dur || 0.4, dur: dur || 0.4 };
+}
+
+function addRing(x, y, r0, r1, dur, color) {
+  if (!G.rings) G.rings = [];
+  G.rings.push({ x: x, y: y, r: r0, r1: r1, t: 0, dur: dur || 0.7, color: color || '#8df1ff' });
+  if (G.rings.length > 40) G.rings.shift();
+}
+
+function addOrderFx(x, y, kind) {
+  if (!G.orderFx) G.orderFx = [];
+  G.orderFx.push({ x: x, y: y, kind: kind || 'move', t: 0, dur: 0.62 });
+  if (G.orderFx.length > 24) G.orderFx.shift();
+}
+
+function addAlert(x, y, text, dur) {
+  if (!G.alerts) G.alerts = [];
+  G.alerts.push({ x: x, y: y, text: text || '경고', t: 0, dur: dur || 5 });
+  if (G.alerts.length > 6) G.alerts.shift();
+}
+
+function updateFx(dt) {
+  if (G.shake) {
+    G.shake.t -= dt;
+    if (G.shake.t <= 0) G.shake = null;
+  }
+  if (G.rings && G.rings.length) {
+    for (const r of G.rings) r.t += dt;
+    G.rings = G.rings.filter(r => r.t < r.dur);
+  }
+  if (G.orderFx && G.orderFx.length) {
+    for (const f of G.orderFx) f.t += dt;
+    G.orderFx = G.orderFx.filter(f => f.t < f.dur);
+  }
+  if (G.alerts && G.alerts.length) {
+    for (const a of G.alerts) a.t += dt;
+    G.alerts = G.alerts.filter(a => a.t < a.dur);
+  }
+  if (G.hitSparks && G.hitSparks.length) {
+    for (const s of G.hitSparks) s.t += dt;
+    G.hitSparks = G.hitSparks.filter(s => s.t < s.dur);
+  }
+}
+
+function drawRings() {
+  if (!G.rings || !G.rings.length) return;
+  CX.save();
+  CX.globalCompositeOperation = 'lighter';
+  for (const r of G.rings) {
+    const p = clamp(r.t / r.dur, 0, 1);
+    const rad = lerp(r.r, r.r1, 1 - Math.pow(1 - p, 2));
+    const a = (1 - p) * 0.75;
+    CX.strokeStyle = hexA(r.color, a);
+    CX.lineWidth = 2.5;
+    CX.beginPath(); CX.arc(r.x, r.y, rad, 0, TAU); CX.stroke();
+    CX.strokeStyle = hexA('#ffffff', a * 0.4);
+    CX.lineWidth = 1;
+    CX.beginPath(); CX.arc(r.x, r.y, rad * 0.9, 0, TAU); CX.stroke();
+  }
+  CX.restore();
+}
+
+function drawOrderFx(t) {
+  if (!G.orderFx || !G.orderFx.length) return;
+  CX.save();
+  for (const f of G.orderFx) {
+    const p = clamp(f.t / f.dur, 0, 1);
+    const a = (1 - p);
+    const col = f.kind === 'attack' ? '#ff9a9a' : f.kind === 'trade' ? '#ffd166' : '#8df1ff';
+    CX.strokeStyle = hexA(col, a * 0.9);
+    CX.lineWidth = 2;
+    const r = 8 + p * 22;
+    CX.beginPath(); CX.arc(f.x, f.y, r, 0, TAU); CX.stroke();
+    CX.fillStyle = hexA(col, a * 0.85);
+    const s = 6 + p * 4;
+    if (f.kind === 'attack') {
+      CX.fillRect(f.x - s / 2, f.y - 1, s, 2);
+      CX.fillRect(f.x - 1, f.y - s / 2, 2, s);
+      CX.beginPath(); CX.arc(f.x, f.y, s + 4, 0, TAU);
+      CX.lineWidth = 1;
+      CX.stroke();
+    } else {
+      CX.fillRect(f.x - s / 2, f.y - s / 2, 2, s);
+      CX.fillRect(f.x - s / 2, f.y + s / 2 - 2, s, 2);
+      CX.fillRect(f.x + s / 2 - 2, f.y - s / 2, 2, s);
+      CX.fillRect(f.x - s / 2, f.y - s / 2, s, 2);
+    }
+  }
+  CX.restore();
+}
+
+function drawAlerts(t) {
+  if (!G.alerts || !G.alerts.length) return;
+  CX.save();
+  for (const a of G.alerts) {
+    const p = clamp(a.t / a.dur, 0, 1);
+    const pulse = 0.55 + Math.sin(t * 9) * 0.45;
+    const alpha = (1 - p) * (0.55 + pulse * 0.45);
+    const y = a.y - 40 - Math.sin(t * 3) * 3;
+    CX.strokeStyle = hexA('#ff6f6f', alpha);
+    CX.lineWidth = 2;
+    CX.beginPath(); CX.arc(a.x, a.y, 26 + pulse * 10, 0, TAU); CX.stroke();
+    CX.fillStyle = hexA('#ff6f6f', alpha);
+    CX.beginPath();
+    CX.moveTo(a.x, y - 26); CX.lineTo(a.x + 12, y - 6); CX.lineTo(a.x - 12, y - 6);
+    CX.closePath(); CX.fill();
+    CX.fillStyle = 'rgba(20,4,6,' + alpha + ')';
+    CX.fillRect(a.x - 1, y - 22, 2, 9);
+    CX.fillRect(a.x - 1, y - 10, 2, 2);
+    CX.font = '700 10px "Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+    CX.textAlign = 'center';
+    CX.fillStyle = 'rgba(2,9,14,' + (alpha * 0.8) + ')';
+    CX.fillRect(a.x - 46, y + 2, 92, 14);
+    CX.fillStyle = hexA('#ffd0c0', alpha);
+    CX.fillText(a.text, a.x, y + 13);
+    CX.textAlign = 'left';
+  }
+  CX.restore();
+}
+
+/* small white flash + spark burst at an impact point */
+function impactSpark(x, y, color, crit, size) {
+  const n = crit ? 10 : 5;
+  spawnParticles(x, y, n, crit ? '#ffffff' : color, 'spark', crit ? 120 : 70);
+  if (!G.hitSparks) G.hitSparks = [];
+  G.hitSparks.push({ x: x, y: y, t: 0, dur: crit ? 0.22 : 0.12, r: (size || 12) * (crit ? 1.5 : 1), crit: !!crit });
+  if (G.hitSparks.length > 40) G.hitSparks.shift();
+}
+
+function drawHitSparks() {
+  if (!G.hitSparks || !G.hitSparks.length) return;
+  CX.save();
+  CX.globalCompositeOperation = 'lighter';
+  for (const s of G.hitSparks) {
+    const p = clamp(s.t / s.dur, 0, 1);
+    const a = 1 - p;
+    const r = s.r * (0.5 + p * 0.9);
+    const grd = CX.createRadialGradient(s.x, s.y, 0, s.x, s.y, r);
+    grd.addColorStop(0, 'rgba(255,255,255,' + (a * (s.crit ? 0.9 : 0.6)) + ')');
+    grd.addColorStop(0.5, 'rgba(200,245,255,' + (a * 0.35) + ')');
+    grd.addColorStop(1, 'rgba(0,0,0,0)');
+    CX.fillStyle = grd;
+    CX.beginPath(); CX.arc(s.x, s.y, r, 0, TAU); CX.fill();
+  }
+  CX.restore();
+}
+
+
 /* ===== 08_game.js ===== */
 'use strict';
 /* ============================================================
@@ -6278,7 +8668,24 @@ function startMission(idx, faction, difficulty) {
   G.kills = 0;
   G.losses = 0;
   G.produced = 0;
-  G.design = { hull: 'sub', weapon: 'light', chip: 'assault', mount: 'bow' };
+  G.ruinsFound = 0;
+  G.mines = [];
+  G.rings = [];
+  G.orderFx = [];
+  G.alerts = [];
+  G.hitSparks = [];
+  G.pings = [];
+  G.reveals = [];
+  G.sites = [];
+  G.shake = null;
+  G.overloadT = 0;
+  G.sonar = null;
+  G.fog = null;
+  G.techOpen = false;
+  initTech();
+  initSkills();
+  G.design = { hull: 'scout', weapon: 'light', chip: 'assault', mount: defaultMount('scout') };
+  G.dockTab = 'hull';
   G.mouse.inside = false;
   G.waveIndex = 0;
   G.waves = (m.layout.waves || []).slice();
@@ -6336,6 +8743,8 @@ function startMission(idx, faction, difficulty) {
 
   spawnFleet(m.layout.playerFleet, 'player', pm);
 
+  initSites(m.layout);
+  initFog(map);
   initObjectives(m);
   G.screen = 'playing';
   G.mode = 'playing';
@@ -6352,12 +8761,19 @@ function startMission(idx, faction, difficulty) {
   renderObjectives();
   renderCommands();
   renderSelPanel();
+  renderSkills();
   UI.objT = 0.5;
   toast('작전 개시 — ' + m.stage + ' ' + m.name, 'good');
   const tok = G.missionToken;
   setTimeout(() => {
     if (G.missionToken === tok && G.screen === 'playing') toast(m.hint, '');
   }, 1400);
+  setTimeout(() => {
+    if (G.missionToken === tok && G.screen === 'playing') toast('전장의 안개 — 정찰정을 앞세워 밝히세요 · 소나 핑 Q', '');
+  }, 4200);
+  setTimeout(() => {
+    if (G.missionToken === tok && G.screen === 'playing') toast('연구(T)에서 새 선체·무기를 해금할 수 있습니다', '');
+  }, 7800);
   playBriefToast();
 }
 
@@ -6378,6 +8794,7 @@ function endMission(win) {
   G.screen = 'result';
   G.paused = false;
   G.buildOpen = false;
+  G.techOpen = false;
   if (win) { Sfx.tone(660, 0.2, 'sine', 0.12); setTimeout(() => Sfx.tone(880, 0.3, 'sine', 0.1), 180); }
   else Sfx.warn();
   showResult(win);
@@ -6399,6 +8816,14 @@ function updatePrices() {
 
 function stepSim(dt) {
   G.time += dt;
+
+  updateResearch(dt);
+  updateSkills(dt);
+  updateFx(dt);
+  G.fogT = (G.fogT || 0) - dt;
+  if (G.fogT <= 0) { G.fogT = 0.12; if (G.fog) fogRecompute(false); }
+  updateSites(dt);
+  updateMines(dt);
 
   // vent bubbles
   G.ventT = (G.ventT || 0) - dt;
@@ -6428,6 +8853,10 @@ function stepSim(dt) {
       p.vy -= 26 * dt;
       p.x += Math.sin(p.life * 8 + p.wob) * 8 * dt;
       p.vx *= (1 - 0.6 * dt);
+    } else if (p.type === 'debris') {
+      p.vy += 20 * dt;
+      p.vx *= (1 - 0.8 * dt);
+      p.vy *= (1 - 0.5 * dt);
     } else {
       p.vx *= (1 - p.drag * dt);
       p.vy *= (1 - p.drag * dt);
@@ -6548,6 +8977,43 @@ window.__pantha = {
   build: function () { buildDesign(); },
   dock: function () { openDock(); },
   closeDock: function () { closeDock(); },
+  tech: function () {
+    return {
+      done: Object.keys(G.tech ? G.tech.done : {}),
+      research: G.tech && G.tech.research ? G.tech.research.id : null,
+      progress: G.tech && G.tech.research ? Math.round(G.tech.research.t / G.tech.research.time * 100) : 0,
+      unlockedParts: {
+        hull: Object.keys(HULLS).filter(k => partUnlocked('hull', k)),
+        weapon: Object.keys(WEAPONS).filter(k => partUnlocked('weapon', k)),
+        chip: Object.keys(CHIPS).filter(k => partUnlocked('chip', k))
+      }
+    };
+  },
+  research: function (id) { return startResearch(id); },
+  unlockAllTech: function () { unlockAllTech(); return this.tech(); },
+  openTech: function () { openTech(); return modalOpen(); },
+  skill: function (k) { return useSkill(k); },
+  skillState: function () {
+    const out = {};
+    for (const d of SKILL_DEFS) out[d.key] = Math.round((G.skills[d.key] ? G.skills[d.key].cd : 0) * 10) / 10;
+    return { cd: out, overloadT: Math.round(G.overloadT * 10) / 10, sonar: !!G.sonar };
+  },
+  fog: function () {
+    return {
+      pct: fogExplorePct(),
+      explored: G.fog ? G.fog.exploredCount : 0,
+      visibleCells: G.fog ? G.fog.visible.reduce((a, b) => a + b, 0) : 0
+    };
+  },
+  sites: function () {
+    return (G.sites || []).map(s => ({
+      type: s.siteType, x: Math.round(s.x), y: Math.round(s.y), used: !!s.used, dead: !!s.dead,
+      hp: s.hp !== undefined ? Math.round(s.hp) : undefined, amount: s.amount !== undefined ? Math.round(s.amount) : undefined
+    }));
+  },
+  reveal: function (x, y, r) { fogStamp(x, y, r || 600, true); paintFog(); return fogExplorePct(); },
+  siteDamage: function (i, amount) { const s = (G.sites || [])[i]; if (s) siteTakeDamage(s, amount || 9999, s.x, s.y, 'player'); return this.sites(); },
+  goto: function (x, y, z) { G.cam.x = x; G.cam.y = y; if (z) { G.cam.zoom = z; G.cam.tzoom = z; } clampCamera(); },
   selectAll: function () { selectAllUnits(); },
   selectTraders: function () {
     clearSelection();
