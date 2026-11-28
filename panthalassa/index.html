@@ -2436,9 +2436,15 @@ class Unit {
   }
 
   /* ------------ economy ------------ */
+  knownCity(c) {
+    if (!G.fog || this.owner !== 'player') return true;
+    return fogCellExploredAt(c.x, c.y);
+  }
+
   bestCity(kind) {
     let best = null, bestP = kind === 'buy' ? Infinity : -Infinity;
     for (const c of G.cities) {
+      if (!this.knownCity(c)) continue;
       if (kind === 'sell' && this.lastBuyCity && c.id === this.lastBuyCity.id) continue;
       if (kind === 'buy' ? c.price < bestP : c.price > bestP) { bestP = c.price; best = c; }
     }
@@ -2448,8 +2454,10 @@ class Unit {
   bestRoute() {
     let best = null, bestScore = -Infinity;
     for (const b of G.cities) {
+      if (!this.knownCity(b)) continue;
       for (const s of G.cities) {
         if (b === s) continue;
+        if (!this.knownCity(s)) continue;
         const diff = s.price - b.price;
         if (diff < 0.8) continue;
         const travel = dist(this.x, this.y, b.x, b.y) + dist(b.x, b.y, s.x, s.y);
@@ -2463,6 +2471,7 @@ class Unit {
   bestSellFromHere() {
     let best = null, bestScore = -Infinity;
     for (const c of G.cities) {
+      if (!this.knownCity(c)) continue;
       if (this.lastBuyCity && c.id === this.lastBuyCity.id) continue;
       const score = c.price - dist(this.x, this.y, c.x, c.y) * 0.0016;
       if (score > bestScore) { bestScore = score; best = c; }
@@ -4236,6 +4245,7 @@ function drawTradeRoutes(t) {
     if (u.dead || u.owner !== 'player' || !u.autoTrade || u.cargoMax <= 0) continue;
     const dest = u.order && u.order.type === 'trade' ? u.order.city : null;
     if (dest) {
+      if (G.fog && !fogCellExploredAt(dest.x, dest.y)) continue;
       CX.strokeStyle = u.cargo > 0 ? 'rgba(255,209,102,0.26)' : 'rgba(110,220,255,0.22)';
       CX.beginPath(); CX.moveTo(u.x, u.y); CX.lineTo(dest.x, dest.y); CX.stroke();
     }
@@ -8745,6 +8755,9 @@ function startMission(idx, faction, difficulty) {
 
   initSites(m.layout);
   initFog(map);
+  // city chart: the trade network is known from the start, the water between is not
+  for (const c of G.cities) fogStamp(c.x, c.y, 150, true);
+  paintFog();
   initObjectives(m);
   G.screen = 'playing';
   G.mode = 'playing';
