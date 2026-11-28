@@ -2679,6 +2679,7 @@ function render(dt) {
   ctx.restore();
 
   drawStick();
+  drawRadar(W, H);
   drawScreenFX(W, H);
 }
 
@@ -3223,6 +3224,72 @@ function drawStick() {
   ctx.restore();
 }
 
+function drawRadar(W, H) {
+  if (G.state !== 'battle' && G.state !== 'levelup' && G.state !== 'dock' && G.state !== 'pause') return;
+  if (!G.player) return;
+  const mob = W < 520;
+  const r = mob ? 40 : 56;
+  const cx = r + (mob ? 12 : 18), cy = H - r - (mob ? 74 : 92);
+  const range = 950;
+  ctx.save();
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, TAU);
+  ctx.fillStyle = 'rgba(2,14,22,.55)';
+  ctx.fill();
+  ctx.save();
+  ctx.clip();
+  // grid rings + cross
+  ctx.strokeStyle = 'rgba(111,233,255,.16)'; ctx.lineWidth = 1;
+  for (let i = 1; i <= 3; i++) { ctx.beginPath(); ctx.arc(cx, cy, r * i / 3, 0, TAU); ctx.stroke(); }
+  ctx.beginPath(); ctx.moveTo(cx - r, cy); ctx.lineTo(cx + r, cy); ctx.moveTo(cx, cy - r); ctx.lineTo(cx, cy + r); ctx.stroke();
+  // sweep
+  const a = (TMP.t * 1.15) % TAU;
+  const sw = ctx.createConicGradient ? null : null;
+  ctx.globalCompositeOperation = 'lighter';
+  for (let k = 0; k < 12; k++) {
+    const aa = a - k * .05;
+    ctx.strokeStyle = `rgba(120,240,255,${.22 * (1 - k / 12)})`;
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + Math.cos(aa) * r, cy + Math.sin(aa) * r); ctx.stroke();
+  }
+  ctx.globalCompositeOperation = 'source-over';
+  const p = G.player;
+  // contacts
+  for (const e of G.enemies) {
+    if (e.dead) continue;
+    const dx = (e.x - p.x) / range * r, dy = (e.y - p.y) / range * r;
+    if (dx * dx + dy * dy > r * r) continue;
+    ctx.fillStyle = e.boss ? '#ff6d7a' : e.elite ? '#ffcf70' : e.type.startsWith('bio') ? '#d9a6ff' : '#ffa14e';
+    ctx.globalAlpha = e.boss ? .95 : .8;
+    ctx.beginPath(); ctx.arc(cx + dx, cy + dy, e.boss ? 3.4 : e.elite ? 2 : 1.5, 0, TAU); ctx.fill();
+  }
+  ctx.globalAlpha = .65;
+  for (const g of G.gems) {
+    const dx = (g.x - p.x) / range * r, dy = (g.y - p.y) / range * r;
+    if (dx * dx + dy * dy > r * r) continue;
+    ctx.fillStyle = g.kind === 'edi' ? '#7ef0c4' : '#6fe9ff';
+    ctx.fillRect(cx + dx - 1, cy + dy - 1, 2, 2);
+  }
+  // player blip
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = '#eafcff';
+  ctx.beginPath();
+  ctx.moveTo(cx + Math.cos(p.angle) * 5, cy + Math.sin(p.angle) * 5);
+  ctx.lineTo(cx + Math.cos(p.angle + 2.5) * 4, cy + Math.sin(p.angle + 2.5) * 4);
+  ctx.lineTo(cx + Math.cos(p.angle - 2.5) * 4, cy + Math.sin(p.angle - 2.5) * 4);
+  ctx.closePath(); ctx.fill();
+  ctx.restore();
+  // rim + label
+  ctx.strokeStyle = 'rgba(111,233,255,.4)';
+  ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, TAU); ctx.stroke();
+  ctx.font = '8px ui-monospace, monospace';
+  ctx.fillStyle = 'rgba(140,220,240,.75)';
+  ctx.textAlign = 'left';
+  ctx.fillText('SONAR', cx - r + 2, cy - r - 5);
+  ctx.restore();
+}
+
 function drawScreenFX(W, H) {
   const p = G.player;
   if (!p) return;
@@ -3271,6 +3338,9 @@ function boot() {
   loadSprites().then(() => {
     attachArt();
     setupUI();
+    if (SPR.ui_reticle) {
+      canvas.style.cursor = `url(${SPR.ui_reticle.img.src}) 20 20, crosshair`;
+    }
     // ambient title ocean
     initWorld(SECTORS[0]);
     G.camera.x = 0; G.camera.y = 0;
