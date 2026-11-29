@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#03090f">
-<meta name="panthalassa-build" content="vs-ftl-2026-11-29">
+<meta name="panthalassa-build" content="vs-ftl-uxui-2026-11-29">
 <title>판타랏사 · 심연 함대 (Panthalassa: Abyssal Fleet)</title>
 <style>
 :root{
@@ -16,6 +16,8 @@
   --line:rgba(111,233,255,.22); --line2:rgba(111,233,255,.45);
   --font:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,sans-serif;
   --mono:"SFMono-Regular",ui-monospace,Menlo,Consolas,monospace;
+  --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px);
+  --sal:env(safe-area-inset-left,0px); --sar:env(safe-area-inset-right,0px);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden;
@@ -29,8 +31,10 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
   background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(0,4,8,.65) 100%)}
 
 /* ---------------- HUD ---------------- */
-#hud{position:absolute;inset:0;z-index:6;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between}
-#topbar{display:flex;align-items:center;gap:10px;padding:9px 12px 6px;pointer-events:auto;
+#hud{position:absolute;inset:0;z-index:6;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;
+  transition:opacity .35s}
+body.titlemode #hud{opacity:0;pointer-events:none}
+#topbar{display:flex;align-items:center;gap:10px;padding:calc(9px + var(--sat)) calc(12px + var(--sar)) 6px calc(12px + var(--sal));pointer-events:auto;
   background:linear-gradient(180deg,rgba(2,8,13,.94),rgba(2,8,13,.55) 70%,transparent)}
 .brand{display:flex;align-items:center;gap:8px;flex:none}
 .brand-mark{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:15px;color:#bff6ff;
@@ -44,10 +48,13 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
   clip-path:polygon(0 0,calc(100% - 6px) 0,100% 6px,100% 100%,6px 100%,0 calc(100% - 6px));overflow:hidden}
 .bar > i{position:absolute;inset:0;width:100%;transform-origin:left;transition:transform .16s linear;display:block}
 .hull > i{background:linear-gradient(90deg,#2a8fa8,#6fe9ff 60%,#d5fbff);box-shadow:0 0 14px rgba(111,233,255,.6)}
-.shield{height:8px}
+.shield{height:9px}
 .shield > i{background:linear-gradient(90deg,#3b62c9,#8fb2ff 70%,#e2ecff);box-shadow:0 0 12px rgba(130,170,255,.6)}
-.bar span{position:absolute;right:6px;top:-1px;font-size:9px;letter-spacing:.5px;color:#eafcff;
-  text-shadow:0 1px 2px #000;font-variant-numeric:tabular-nums}
+.bar span{position:absolute;right:2px;top:1px;bottom:1px;display:flex;align-items:center;padding:0 5px;
+  font-size:8.5px;line-height:1;letter-spacing:.3px;color:#f2feff;font-variant-numeric:tabular-nums;
+  background:linear-gradient(90deg,rgba(1,7,11,0),rgba(1,7,11,.78) 32%);
+  text-shadow:0 1px 2px #000,0 0 6px rgba(0,0,0,.9)}
+.shield span{font-size:8px;color:#dbe8ff}
 .readouts{display:flex;gap:5px;flex:none}
 .ro{min-width:46px;padding:3px 7px;border:1px solid var(--line);background:rgba(4,18,28,.7);
   display:flex;flex-direction:column;align-items:flex-start;line-height:1.1}
@@ -60,12 +67,13 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
   clip-path:polygon(0 0,calc(100% - 5px) 0,100% 5px,100% 100%,0 100%);display:grid;place-items:center}
 .tb:hover{border-color:var(--line2);color:#fff;box-shadow:0 0 14px rgba(111,233,255,.22) inset}
 .tb.off{opacity:.45}
-#xpwrap{height:5px;margin:0 12px;background:rgba(4,16,24,.8);border:1px solid rgba(111,233,255,.12);position:relative}
+#xpwrap{height:6px;margin:0 calc(12px + var(--sar)) 0 calc(12px + var(--sal));background:rgba(4,16,24,.8);border:1px solid rgba(111,233,255,.18);position:relative}
 #xpFill{position:absolute;inset:0;transform-origin:left;transform:scaleX(0);
   background:linear-gradient(90deg,#1f8f78,#7ef0c4);box-shadow:0 0 10px rgba(126,240,196,.6)}
-#xpTxt{position:absolute;right:0;top:-12px;font-size:8px;letter-spacing:1px;color:var(--mut)}
+#xpTxt{position:absolute;right:0;top:-13px;font-size:8.5px;letter-spacing:.6px;color:#b7dff0;
+  padding:1px 4px;background:rgba(2,9,14,.72);font-variant-numeric:tabular-nums}
 
-#bossbar{position:absolute;top:78px;left:50%;transform:translateX(-50%);width:min(520px,82vw);z-index:7;
+#bossbar{position:absolute;top:calc(78px + var(--sat));left:50%;transform:translateX(-50%);width:min(520px,82vw);z-index:7;
   display:none;flex-direction:column;gap:3px;pointer-events:none}
 #bossbar.on{display:flex}
 #bossbar .nm{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:2px;color:#ffd0d8;text-shadow:0 0 12px rgba(255,90,120,.6)}
@@ -73,27 +81,36 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
 #bossbar .tr i{display:block;height:100%;width:100%;transform-origin:left;background:linear-gradient(90deg,#8d1f37,#ff5876 65%,#ffc0cc);
   box-shadow:0 0 16px rgba(255,90,120,.7)}
 
-#banner{position:absolute;top:26%;left:0;right:0;text-align:center;pointer-events:none;opacity:0;transition:opacity .4s}
+#banner{position:absolute;top:calc(26% + var(--sat));left:0;right:0;text-align:center;pointer-events:none;opacity:0;transition:opacity .4s}
 #banner.show{opacity:1}
 #banner b{display:block;font-size:clamp(22px,4vw,40px);letter-spacing:8px;color:#eaffff;text-shadow:0 0 30px rgba(111,233,255,.75)}
 #banner small{display:block;margin-top:6px;font-size:11px;letter-spacing:4px;color:var(--cy)}
 
-#bottom{display:flex;align-items:flex-end;justify-content:space-between;padding:0 12px 12px;pointer-events:none}
+#bottom{display:flex;align-items:flex-end;justify-content:space-between;padding:0 calc(12px + var(--sar)) calc(12px + var(--sab)) calc(12px + var(--sal));pointer-events:none}
+.skillwrap{display:flex;flex-direction:column;align-items:center;gap:5px}
 .skill{pointer-events:auto;position:relative;width:78px;height:78px;border-radius:50%;
   border:1px solid rgba(111,233,255,.5);background:radial-gradient(circle at 38% 32%,rgba(111,233,255,.28),rgba(4,16,24,.92) 62%);
   display:grid;place-items:center;box-shadow:0 0 24px rgba(80,210,255,.25),inset 0 0 18px rgba(80,210,255,.2)}
-.skill b{font-size:12px;letter-spacing:1px;color:#dffaff;z-index:2}
+.skill b{position:relative;z-index:3;width:60px;font-size:9.5px;line-height:1.2;letter-spacing:.2px;color:#e8fdff;
+  text-align:center;word-break:keep-all;transition:opacity .2s}
 .skill .rings{position:absolute;inset:6px;border-radius:50%;border:1px dashed rgba(111,233,255,.3)}
-.skill .cd{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;color:#9fe9ff;background:rgba(2,10,16,.55);border-radius:50%}
+.skill .cd{position:absolute;inset:0;z-index:2;display:grid;place-items:end center;padding-bottom:6px;
+  font-size:15px;font-weight:700;color:#bfefff;border-radius:50%;pointer-events:none;
+  background:conic-gradient(rgba(2,10,16,.8) calc(var(--p,0) * 1turn),rgba(2,10,16,.12) 0);
+  text-shadow:0 1px 3px #000,0 0 10px rgba(0,0,0,.8)}
+.skill.cooling b{opacity:.42}
+.skill.cooling{border-color:rgba(111,233,255,.22);box-shadow:0 0 12px rgba(80,210,255,.12),inset 0 0 12px rgba(80,210,255,.1)}
+.skk{font-size:8px;letter-spacing:1.4px;color:var(--mut2);border:1px solid rgba(111,233,255,.18);padding:1px 5px}
 .skill.ready{animation:pulseSk 2.4s infinite}
 @keyframes pulseSk{0%,100%{box-shadow:0 0 22px rgba(80,210,255,.25),inset 0 0 16px rgba(80,210,255,.18)}50%{box-shadow:0 0 38px rgba(111,233,255,.5),inset 0 0 22px rgba(111,233,255,.3)}}
 .hint{font-size:10px;letter-spacing:1px;color:var(--mut2);margin-bottom:6px}
-.toast{position:absolute;left:50%;bottom:110px;transform:translateX(-50%);font-size:11px;letter-spacing:1px;
+.toast{position:absolute;left:50%;bottom:calc(110px + var(--sab));transform:translateX(-50%);font-size:11px;letter-spacing:1px;
   padding:6px 12px;border:1px solid var(--line);background:rgba(4,16,24,.9);color:#cdeeff;opacity:0;transition:opacity .25s;pointer-events:none}
 
 /* ---------------- overlays ---------------- */
 .overlay{position:absolute;inset:0;z-index:12;display:none;align-items:center;justify-content:center;
-  padding:18px;background:radial-gradient(ellipse at 50% 40%,rgba(4,16,26,.88),rgba(1,5,9,.97));
+  padding:calc(18px + var(--sat)) calc(18px + var(--sar)) calc(18px + var(--sab)) calc(18px + var(--sal));
+  background:radial-gradient(ellipse at 50% 40%,rgba(4,16,26,.88),rgba(1,5,9,.97));
   overflow:auto}
 .overlay.on{display:flex}
 .panel{width:min(1040px,100%);max-height:94vh;overflow:auto;padding:18px 20px;position:relative;
@@ -156,7 +173,8 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
 .lvtitle{font-size:22px;letter-spacing:6px;margin:0 0 4px;color:#f2feff;text-shadow:0 0 26px rgba(111,233,255,.4)}
 .lvsub{font-size:10.5px;color:var(--mut);margin-bottom:16px;letter-spacing:1px}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.card{position:relative;text-align:left;padding:14px 14px 12px;cursor:pointer;min-height:186px;
+.card{position:relative;text-align:left;padding:14px 14px 12px;cursor:pointer;min-height:160px;
+  display:flex;flex-direction:column;
   border:1px solid var(--line);background:linear-gradient(165deg,rgba(10,32,46,.9),rgba(4,12,20,.95));
   clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%);transition:.15s}
 .card:hover{border-color:rgba(111,233,255,.6);transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.5)}
@@ -167,7 +185,7 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
 .card .nm{font-size:13.5px;letter-spacing:1px;color:#eafcff}
 .card .lv{font-size:9px;letter-spacing:1.5px;color:var(--gold);margin:3px 0 6px}
 .card .ds{font-size:10.5px;line-height:1.6;color:#9fc2d2}
-.card .tagline{margin-top:8px;font-size:9px;letter-spacing:1px;color:var(--cy)}
+.card .tagline{margin-top:auto;padding-top:8px;font-size:9px;letter-spacing:1px;color:var(--cy)}
 .card.new{border-color:rgba(255,212,121,.4)}
 .card.new .lv{color:#ffd479}
 .lvfoot{display:flex;justify-content:center;gap:10px;margin-top:14px}
@@ -206,6 +224,9 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
 .sysrow .sk{font-size:9.5px;letter-spacing:1px;color:#cdeeff}
 .sysrow .sv{font-size:13px;color:var(--cy);font-family:var(--mono)}
 .sysrow .sc{font-size:8.5px;color:var(--mut);text-align:right;white-space:nowrap}
+.sysrow .btns{display:flex;gap:4px}
+.sysrow .tb{height:22px;min-width:22px;padding:0;font-size:11px}
+.sysrow .tb:hover{border-color:var(--line2)}
 .powerline{display:flex;justify-content:space-between;font-size:9px;letter-spacing:1.5px;color:var(--mut);margin-bottom:6px}
 .powerline b{color:var(--gold);font-family:var(--mono);font-size:11px}
 .statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
@@ -215,8 +236,67 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
 .dockactions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 .docknote{font-size:9.5px;color:var(--mut);line-height:1.6;flex:1 1 100%;order:9;margin-top:2px}
 
+/* dock shell: fixed header + scrolling body + fixed footer */
+#screen-dock .panel{display:flex;flex-direction:column;padding:0;overflow:hidden;max-height:94vh}
+.dockhead{flex:none;padding:16px 20px 0;position:relative;z-index:3;
+  background:linear-gradient(180deg,rgba(9,28,42,.99) 70%,rgba(9,28,42,.86));
+  border-bottom:1px solid var(--line)}
+.dockhead .ph{margin-bottom:10px;padding-bottom:9px}
+.dockhead .docktabs{margin:0 0 10px}
+.dockbal{display:flex;align-items:center;gap:6px;padding:4px 9px;border:1px solid rgba(126,240,196,.35);
+  background:rgba(6,28,24,.7);font-size:9px;letter-spacing:1.2px;color:#9fe7c8;white-space:nowrap}
+.dockbal b{font-family:var(--mono);font-size:13px;color:var(--edi);letter-spacing:.5px}
+.dockbal.low{border-color:rgba(255,109,122,.4)}
+.dockbal.low b{color:var(--red)}
+.dockpausenote{display:none;font-size:9px;letter-spacing:.6px;color:var(--mut);padding:0 0 8px}
+.dockbody{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding:12px 20px 14px;
+  -webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.dockfoot{flex:none;display:flex;align-items:center;gap:8px;padding:10px 20px calc(10px + var(--sab));
+  border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(5,18,30,.96),rgba(3,11,18,.99));
+  box-shadow:0 -10px 24px rgba(0,0,0,.35);z-index:3}
+.dfgroup{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dfgroup[hidden]{display:none}
+.dockfoot .docknote{display:none}
+.dockfoot .btn{white-space:nowrap}
+
+/* level-up meta row */
+.lvmeta{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.lvmeta .lvsub{margin:0}
+.lvbal{display:inline-flex;align-items:center;gap:5px;font-size:9px;letter-spacing:1px;color:#9fe7c8;
+  border:1px solid rgba(126,240,196,.3);background:rgba(6,28,24,.6);padding:3px 8px;white-space:nowrap}
+.lvbal b{font-family:var(--mono);font-size:11.5px;color:var(--edi)}
+.lvbal.low{border-color:rgba(255,109,122,.45)}.lvbal.low b{color:var(--red)}
+
+/* onboarding coach */
+#coach{position:absolute;left:50%;top:calc(92px + var(--sat));transform:translateX(-50%) translateY(-6px);z-index:11;
+  width:min(430px,calc(100vw - 28px));pointer-events:none;opacity:0;transition:opacity .35s,transform .35s}
+#coach.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.coachcard{pointer-events:auto;padding:11px 13px 10px;border:1px solid var(--line2);
+  background:linear-gradient(170deg,rgba(8,30,44,.96),rgba(3,12,20,.97));
+  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));
+  box-shadow:0 18px 44px rgba(0,0,0,.6),inset 0 0 30px rgba(40,150,190,.08)}
+.coachcard>header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
+.coachcard>header b{font-size:10.5px;letter-spacing:2.6px;color:#dffaff}
+.coachcard>header span{font-size:8.5px;letter-spacing:1px;color:var(--mut2)}
+.cst{display:grid;grid-template-columns:18px 1fr;gap:8px;align-items:start;padding:4px 0}
+.cst i{font-style:normal;width:17px;height:17px;display:grid;place-items:center;font-size:9px;color:#05151d;
+  background:linear-gradient(180deg,#9df4ff,#4ecbe6);font-weight:700;margin-top:1px}
+.cst b{display:block;font-size:10.5px;color:#e8fcff;font-weight:600;letter-spacing:.3px}
+.cst small{display:block;font-size:9.5px;line-height:1.5;color:#a9c9d8;margin-top:1px}
+.coachfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+.coachfoot .hint2{font-size:8.5px;color:var(--mut2);letter-spacing:.4px}
+
+/* pause extras */
+.pmstats{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:12px}
+.pmstats .stbox{padding:5px 6px;text-align:center}
+.pmstats .stbox small{font-size:7px}
+.pmstats .stbox b{font-size:12px}
+.pmhelp{font-size:9px;line-height:1.6;color:var(--mut);margin-top:10px;text-align:left}
+.pmhelp b{color:#cfefff;font-weight:500}
+
 /* ---------------- fleet fabricator ---------------- */
 .docktabs{display:flex;gap:6px;margin:-2px 0 12px}
+.dtab{flex:0 0 auto}
 .dtab{padding:8px 14px;font-size:11px;letter-spacing:2px;color:#9fc8d8;border:1px solid var(--line);
   background:rgba(6,22,32,.7);display:flex;align-items:center;gap:8px;
   clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%)}
@@ -260,6 +340,9 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
 .fabsum .stbox{padding:5px 7px}
 .fabsum .stbox b{font-size:12px}
 .presetwrap{margin-top:12px}
+.presetnote{font-size:8.5px;color:var(--mut2);letter-spacing:.3px;margin-top:5px}
+.presethead{align-items:center}
+.sech .tb{height:24px;font-size:9px;padding:0 8px;letter-spacing:.5px}
 .presetrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .preset{padding:8px 9px;border:1px solid var(--line);background:rgba(6,22,32,.75);cursor:pointer}
 .preset .pk{display:flex;justify-content:space-between;font-size:8px;letter-spacing:1.5px;color:var(--mut2)}
@@ -274,6 +357,9 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
 .preset:hover{border-color:var(--line2)}
 .preset.sel{border-color:var(--cy);box-shadow:0 0 16px rgba(111,233,255,.16) inset}
 .preset.lock .pn{color:var(--mut)}
+.preset.poor .pk span{color:var(--red)}
+.preset.poor .tb.go{opacity:.5;background:rgba(10,30,40,.9);color:#9dd8e8;border:1px solid var(--line2);font-weight:500}
+.btn.poor{background:linear-gradient(180deg,#2a5566,#1a3a48);color:#bfe8f5;border-color:rgba(111,233,255,.35);box-shadow:none}
 .rosterrow{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-height:134px;overflow:auto}
 .roster{padding:6px 8px;border:1px solid var(--line);background:rgba(5,18,27,.7)}
 .roster.empty{grid-column:1/-1;font-size:9.5px;color:var(--mut);text-align:center;padding:10px}
@@ -285,12 +371,16 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
 .roster .rs{font-size:8px;color:var(--mut2);text-align:right;font-variant-numeric:tabular-nums}
 
 /* ---------------- in-battle fleet quick bar ---------------- */
-#fleetbar{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);z-index:5;display:none;pointer-events:auto;
+#fleetbar{position:absolute;bottom:calc(16px + var(--sab));left:50%;transform:translateX(-50%);z-index:5;display:none;pointer-events:auto;
   padding:5px 7px;border:1px solid var(--line);background:rgba(3,14,20,.74);
   clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px))}
 #fleetbar.on{display:block}
 #fleetbar .fbhead{display:flex;justify-content:space-between;gap:14px;font-size:8px;letter-spacing:1.5px;color:var(--mut2);margin-bottom:4px}
 #fleetbar .fbhead b{color:var(--edi);font-size:9px}
+#fleetbar .fbprog{height:2px;margin-top:4px;background:rgba(126,240,196,.12);display:none;overflow:hidden}
+#fleetbar .fbprog.on{display:block}
+#fleetbar .fbprog i{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(0);
+  background:linear-gradient(90deg,#1f8f78,#7ef0c4);box-shadow:0 0 8px rgba(126,240,196,.6)}
 .fbchip .fbn{white-space:nowrap}
 #fleetbar .fbrow{display:flex;gap:4px;flex-wrap:nowrap}
 .fbchip{display:flex;flex:none;align-items:center;gap:5px;padding:4px 8px 4px 5px;border:1px solid rgba(126,240,196,.35);background:rgba(8,32,28,.85);white-space:nowrap}
@@ -323,16 +413,24 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
   .fcard .art img{max-width:86px;max-height:56px}
   .dockgrid{grid-template-columns:1fr}
   .fabgrid{grid-template-columns:1fr}
+  .dockbody{padding:11px 14px 12px}
+  .dockhead{padding:12px 14px 0}
+  .dockfoot{padding:9px 14px calc(9px + var(--sab));flex-wrap:wrap}
+  .dockfoot .dfgroup{flex:1 1 100%}
+  .dockfoot .dfgroup .btn{flex:1 1 auto;text-align:center}
+  .dockpausenote{display:block}
   .presetrow,.rosterrow{grid-template-columns:1fr 1fr}
   .hcard img{height:34px}
   .fabsum{grid-template-columns:repeat(3,1fr)}
   .cards{grid-template-columns:1fr;gap:8px}
-  .card{min-height:0;padding:10px 12px;display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:center}
-  .card .ic{width:36px;height:36px;margin:0}
+  .card{min-height:0;padding:10px 12px;display:grid;column-gap:10px;row-gap:2px;align-items:center;
+    grid-template-columns:40px 1fr;grid-template-areas:"ic nm" "lv lv" "ds ds" "tag tag"}
+  .card .ic{grid-area:ic;width:36px;height:36px;margin:0}
   .card .ic svg{width:24px;height:24px}
-  .card .nm{font-size:12px}
-  .card .ds{font-size:10px}
-  .card .tagline{margin-top:4px}
+  .card .nm{grid-area:nm;font-size:12.5px}
+  .card .lv{grid-area:lv;margin:1px 0 3px;font-size:9px}
+  .card .ds{grid-area:ds;font-size:10px;line-height:1.45}
+  .card .tagline{grid-area:tag;margin-top:3px;font-size:8.5px}
   .lvtitle{font-size:18px}
   .weplist{max-height:168px}
   .statgrid{grid-template-columns:repeat(2,1fr)}
@@ -346,8 +444,8 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
 @media (max-width:520px){
   .brand-txt{display:none}
   .readouts .ro.sector{display:none}
-  #xpTxt{display:none}
-  #xpwrap{margin:0 8px}
+  #xpTxt{display:block;font-size:8px;top:-12px;letter-spacing:.3px;padding:1px 3px}
+  #xpwrap{margin:0 8px;height:5px}
   .vitals{max-width:none;min-width:64px}
   .ro{min-width:36px;padding:2px 4px}
   .ro b{font-size:10.5px}
@@ -399,8 +497,12 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
   #topbar{gap:6px;padding:7px 8px 4px}
   .readouts{gap:3px}
   .skill{width:66px;height:66px}
-  .slotrow{grid-template-columns:repeat(2,1fr)}
-  .slot .sn{font-size:10px}
+  .skill b{width:50px;font-size:9px;line-height:1.15}
+  .skill .cd{font-size:13px;padding-bottom:5px}
+  .skk{display:none}
+  .slotrow{grid-template-columns:repeat(2,1fr);gap:5px}
+  .slot{padding:8px 8px 7px}
+  .slot .sn{font-size:10.5px}
   .fcard{grid-template-columns:76px 1fr}
   .fcard .art img{max-width:74px;max-height:50px}
   .fcard .ds{font-size:10px}
@@ -414,17 +516,105 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
   .chipcard .cd{display:none}
   .bp-head{font-size:8px;letter-spacing:1px}
   .fabgrid .blueprint canvas{height:170px}
-  #fleetbar{bottom:86px;padding:4px 6px}
-  .toast{bottom:186px;font-size:10px;padding:5px 10px;max-width:78vw;text-align:center;line-height:1.5}
-  .fbchip{padding:4px 7px;gap:4px}
-  .fbchip .fbn{display:none}
+  #fleetbar{bottom:calc(84px + var(--sab));padding:4px 6px;max-width:calc(100vw - 16px)}
+  .toast{bottom:calc(176px + var(--sab));font-size:10px;padding:5px 10px;max-width:78vw;text-align:center;line-height:1.5}
+  .fbchip{padding:4px 6px 4px 4px;gap:4px}
+  .fbchip .fbn{display:inline;font-size:9px;max-width:50px;overflow:hidden;text-overflow:ellipsis}
   .fbchip b{width:13px;height:13px;font-size:7.5px}
-  .fbchip .fcost{font-size:9.5px}
+  .fbchip .fcost{font-size:9px}
+  #fleetbar .fbhead{font-size:8px;gap:8px;margin-bottom:3px}
+  #fleetbar .fbhead b{font-size:8.5px}
+
+  /* larger touch targets */
+  #topbar{gap:5px;padding:calc(6px + var(--sat)) calc(7px + var(--sar)) 4px calc(7px + var(--sal))}
+  .topbtns{gap:3px}
+  .topbtns .tb{height:36px;min-width:38px;padding:0 7px;font-size:11px}
+  #btnSound{display:none}
+  .brand-mark{width:26px;height:26px}
+  .dtab{padding:0 11px;height:34px;font-size:10.5px}
+  .xbtn{width:32px;height:32px;font-size:14px}
+  .dockbal{padding:3px 7px;font-size:8px}
+  .dockbal b{font-size:12px}
+  .dockfoot{padding:8px 12px calc(8px + var(--sab));gap:6px}
+  .dockfoot .btn{padding:10px 8px;font-size:10.5px;letter-spacing:1px}
+
+  /* reactor: show what each system does, bigger pips */
+  .sysrow{grid-template-columns:36px 1fr auto;grid-template-areas:"sk pips btns" "sc sc sc";
+    gap:5px 6px;padding:7px 0}
+  .sysrow .sk{grid-area:sk;font-size:10px}
+  .sysrow .pips{grid-area:pips}
+  .sysrow .sc{grid-area:sc;display:block;text-align:left;font-size:8.5px;color:#8fb6c8;letter-spacing:.2px}
+  .sysrow .btns{grid-area:btns;display:flex;gap:4px}
+  .pip{width:13px;height:20px}
+  .sysrow .tb{height:28px;min-width:30px;font-size:13px;padding:0}
+
+  /* level-up / coach */
+  .lvmeta{gap:6px;margin-bottom:10px}
+  .lvmeta .lvsub{font-size:9.5px;line-height:1.45}
+  .lvbal{font-size:8px;padding:2px 6px}
+  #coach{top:calc(78px + var(--sat))}
+  .coachcard{padding:9px 11px 8px}
+  .cst{padding:3px 0;grid-template-columns:17px 1fr;gap:7px}
+  .cst b{font-size:10px}
+  .cst small{font-size:9px;line-height:1.45}
+  .coachfoot{margin-top:6px}
+  .coachfoot .hint2{display:none}
+
+  /* dock header hints */
+  .sech{font-size:9px}
+  .sech span:last-child{font-size:8px}
+  .sech .tb{height:30px;font-size:9.5px;padding:0 9px}
+  .preset .tb{height:32px;font-size:10px}
+  .preset{padding:9px 10px}
+  .preset .pn{font-size:12px}
+  #rosterCap{font-size:8.5px}
+  .dockpausenote{padding:0 0 7px}
+  .dockfoot .docknote{display:none}
 }
 @media (max-height:700px){
   .panel{max-height:96vh;padding:12px 14px}
   .ph{margin-bottom:8px;padding-bottom:7px}
   .blueprint canvas{aspect-ratio:auto;height:200px}
+}
+
+/* landscape phones: keep the title two-column, shrink dock chrome */
+@media (max-height:520px) and (min-width:640px){
+  .title-wrap{grid-template-columns:1.05fr 1fr;gap:16px;align-items:start}
+  .bigtitle > b{font-size:32px;letter-spacing:8px}
+  .bigtitle p{font-size:10.5px;line-height:1.55;margin-top:8px}
+  .tags,.keys{display:none}
+  .factions{gap:6px;margin-top:0}
+  .fcard{grid-template-columns:66px 1fr;padding:7px 9px;gap:8px}
+  .fcard .art{min-height:46px}
+  .fcard .art img{max-width:62px;max-height:40px}
+  .fcard .nm{font-size:12px}
+  .fcard .ds{font-size:9.5px;line-height:1.45}
+  .fcard .st{font-size:8px;margin-top:3px}
+  .startRow{margin-top:9px}
+  .startRow span{display:none}
+}
+@media (max-height:520px){
+  .dockhead{padding:8px 14px 0}
+  .dockhead .ph{margin-bottom:6px;padding-bottom:6px}
+  .dockhead .docktabs{margin-bottom:7px}
+  .dockpausenote{display:none}
+  .dtab{height:30px;padding:0 10px;font-size:10px}
+  .dtab i{display:none}
+  .dockfoot{padding:6px 14px calc(6px + var(--sab))}
+  .dockbody{padding:8px 14px 10px}
+  .ph h2{font-size:12.5px;letter-spacing:2px}
+  #coach{top:calc(60px + var(--sat))}
+  .coachcard{padding:8px 10px 7px}
+  .coachcard>header{margin-bottom:4px}
+  .cst{padding:2px 0}
+  .cst small{font-size:9px;line-height:1.4}
+  .coachfoot{margin-top:5px}
+  .coachfoot .hint2{display:none}
+  #bottom{padding-bottom:calc(8px + var(--sab))}
+  .hint{display:none}
+  .skill{width:64px;height:64px}
+  .skill b{width:48px;font-size:8.5px}
+  #fleetbar{bottom:calc(10px + var(--sab))}
 }
 </style>
 </head>
@@ -467,14 +657,16 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
     <div id="fleetbar">
       <div class="fbhead"><span>FLEET <b id="fbCount">0/6</b></span><span id="fbQueue"></span></div>
       <div class="fbrow" id="fbRow"></div>
+      <div class="fbprog" id="fbProg"><i id="fbProgFill"></i></div>
     </div>
 
     <div id="bottom">
       <div>
         <div class="hint" id="hintTxt">WASD / 드래그로 이동 · SPACE 스킬 · TAB 도크 · 1·2·3 유닛 생산</div>
       </div>
-      <div style="display:flex;align-items:flex-end;gap:10px;pointer-events:auto">
+      <div class="skillwrap" style="align-items:flex-end;pointer-events:auto">
         <button class="skill" id="skillBtn"><span class="rings"></span><b id="skillName">스킬</b><span class="cd" id="skillCd" style="display:none"></span></button>
+        <span class="skk" id="skillKey">SPACE</span>
       </div>
     </div>
   </div>
@@ -530,7 +722,10 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
     <div class="panel">
       <div class="lvhead">SYSTEM UPGRADE</div>
       <h2 class="lvtitle">레벨 업</h2>
-      <div class="lvsub" id="lvSub">모함 개조 카드를 선택하세요</div>
+      <div class="lvmeta">
+        <div class="lvsub" id="lvSub">모함 개조 카드를 선택하세요</div>
+        <span class="lvbal" id="lvBalWrap">보유 <b id="lvBal">0 E</b></span>
+      </div>
       <div class="cards" id="cards"></div>
       <div class="lvfoot">
         <button class="btn ghost small" id="btnReroll">리롤 · 15 E</button>
@@ -541,17 +736,21 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
   <div id="screen-dock" class="overlay">
     <div class="panel">
       <div class="plateband" id="dockPlate"></div>
-      <div class="ph">
-        <h2>전술 도크 <i id="dockFaction">TONATIUH</i></h2>
-        <div style="display:flex;align-items:center;gap:10px">
-          <div class="sub">정비 중에는 전투가 멈춥니다</div>
-          <button class="xbtn" id="btnDockClose">✕</button>
+      <div class="dockhead">
+        <div class="ph">
+          <h2>전술 도크 <i id="dockFaction">TONATIUH</i></h2>
+          <div style="display:flex;align-items:center;gap:8px">
+            <div class="dockbal" id="dockBal"><span>보유</span><b id="dockEdi">0 E</b></div>
+            <button class="xbtn" id="btnDockClose">✕</button>
+          </div>
         </div>
+        <div class="docktabs" id="dockTabs">
+          <button class="dtab sel" data-tab="ship">모함 도크<i>HARDPOINT · REACTOR</i></button>
+          <button class="dtab" data-tab="fleet">함대 설계 · 생산<i>UNIT FABRICATOR</i></button>
+        </div>
+        <div class="dockpausenote">정비 중에는 전투가 멈춥니다 · 장착/설계 변경은 즉시 적용</div>
       </div>
-      <div class="docktabs" id="dockTabs">
-        <button class="dtab sel" data-tab="ship">모함 도크<i>HARDPOINT · REACTOR</i></button>
-        <button class="dtab" data-tab="fleet">함대 설계 · 생산<i>UNIT FABRICATOR</i></button>
-      </div>
+      <div class="dockbody" id="dockBody">
       <div class="dockpane" id="pane-ship">
       <div class="dockgrid">
         <div>
@@ -572,11 +771,7 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
             <div class="weplist" id="weaponList"></div>
           </div>
           <div class="statgrid" id="statGrid"></div>
-          <div class="dockactions">
-            <button class="btn small ghost" id="btnRepair">수리 · 40 E</button>
-            <button class="btn small" id="btnDeploy">잠항 계속</button>
-            <div class="docknote" id="dockNote">선수=사거리/관통 · 포탑=연사/360° · 현측=양현 동시 · 선미=추진/기뢰</div>
-          </div>
+          <div class="docknote" id="dockNote" style="flex:1 1 100%;order:0;margin-top:8px">선수=사거리/관통 · 포탑=연사/360° · 현측=양현 동시 · 선미=추진/기뢰</div>
         </div>
       </div>
       </div>
@@ -601,21 +796,31 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
               <div class="chiprow" id="chipRow"></div>
             </div>
             <div class="fabsum" id="fabSummary"></div>
-            <div class="dockactions">
-              <button class="btn small" id="btnFabBuild">생산</button>
-              <button class="btn small ghost" id="btnFabRepair">편대 정비</button>
-              <button class="btn small ghost" id="btnFabSave">프리셋에 저장</button>
-              <button class="btn small ghost" id="btnFabDeploy">전투 복귀</button>
-            </div>
           </div>
         </div>
         <div class="presetwrap">
-          <div class="sech"><span>PRESETS · 저장된 설계</span><span>전투 중 숫자키 1·2·3 / 하단 버튼으로 즉시 생산</span></div>
+          <div class="sech">
+            <span>PRESETS · 저장된 설계</span>
+            <button class="tb" id="btnFabSave" title="현재 설계를 선택된 프리셋 슬롯에 저장">프리셋 1에 저장</button>
+          </div>
           <div class="presetrow" id="presetRow"></div>
+          <div class="presetnote" id="presetHint">전투 중에는 하단 칩으로 즉시 생산합니다</div>
         </div>
         <div class="presetwrap">
           <div class="sech"><span>FLEET ROSTER · 함대 현황</span><span id="rosterCap">0/6</span></div>
           <div class="rosterrow" id="fleetRoster"></div>
+        </div>
+      </div>
+      </div>
+      <div class="dockfoot" id="dockFoot">
+        <div class="dfgroup" id="dfShip">
+          <button class="btn small ghost" id="btnRepair">수리 · 40 E</button>
+          <button class="btn small" id="btnDeploy">잠항 계속</button>
+        </div>
+        <div class="dfgroup" id="dfFleet" hidden>
+          <button class="btn small" id="btnFabBuild">생산</button>
+          <button class="btn small ghost" id="btnFabRepair">편대 정비</button>
+          <button class="btn small ghost" id="btnFabDeploy">전투 복귀</button>
         </div>
       </div>
     </div>
@@ -646,7 +851,24 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
       <div class="pausemenu">
         <button class="btn" id="btnResume">계속</button>
         <button class="btn ghost" id="btnPauseDock">전술 도크</button>
+        <button class="btn ghost" id="btnPauseSound">소리 · 켜짐</button>
+        <button class="btn ghost" id="btnPauseHelp">조작 안내</button>
         <button class="btn ghost" id="btnQuit">타이틀로</button>
+      </div>
+      <div class="pmstats" id="pmStats"></div>
+      <div class="pmhelp" id="pmHelp"></div>
+    </div>
+  </div>
+
+  <div id="coach">
+    <div class="coachcard">
+      <header><b>잠항 브리핑</b><span>FIRST DIVE</span></header>
+      <div class="cst"><i>1</i><div><b>이동</b><small id="coachMove">화면을 드래그해 모함을 조종합니다</small></div></div>
+      <div class="cst"><i>2</i><div><b>회수 · 자동 사격</b><small>무기는 자동으로 발사됩니다. 에딜륨 코어를 회수해 레벨 업 카드를 고르세요</small></div></div>
+      <div class="cst"><i>3</i><div><b>함대 생산</b><small id="coachFleet">하단 1·2·3 버튼으로 프리셋 유닛을 바로 생산합니다</small></div></div>
+      <div class="coachfoot">
+        <span class="hint2">도크에서 선체 · 무장 · AI 칩을 조합할 수 있습니다</span>
+        <button class="btn small" id="btnCoachOk">알겠습니다</button>
       </div>
     </div>
   </div>
@@ -997,22 +1219,22 @@ const SYSTEMS = [
 /* ---------------- fleet: hulls / ally armament / AI chips ---------------- */
 const HULLS = {
   scout: {
-    id: 'scout', name: '경량 정찰정', en: 'SKIMMER', spr: 'ally_scout', code: 'H-01',
+    id: 'scout', name: '경량 정찰정', short: '정찰정', en: 'SKIMMER', spr: 'ally_scout', code: 'H-01',
     cost: 24, build: 1.0, hp: 54, shield: 10, speed: 274, r: 17, scale: .92, dmg: .85, rangeMul: 1,
     role: '정찰 · 고속', desc: '빠르고 값싼 정찰정. 낮은 내구도 대신 기민하게 적을 물고 늘어진다.'
   },
   destroyer: {
-    id: 'destroyer', name: '중장갑 구축함', en: 'BULWARK', spr: 'ally_destroyer', code: 'H-02',
+    id: 'destroyer', name: '중장갑 구축함', short: '구축함', en: 'BULWARK', spr: 'ally_destroyer', code: 'H-02',
     cost: 54, build: 2.1, hp: 158, shield: 26, speed: 146, r: 27, scale: .92, dmg: 1.4, rangeMul: 1,
     role: '전선 · 중장갑', desc: '두꺼운 장갑과 2연장 포탑. 전선을 붙잡아 모함의 숨통을 틔운다.'
   },
   lancer: {
-    id: 'lancer', name: '저격 잠수정', en: 'LANCE', spr: 'ally_lancer', code: 'H-03',
+    id: 'lancer', name: '저격 잠수정', short: '잠수정', en: 'LANCE', spr: 'ally_lancer', code: 'H-03',
     cost: 46, build: 1.7, hp: 72, shield: 14, speed: 192, r: 19, scale: .95, dmg: 1.12, rangeMul: 1.45,
     role: '장거리 저격', desc: '긴 레일 배럴로 멀리서 꿰뚫는다. 편대에서 사거리가 가장 길다.'
   },
   tender: {
-    id: 'tender', name: '지원 수리정', en: 'TENDER', spr: 'ally_tender', code: 'H-04',
+    id: 'tender', name: '지원 수리정', short: '수리정', en: 'TENDER', spr: 'ally_tender', code: 'H-04',
     cost: 38, build: 1.5, hp: 98, shield: 34, speed: 200, r: 21, scale: .95, dmg: .5, rangeMul: .95,
     heal: 2.6, role: '수리 · 실드 보조',
     desc: '모함과 편대를 수리하고 실드를 재생한다. 화력은 낮다.'
@@ -1253,7 +1475,7 @@ function playerStats() {
     dmgMul: (1 + wep * .12),
     rateMul: (1 + wep * .07),
     shieldCap: Math.round(shd * 16 + G.mods.shieldCap + (G.faction === 'atlantis' ? 10 : 0)),
-    shieldReg: shd * 1.1 + G.mods.shieldReg + f.shieldReg,
+    shieldReg: shd * 1.1 + G.mods.shieldReg + (f.shieldRegen || 0),
     magnet: (150 + sen * 42) * (1 + G.mods.magnet),
     xpMul: (1 + G.mods.xp + sen * .05),
     regen: f.regen + G.mods.regen,
@@ -1562,7 +1784,7 @@ function queueFleetUnit(hullId, weaponId, chipId, silent) {
   }
   if (!fleetSlotFree()) { toast('함대 정원이 가득 찼습니다 (' + G.fleetMods.cap + '기)'); Sfx.denied(); return false; }
   const cost = fleetCost(hullId);
-  if (G.edilium < cost) { toast('에딜리움 부족 · ' + cost + 'E'); Sfx.denied(); return false; }
+  if (G.edilium < cost) { toast('에딜륨 부족 · ' + cost + 'E'); Sfx.denied(); return false; }
   G.edilium -= cost;
   G.buildQueue.push({ hull: hullId, weapon: weaponId, chip: chipId, t: 0, dur: buildTime(hullId) });
   Sfx.tone(520, .1, 'square', .06, 180);
@@ -1975,9 +2197,13 @@ function beginSector(idx) {
   G.hintT = 0;
   if (!G.flags.hinted) {
     G.flags.hinted = true;
-    setTimeout(() => { if (G.state === 'battle') toast('에딜륨 코어를 회수해 레벨업 · 무기는 자동 발사', 2600); }, 2400);
-    setTimeout(() => { if (G.state === 'battle') toast('TAB 도크 → 함대 설계로 아군 유닛 생산', 2600); }, 7200);
-    setTimeout(() => { if (G.state === 'battle') toast('전투 중 숫자키 1·2·3 또는 하단 버튼 = 프리셋 즉시 생산', 2800); }, 12000);
+    if (!coachSeen()) {
+      setTimeout(() => { if (G.state === 'battle') showCoach(20000); }, 1700);
+    } else if (!isMobile()) {
+      setTimeout(() => { if (G.state === 'battle') toast('에딜륨 코어를 회수해 레벨업 · 무기는 자동 발사', 2600); }, 2400);
+      setTimeout(() => { if (G.state === 'battle') toast('TAB 도크 → 함대 설계로 아군 유닛 생산', 2600); }, 7200);
+      setTimeout(() => { if (G.state === 'battle') toast('전투 중 숫자키 1·2·3 또는 하단 버튼 = 프리셋 즉시 생산', 2800); }, 12000);
+    }
   }
 }
 
@@ -2014,7 +2240,7 @@ function endScreen(win) {
     <div class="stbox"><small>SECTOR</small><b>${win ? SECTORS.length : G.sectorIdx + 1}</b></div>
     <div class="stbox"><small>KILLS</small><b>${G.kills}</b></div>
     <div class="stbox"><small>LEVEL</small><b>${G.level}</b></div>
-    <div class="stbox"><small>EDILIUM</small><b>${Math.round(G.totalEdi)}</b></div>
+    <div class="stbox"><small>EDI GAINED</small><b>${Math.round(G.totalEdi)}</b></div>
     <div class="stbox"><small>DAMAGE</small><b>${nf(G.dmgDealt)}</b></div>
     <div class="stbox"><small>FLEET BUILT</small><b>${G.fleetBuilt}</b></div>
     <div class="stbox"><small>FLEET LOST</small><b>${G.fleetLost}</b></div>
@@ -2023,6 +2249,15 @@ function endScreen(win) {
 }
 
 /* ---------------- main loop ---------------- */
+let bodyState = '';
+function syncBodyState() {
+  const s = G.state;
+  if (s === bodyState) return;
+  bodyState = s;
+  document.body.classList.toggle('titlemode', s === 'title');
+  document.body.dataset.state = s;
+}
+
 function loop(now) {
   rafId = requestAnimationFrame(loop);
   const dtRaw = (now - lastFrame) / 1000;
@@ -2033,6 +2268,7 @@ function loop(now) {
   }
   updateAmbient(dt);
   render(dt);
+  syncBodyState();
   G.lastSig = now;
 }
 
@@ -2091,6 +2327,8 @@ function updatePlayer(dt) {
   p.hitFlash = Math.max(0, p.hitFlash - dt * 3);
   // shield regen after delay
   if (p.shieldT !== undefined) p.shieldT += dt;
+  if (!Number.isFinite(p.shield)) p.shield = 0;
+  if (!Number.isFinite(p.hull)) p.hull = 1;
   p.maxShield = st.shieldCap;
   if (p.shield < p.maxShield && p.shieldT > 2.6) {
     p.shield = Math.min(p.maxShield, p.shield + st.shieldReg * dt);
@@ -2718,6 +2956,7 @@ function fleetCardPool() {
 
 function openLevelUp() {
   if (G.state !== 'battle') return;
+  hideCoach(true);
   G.levelQueue.pop();
   G.state = 'levelup';
   G.cards = makeCards(3);
@@ -2743,6 +2982,17 @@ function makeCards(n) {
 function renderCards() {
   const wrap = $('cards');
   setText('lvSub', `${FACTIONS[G.faction].name} · 레벨 ${G.level} — 모함 또는 편대 개조 카드를 선택하세요`);
+  const edi = Math.floor(G.edilium);
+  setText('lvBal', edi + ' E');
+  const bw = $('lvBalWrap');
+  if (bw) bw.classList.toggle('low', edi < G.rerollCost);
+  const rr = $('btnReroll');
+  if (rr) {
+    const can = edi >= G.rerollCost;
+    rr.disabled = !can;
+    rr.textContent = `리롤 · ${G.rerollCost} E` + (can ? '' : ' · 부족');
+    rr.title = can ? '카드를 새로 뽑습니다' : `에딜륨 ${G.rerollCost - edi}E 부족`;
+  }
   wrap.innerHTML = G.cards.map((c, i) => {
     let name, iconId, levelTxt, desc, isNew = c.isNew, tagline = '모함 개조';
     if (c.kind === 'weapon') {
@@ -2867,15 +3117,23 @@ function updateHUD() {
   setText('xpTxt', `${Math.floor(G.xp)}/${G.xpNext} XP`);
   updateFleetBar();
   const f = FACTIONS[G.faction];
+  setText('skillName', f.skillName);
+  const skb = $('skillBtn');
   if (G.skillCd > 0) {
-    setText('skillName', '충전');
-    $('skillCd').style.display = 'grid';
+    const cd = $('skillCd');
+    if (cd.style.display !== 'grid') cd.style.display = 'grid';
     setText('skillCd', Math.ceil(G.skillCd));
-    $('skillBtn').classList.remove('ready');
+    const p = (G.skillCd / Math.max(1, f.skillCd)).toFixed(3);
+    if (skb.dataset.p !== p) { skb.dataset.p = p; skb.style.setProperty('--p', p); }
+    skb.classList.add('cooling');
+    skb.classList.remove('ready');
+    skb.title = f.skillName + ' · 재사용 대기 ' + Math.ceil(G.skillCd) + '초';
   } else {
-    setText('skillName', f.skillName.split(' ')[0]);
-    $('skillCd').style.display = 'none';
-    $('skillBtn').classList.add('ready');
+    const cd = $('skillCd');
+    if (cd.style.display !== 'none') cd.style.display = 'none';
+    skb.classList.remove('cooling');
+    skb.classList.add('ready');
+    skb.title = f.skillName + ' · 준비 완료';
   }
   if (G.boss && !G.boss.dead) {
     $('bossbar').classList.add('on');
@@ -2924,15 +3182,32 @@ function setupUI() {
     Sfx.init();
     const on = Sfx.toggle();
     $('btnSound').classList.toggle('off', !on);
+    const sb = $('btnPauseSound');
+    if (sb) sb.textContent = '소리 · ' + (on ? '켜짐' : '꺼짐');
     toast(on ? '소리 켬' : '소리 끔', 900);
   });
+  const psnd = $('btnPauseSound');
+  if (psnd) psnd.addEventListener('click', () => {
+    Sfx.init();
+    const on = Sfx.toggle();
+    $('btnSound').classList.toggle('off', !on);
+    psnd.textContent = '소리 · ' + (on ? '켜짐' : '꺼짐');
+  });
+  const phelp = $('btnPauseHelp');
+  if (phelp) phelp.addEventListener('click', () => {
+    show('screen-pause', false);
+    G.state = 'battle'; lastFrame = performance.now();
+    showCoach(0);
+  });
+  const cok = $('btnCoachOk');
+  if (cok) cok.addEventListener('click', () => { hideCoach(true); Sfx.ui(); });
   $('skillBtn').addEventListener('click', () => useSkill());
   $('skillBtn').addEventListener('pointerdown', e => { e.preventDefault(); useSkill(); });
   $('btnDeploy').addEventListener('click', () => dockDeploy());
   $('btnRepair').addEventListener('click', () => {
     const p = G.player;
     if (p.hull >= p.maxHull - .5) { toast('선체가 이미 최대'); return; }
-    if (G.edilium < 40) { toast('에딜리움이 부족합니다 (40E)'); Sfx.denied(); return; }
+    if (G.edilium < 40) { toast('에딜륨이 부족합니다 (40E)'); Sfx.denied(); return; }
     G.edilium -= 40;
     p.hull = Math.min(p.maxHull, p.hull + p.maxHull * .25);
     Sfx.tone(660, .2, 'sine', .1, 220);
@@ -2940,7 +3215,7 @@ function setupUI() {
     renderDock();
   });
   $('btnReroll').addEventListener('click', () => {
-    if (G.edilium < G.rerollCost) { toast('에딜리움이 부족합니다'); Sfx.denied(); return; }
+    if (G.edilium < G.rerollCost) { toast('에딜륨이 부족합니다'); Sfx.denied(); return; }
     G.edilium -= G.rerollCost;
     G.cards = makeCards(3);
     renderCards();
@@ -2972,6 +3247,7 @@ function attachArt() {
 }
 
 function toTitle() {
+  hideCoach(true);
   G.state = 'title';
   show('screen-title', true);
   ['screen-end', 'screen-dock', 'screen-levelup', 'screen-sector', 'screen-pause'].forEach(id => show(id, false));
@@ -2981,7 +3257,43 @@ function toTitle() {
 function openPause() {
   if (G.state !== 'battle') return;
   G.state = 'pause';
+  hideCoach(true);
+  syncPausePanel();
   show('screen-pause', true);
+}
+
+function syncPausePanel() {
+  const s = $('pmStats');
+  if (s) s.innerHTML = `
+    <div class="stbox"><small>LEVEL</small><b>${G.level}</b></div>
+    <div class="stbox"><small>EDILIUM</small><b>${Math.floor(G.edilium)}</b></div>
+    <div class="stbox"><small>FLEET</small><b>${G.fleet.length}/${G.fleetMods.cap}</b></div>`;
+  const h = $('pmHelp');
+  if (h) h.innerHTML = isMobile()
+    ? '<b>이동</b> 화면 드래그 · <b>스킬</b> 하단 원형 버튼<br><b>함대 생산</b> 하단 1·2·3 칩 · <b>도크</b> 상단 도크 버튼'
+    : '<b>이동</b> WASD / 드래그 · <b>스킬</b> SPACE · <b>도크</b> TAB<br><b>프리셋 생산</b> 숫자 1·2·3 · <b>레벨업 선택</b> 1·2·3';
+  const sb = $('btnPauseSound');
+  if (sb) sb.textContent = '소리 · ' + (Sfx.on ? '켜짐' : '꺼짐');
+}
+
+/* ---------------- onboarding coach ---------------- */
+let coachTimer = null;
+function coachSeen() { try { return localStorage.getItem('pth_coach') === '1'; } catch (e) { return false; } }
+function coachMarkSeen() { try { localStorage.setItem('pth_coach', '1'); } catch (e) {} }
+function showCoach(ms) {
+  const el = $('coach');
+  if (!el) return;
+  setText('coachMove', isMobile() ? '화면을 드래그해 모함을 조종합니다' : 'WASD 또는 마우스 드래그로 모함을 조종합니다');
+  setText('coachFleet', isMobile() ? '하단 1·2·3 버튼으로 프리셋 유닛을 바로 생산합니다' : '하단 1·2·3 키 또는 칩을 눌러 프리셋 유닛을 바로 생산합니다');
+  el.classList.add('on');
+  clearTimeout(coachTimer);
+  if (ms > 0) coachTimer = setTimeout(() => hideCoach(true), ms);
+}
+function hideCoach(markSeen) {
+  const el = $('coach');
+  if (el) el.classList.remove('on');
+  clearTimeout(coachTimer);
+  if (markSeen) coachMarkSeen();
 }
 
 /* ---------------- dock ---------------- */
@@ -2992,6 +3304,7 @@ function toggleDock() {
 
 function openDock(between) {
   if (!G.player) return;
+  hideCoach(true);
   dockMode = between ? 'between' : 'battle';
   G.dockReturn = G.state;
   G.state = 'dock';
@@ -3042,12 +3355,27 @@ function dockLoop(t) {
   dockRaf = requestAnimationFrame(dockLoop);
 }
 
+function syncDockBalance() {
+  const v = Math.floor(G.edilium);
+  if ($('dockEdi')) setText('dockEdi', v + ' E');
+  const w = $('dockBal');
+  if (w) w.classList.toggle('low', v < 24);
+}
+
 function renderDock() {
+  syncDockBalance();
   if (dockTab === 'fleet') { renderFabricator(); return; }
   renderSlots();
   renderWeapons();
   renderReactor();
   renderStats();
+  const rep = $('btnRepair');
+  if (rep && G.player) {
+    const full = G.player.hull >= G.player.maxHull - .5;
+    const poor = G.edilium < 40;
+    rep.disabled = full || poor;
+    rep.textContent = full ? '수리 · 선체 최대' : poor ? `수리 · 40E (${Math.max(0, 40 - Math.floor(G.edilium))}E 부족)` : '수리 · 40 E';
+  }
   drawDock(performance.now() / 1000);
 }
 
@@ -3068,16 +3396,18 @@ function renderSlots() {
 
 function renderWeapons() {
   const list = $('weaponList');
-  if (!G.weapons.length) { list.innerHTML = '<div style="font-size:10px;color:#4d7288;padding:6px">무장 없음</div>'; return; }
+  if (!G.weapons.length) { list.innerHTML = '<div style="font-size:10px;color:#4d7288;padding:6px">무장 없음 — 레벨업 카드로 무기를 획득하세요</div>'; return; }
   list.innerHTML = G.weapons.map((w, i) => {
     const W = WEAPONS[w.id];
     const equipped = w.slot ? SLOTS.find(s => s.id === w.slot) : null;
+    const s = weaponStats(w);
+    const dps = Math.round(s.dmg * (s.count || 1) / Math.max(.05, s.cd));
     return `<button class="wrow ${w.slot === selectedSlot ? 'on' : ''}" data-i="${i}">
       <div class="ic" style="color:${W.color}">${icon(W.icon)}</div>
       <div><div class="nm">${W.name}</div>
         <div class="ds">${W.desc}</div></div>
-      <div style="text-align:right"><div class="lv">Lv ${w.level}</div>
-        <div class="ds">${equipped ? equipped.name : '미장착'}</div></div>
+      <div style="text-align:right"><div class="lv">Lv ${w.level} · DPS ${dps}</div>
+        <div class="ds">사거리 ${Math.round(s.range)} · ${equipped ? equipped.name : '미장착'}</div></div>
     </button>`;
   }).join('');
   list.querySelectorAll('.wrow').forEach(el => el.addEventListener('click', () => {
@@ -3103,9 +3433,9 @@ function renderReactor() {
       <div class="sk" style="color:${s.color}">${s.en}</div>
       <div class="pips">${pips}</div>
       <div class="sc">${s.desc(p)}</div>
-      <div style="display:flex;gap:4px">
-        <button class="tb" style="height:22px;min-width:22px;padding:0" data-minus="${s.id}">−</button>
-        <button class="tb" style="height:22px;min-width:22px;padding:0" data-plus="${s.id}">+</button>
+      <div class="btns">
+        <button class="tb" data-minus="${s.id}" aria-label="${s.name} 출력 낮추기">−</button>
+        <button class="tb" data-plus="${s.id}" aria-label="${s.name} 출력 높이기">+</button>
       </div>
     </div>`;
   }).join('');
@@ -3324,7 +3654,7 @@ function setupFabricator() {
   const rep = $('btnFabRepair');
   if (rep) rep.addEventListener('click', () => {
     if (!G.fleet.length) { toast('정비할 아군 유닛이 없습니다'); Sfx.denied(); return; }
-    if (G.edilium < FAB_REPAIR_COST) { toast('에딜리움 부족 · ' + FAB_REPAIR_COST + 'E'); Sfx.denied(); return; }
+    if (G.edilium < FAB_REPAIR_COST) { toast('에딜륨 부족 · ' + FAB_REPAIR_COST + 'E'); Sfx.denied(); return; }
     G.edilium -= FAB_REPAIR_COST;
     repairFleetAll();
     Sfx.tone(660, .2, 'sine', .1, 240);
@@ -3343,6 +3673,11 @@ function setDockTab(tab) {
   const ship = $('pane-ship'), fleet = $('pane-fleet');
   if (ship) ship.style.display = tab === 'ship' ? '' : 'none';
   if (fleet) fleet.style.display = tab === 'fleet' ? '' : 'none';
+  const fs = $('dfShip'), ff = $('dfFleet');
+  if (fs) fs.hidden = tab !== 'ship';
+  if (ff) ff.hidden = tab !== 'fleet';
+  const body = $('dockBody');
+  if (body) body.scrollTop = 0;
   if (tab === 'fleet') { renderFabricator(); startFabLoop(); }
 }
 
@@ -3365,6 +3700,7 @@ function clampDesign() {
 /* ---------------- design panel ---------------- */
 function renderFabricator() {
   if (!G.player) return;
+  syncDockBalance();
   clampDesign();
   const h = HULLS[fabDesign.hull];
   const st = fleetStats(fabDesign.hull, fabDesign.chip);
@@ -3450,14 +3786,27 @@ function renderFabricator() {
   const btn = $('btnFabBuild');
   if (btn) {
     const locked = !G.unlocked.hulls.includes(fabDesign.hull);
-    btn.textContent = locked ? '설계 잠김' : `생산 · ${fleetCost(fabDesign.hull)} E`;
+    const cost = fleetCost(fabDesign.hull);
+    const poor = G.edilium < cost;
+    btn.textContent = locked ? '설계 잠김' : poor ? `생산 · ${cost} E 부족` : `생산 · ${cost} E`;
     btn.disabled = locked;
+    btn.classList.toggle('poor', poor);
   }
   const rep = $('btnFabRepair');
-  if (rep) rep.textContent = `편대 정비 · ${FAB_REPAIR_COST} E`;
+  if (rep) {
+    const poor = G.edilium < FAB_REPAIR_COST;
+    rep.textContent = `편대 정비 · ${FAB_REPAIR_COST} E`;
+    rep.disabled = poor;
+  }
   const sv = $('btnFabSave');
-  if (sv) sv.textContent = `프리셋 ${fabPresetSel + 1}에 저장`;
+  if (sv) sv.textContent = `프리셋 ${fabPresetSel + 1}에 저장`;  
+  const dep = $('btnFabDeploy');
+  if (dep) dep.textContent = dockMode === 'between' ? '다음 섹터로 잠항' : '전투 복귀';
   setText('fabWepHint', allyWeaponStats({ weapon: fabDesign.weapon }, st).name);
+  const ph = $('presetHint');
+  if (ph) ph.textContent = isMobile()
+    ? '전투 중에는 하단 칩을 눌러 즉시 생산합니다'
+    : '전투 중에는 하단 칩 또는 숫자 1·2·3 키로 즉시 생산합니다';
 
   renderPresets();
   renderRoster();
@@ -3473,8 +3822,9 @@ function renderPresets() {
     const w = ALLY_WEAPONS[p.weapon] || ALLY_WEAPONS.pulse;
     const c = AI_CHIPS[p.chip] || AI_CHIPS.assault;
     const lock = !G.unlocked.hulls.includes(p.hull) || !G.unlocked.weapons.includes(p.weapon) || !G.unlocked.chips.includes(p.chip);
-    return `<div class="preset ${fabPresetSel === i ? 'sel' : ''} ${lock ? 'lock' : ''}" data-slot="${i}">
-      <div class="pk">SLOT ${i + 1}<span>${lock ? '잠김' : h.cost + ' E'}</span></div>
+    const poor = !lock && G.edilium < h.cost;
+    return `<div class="preset ${fabPresetSel === i ? 'sel' : ''} ${lock ? 'lock' : ''} ${poor ? 'poor' : ''}" data-slot="${i}">
+      <div class="pk">SLOT ${i + 1}<span>${lock ? '잠김' : h.cost + ' E' + (poor ? ' · 부족' : '')}</span></div>
       <div class="pn">${h.name}</div>
       <div class="pd">${w.name} · ${c.name}</div>
       <div class="pb">
@@ -3686,8 +4036,8 @@ function buildFleetBar() {
   row.innerHTML = G.presets.map((p, i) => {
     const h = HULLS[p.hull] || HULLS.scout;
     const w = ALLY_WEAPONS[p.weapon] || ALLY_WEAPONS.pulse;
-    return `<button class="fbchip" data-preset="${i}" title="${h.name} · ${w.name}">
-      <b>${i + 1}</b><span class="fbn">${h.name}</span><i class="fcost">${h.cost}E</i>
+    return `<button class="fbchip" data-preset="${i}" title="${h.name} · ${w.name} · ${h.cost}E">
+      <b>${i + 1}</b><span class="fbn">${h.short || h.name}</span><i class="fcost">${h.cost}E</i>
     </button>`;
   }).join('');
   Array.from(row.children).forEach(b => b.addEventListener('click', () => {
@@ -3715,6 +4065,17 @@ function updateFleetBar(force) {
       if (G.buildQueue.length > 1) s += ' +' + (G.buildQueue.length - 1);
     }
     if (q.textContent !== s) q.textContent = s;
+  }
+  const prog = $('fbProg');
+  if (prog) {
+    const b = G.buildQueue[0];
+    const on = !!b;
+    prog.classList.toggle('on', on);
+    if (on) {
+      const k = clamp(b.t / b.dur, 0, 1).toFixed(3);
+      const fill = $('fbProgFill');
+      if (fill && fill.dataset.k !== k) { fill.dataset.k = k; fill.style.transform = `scaleX(${k})`; }
+    }
   }
   const row = $('fbRow');
   if (!row) return;
@@ -4368,8 +4729,8 @@ function drawRadar(W, H) {
   if (G.state !== 'battle' && G.state !== 'levelup' && G.state !== 'dock' && G.state !== 'pause') return;
   if (!G.player) return;
   const mob = W < 520;
-  const r = mob ? 40 : 56;
-  const cx = r + (mob ? 12 : 18), cy = H - r - (mob ? 74 : 92);
+  const r = mob ? 32 : 56;
+  const cx = r + (mob ? 8 : 18), cy = H - r - (mob ? 100 : 92);
   const range = 950;
   ctx.save();
   ctx.beginPath(); ctx.arc(cx, cy, r, 0, TAU);
