@@ -822,7 +822,6 @@ body.titlemode #hud{opacity:0;pointer-events:none}
 
   <div id="screen-dock" class="overlay">
     <div class="panel">
-      <div class="plateband" id="dockPlate"></div>
       <button class="dockx" id="btnDockClose" type="button" aria-label="도크 닫기">✕</button>
       <div class="dockhead">
         <div class="ph">
@@ -5249,12 +5248,6 @@ function boot() {
   loadSprites().then(() => {
     attachArt();
     setupUI();
-    if (SPR.ui_plate && $('dockPlate')) {
-      $('dockPlate').style.backgroundImage = `url(${SPR.ui_plate.img.src})`;
-    }
-    if (SPR.ui_reticle) {
-      canvas.style.cursor = `url(${SPR.ui_reticle.img.src}) 20 20, crosshair`;
-    }
     // ambient title ocean
     initWorld(SECTORS[0]);
     G.camera.x = 0; G.camera.y = 0;
