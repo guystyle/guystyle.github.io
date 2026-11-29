@@ -2994,17 +2994,24 @@ function renderCards() {
     rr.title = can ? '카드를 새로 뽑습니다' : `에딜륨 ${G.rerollCost - edi}E 부족`;
   }
   wrap.innerHTML = G.cards.map((c, i) => {
-    let name, iconId, levelTxt, desc, isNew = c.isNew, tagline = '모함 개조';
+    let name, iconId, levelTxt, desc, isNew = !!c.isNew, tagline = '모함 개조';
     if (c.kind === 'weapon') {
       const W = WEAPONS[c.id];
+      const ownedW = G.weapons.find(x => x.id === c.id);
+      const curLv = c.cur ?? (ownedW ? ownedW.level : 0);
+      const nextLv = c.level ?? (curLv + 1);
+      isNew = c.isNew ?? !ownedW;
       name = W.name; iconId = W.icon;
-      levelTxt = isNew ? '새 무장' : `LV ${c.cur} → ${c.level}`;
-      desc = W.desc + (c.level >= 3 ? ' <span style="color:#ffd479">투사체 수 증가</span>' : '');
+      levelTxt = isNew ? '새 무장' : `LV ${curLv} → ${nextLv}`;
+      desc = W.desc + (nextLv >= 3 ? ' <span style="color:#ffd479">투사체 수 증가</span>' : '');
       tagline = isNew ? '무장고에 추가 · 슬롯 장착 필요' : '기존 무기 강화';
     } else if (c.kind === 'fleet') {
       const P = FLEET_PASSIVES[c.id];
+      const curLv = c.cur ?? (G.fleetLv[c.id] || 0);
+      const nextLv = c.level ?? (curLv + 1);
+      isNew = c.isNew ?? (curLv === 0);
       name = P.name; iconId = P.icon; desc = P.desc;
-      levelTxt = P.instant ? '즉시 효과' : (isNew ? '새 편대 개조' : `LV ${c.cur} → ${c.level}`);
+      levelTxt = P.instant ? '즉시 효과' : (isNew ? '새 편대 개조' : `LV ${curLv} → ${nextLv}`);
       tagline = '함대 개조 · 아군 유닛 전체 적용';
     } else if (c.kind === 'unlock') {
       const S = c.what === 'hull' ? HULLS[c.id] : c.what === 'weapon' ? ALLY_WEAPONS[c.id] : AI_CHIPS[c.id];
@@ -3016,8 +3023,11 @@ function renderCards() {
       isNew = true;
     } else {
       const P = PASSIVES[c.id];
+      const curLv = c.cur ?? (G.passives[c.id] || 0);
+      const nextLv = c.level ?? (curLv + 1);
+      isNew = c.isNew ?? (curLv === 0);
       name = P.name; iconId = P.icon;
-      levelTxt = c.id === 'repair' ? '즉시 수리' : (isNew ? '새 개조' : `LV ${c.cur} → ${c.level}`);
+      levelTxt = c.id === 'repair' ? '즉시 수리' : (isNew ? '새 개조' : `LV ${curLv} → ${nextLv}`);
       desc = P.desc;
     }
     return `<button class="card ${isNew ? 'new' : ''}" data-i="${i}">
