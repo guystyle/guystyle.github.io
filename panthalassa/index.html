@@ -970,7 +970,7 @@ function loadSprites() {
   assetCount = entries.length;
   return Promise.all(entries.map(([name, m]) => new Promise(res => {
     const img = new Image();
-    img.onload = () => { SPR[name] = { img, w: m.w, h: m.h, ax: m.ax, ay: m.ay, face: m.face }; assetDone++; res(); };
+    img.onload = () => { SPR[name] = { img, w: m.w, h: m.h, aw: m.aw || m.w, ah: m.ah || m.h, ax: m.ax, ay: m.ay, face: m.face }; assetDone++; res(); };
     img.onerror = () => { console.warn('sprite failed', name); assetDone++; res(); };
     img.src = m.src;
   })));
@@ -3583,7 +3583,12 @@ function drawDock(time) {
 
   const ship = SPR[FACTIONS[G.faction].ship];
   const cx = W * .60, cy = H * .52;
-  const sc = Math.min((W * .58) / (ship ? ship.w : 250), (H * .62) / (ship ? ship.h : 160));
+  // 정수 픽셀 배율로 그려서 도트 크기가 들쭉날쭉해지지 않게 한다
+  const sc = (() => {
+    if (!ship) return 1;
+    const px = Math.max(1, Math.floor(Math.min((W * .58) / (ship.aw || ship.w), (H * .62) / (ship.ah || ship.h))));
+    return px * ship.aw / ship.w;
+  })();
   if (ship) {
     const sw = ship.w * sc, sh = ship.h * sc;
     // glow bed
@@ -3994,7 +3999,10 @@ function drawFab(time) {
   const h = HULLS[fabDesign.hull];
   const spr = SPR[h.spr];
   const cx = W * .54, cy = H * .5 + Math.sin(time * 1.3) * 3;
-  const sc = spr ? Math.min((W * .42) / spr.w, (H * .52) / spr.h) : 1;
+  const sc = spr ? (() => {
+    const pxr = Math.max(1, Math.floor(Math.min((W * .40) / (spr.aw || spr.w), (H * .50) / (spr.ah || spr.h))));
+    return pxr * spr.aw / spr.w;
+  })() : 1;
   const sw = spr ? spr.w * sc : 60, sh = spr ? spr.h * sc : 40;
 
   // assembly bed glow
