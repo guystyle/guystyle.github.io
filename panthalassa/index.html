@@ -3047,8 +3047,9 @@ function chooseCard(i) {
     }
   } else if (c.kind === 'fleet') {
     const P = FLEET_PASSIVES[c.id];
+    if (!P) return;
     G.fleetLv[c.id] = (G.fleetLv[c.id] || 0) + 1;
-    P.apply(G);
+    if (P.apply) P.apply(G);
     if (c.id === 'reinforce') {
       const made = reinforceFleet(2);
       toast(made ? '긴급 증원 · ' + made + '기 사출' : '함대 정원이 가득 찼습니다');
@@ -3064,8 +3065,9 @@ function chooseCard(i) {
     toast(nm + ' 설계 해금 · 도크에서 생산 가능', 2200);
   } else {
     const P = PASSIVES[c.id];
+    if (!P) return;
     G.passives[c.id] = (G.passives[c.id] || 0) + 1;
-    P.apply(G);
+    if (P.apply) P.apply(G);
     if (c.id === 'reactor') { G.powerMax += 1; }
     toast(P.name + ' 적용');
   }
