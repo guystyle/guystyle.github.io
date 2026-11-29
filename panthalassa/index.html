@@ -1306,8 +1306,8 @@ const TREE = {
         desc: l => `리액터 최대 출력 +${l}` },
       { id: 'hullE', name: '나노 재생', icon: 'regen', max: 2, col: 2, row: 1, req: [['hullC', 1]],
         desc: l => `선체 +${(.8 * l).toFixed(1)}/s 회복` },
-      { id: 'hullEVO', name: '심연 장갑', icon: 'hull', max: 1, col: 1, row: 2, evol: true,
-        req: [['hullA', 3], ['hullE', 1]],
+      { id: 'hullEVO', name: '심연 장갑', icon: 'hull', max: 1, col: 2, row: 2, evol: true,
+        req: [['hullA', 2], ['hullE', 1]],
         desc: () => '진화 · 최대 선체 +25% · 받는 피해 -10% · 스킬 쿨다운 -15%' }
     ]
   },
@@ -1345,7 +1345,7 @@ const TREE = {
       { id: 'fleetF', name: '지원 설계', icon: 'regen', max: 1, col: 2, row: 1, req: [['fleetC', 1]],
         desc: () => '해금 · 지원 수리정 H-04 · 원거리 지원 칩' },
       { id: 'fleetEVO', name: '편대 진화', icon: 'fleet', max: 1, col: 1, row: 2, evol: true,
-        req: [['fleetB', 2], ['fleetA', 1]],
+        req: [['fleetE', 1], ['fleetB', 2]],
         desc: () => '진화 · 아군 투사체 +1 · 공격력 +15% · 정원 +1' }
     ]
   }
@@ -3238,6 +3238,14 @@ function renderTreePts() {
   if (b) b.classList.toggle('glow', G.treePoints > 0);
 }
 
+function nodeText(n, lv) {
+  let t = n.name + ' · ' + n.desc(Math.min(n.max, Math.max(1, lv)));
+  if (n.req && n.req.length) {
+    t += '  |  필요: ' + n.req.map(([id, l]) => (TREE_NODES[id] ? TREE_NODES[id].name : id) + ' ' + l).join(' · ');
+  }
+  return t;
+}
+
 function renderTree() {
   const tab = G.treeTab || 'hull';
   const T = TREE[tab];
@@ -3268,13 +3276,13 @@ function renderTree() {
   }).join('');
   grid.querySelectorAll('[data-node]').forEach(b => b.addEventListener('click', () => {
     const n = TREE_NODES[b.dataset.node];
-    setText('treeDesc', (n ? n.name + ' · ' + n.desc(treeLv(n.id) + (treeLv(n.id) < n.max ? 1 : 0)) : ''));
+    setText('treeDesc', n ? nodeText(n, treeLv(n.id) + (treeLv(n.id) < n.max ? 1 : 0)) : '');
     spendNode(b.dataset.node);
     drawTreeLines();
   }));
 
   const first = T.nodes.find(n => treeLv(n.id) > 0) || T.nodes[0];
-  setText('treeDesc', first.name + ' · ' + first.desc(Math.max(1, treeLv(first.id))));
+  setText('treeDesc', nodeText(first, Math.max(1, treeLv(first.id))));
   renderTreePts();
   requestAnimationFrame(drawTreeLines);
 }
