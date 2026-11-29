@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#03090f">
+<link rel="icon" href="data:,">
 <meta name="panthalassa-build" content="vs-ftl-uxui-2026-11-29">
 <title>판타랏사 · 심연 함대 (Panthalassa: Abyssal Fleet)</title>
 <style>
@@ -167,30 +168,74 @@ body.titlemode #hud{opacity:0;pointer-events:none}
 .btn.small{padding:7px 12px;font-size:10.5px;letter-spacing:1.5px}
 .btn:disabled{opacity:.4;cursor:default;filter:none}
 
-/* level up */
-#screen-levelup .panel{max-width:880px;text-align:center}
-.lvhead{font-size:11px;letter-spacing:5px;color:var(--cy);margin-bottom:4px}
-.lvtitle{font-size:22px;letter-spacing:6px;margin:0 0 4px;color:#f2feff;text-shadow:0 0 26px rgba(111,233,255,.4)}
-.lvsub{font-size:10.5px;color:var(--mut);margin-bottom:16px;letter-spacing:1px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.card{position:relative;text-align:left;padding:14px 14px 12px;cursor:pointer;min-height:160px;
-  display:flex;flex-direction:column;
-  border:1px solid var(--line);background:linear-gradient(165deg,rgba(10,32,46,.9),rgba(4,12,20,.95));
-  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%);transition:.15s}
-.card:hover{border-color:rgba(111,233,255,.6);transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.5)}
-.card .ic{width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--line);
-  background:radial-gradient(circle,rgba(111,233,255,.15),transparent 70%);margin-bottom:8px}
-.card .ic svg{width:30px;height:30px}
-.card .k{position:absolute;right:10px;top:8px;font-size:9px;color:var(--mut2);border:1px solid var(--line);padding:2px 5px}
-.card .nm{font-size:13.5px;letter-spacing:1px;color:#eafcff}
-.card .lv{font-size:9px;letter-spacing:1.5px;color:var(--gold);margin:3px 0 6px}
-.card .ds{font-size:10.5px;line-height:1.6;color:#9fc2d2}
-.card .tagline{margin-top:auto;padding-top:8px;font-size:9px;letter-spacing:1px;color:var(--cy)}
-.card.new{border-color:rgba(255,212,121,.4)}
-.card.new .lv{color:#ffd479}
-.lvfoot{display:flex;justify-content:center;gap:10px;margin-top:14px}
+/* skill tree */
+#screen-tree.overlay{z-index:14}
+#screen-tree .panel{max-width:700px}
+.treemeta{display:flex;align-items:center;gap:8px;margin-left:auto;margin-right:34px}
+.treemeta .dpoint{font-size:9px;letter-spacing:1px;color:#9fe7c8;border:1px solid rgba(126,240,196,.35);
+  background:rgba(6,28,24,.6);padding:3px 8px;white-space:nowrap}
+.treemeta .dpoint b{font-family:var(--mono);font-size:13px;color:var(--edi)}
+.treemeta .tlvl{font-size:9px;letter-spacing:1px;color:var(--mut2)}
+.treemeta .tlvl b{font-family:var(--mono);font-size:12px;color:var(--gold)}
+.treetabs{display:flex;gap:6px;margin:2px 0 10px}
+.ttab{flex:1;padding:7px 6px;border:1px solid var(--line);background:rgba(6,22,32,.72);text-align:left;
+  clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%)}
+.ttab b{display:block;font-size:12px;letter-spacing:2px;color:#dff6ff;font-weight:600}
+.ttab small{display:block;font-size:8px;letter-spacing:1px;color:var(--mut2);margin-top:2px}
+.ttab.sel{border-color:var(--tc);background:linear-gradient(180deg,rgba(20,60,80,.95),rgba(6,22,32,.9));
+  box-shadow:0 0 18px -6px var(--tc) inset}
+.ttab.sel b{color:var(--tc)}
+.ttab:hover{border-color:var(--line2)}
+.treewrap{position:relative;padding:6px 2px 2px}
+.treelines{position:absolute;left:2px;top:6px;pointer-events:none;z-index:0}
+.treegrid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:12px 10px}
+.tnode{position:relative;min-height:86px;padding:7px 4px 6px;border:1px solid var(--line);
+  background:linear-gradient(170deg,rgba(9,30,44,.94),rgba(3,12,20,.96));text-align:center;
+  clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,0 100%);transition:.14s;touch-action:manipulation}
+.tnode .ti{display:block;width:24px;height:24px;margin:0 auto 4px;opacity:.85}
+.tnode .tn{display:block;font-size:10.5px;letter-spacing:.2px;color:#e2f8ff;line-height:1.2}
+.tnode .tl{display:block;font-size:8.5px;letter-spacing:1px;color:var(--mut);margin-top:2px;font-family:var(--mono)}
+.tnode .tp{display:flex;gap:2px;justify-content:center;margin-top:4px}
+.tnode .tp i{width:8px;height:3px;background:rgba(120,160,180,.25);display:block}
+.tnode .tp i.on{background:var(--tc,#6fe9ff);box-shadow:0 0 6px var(--tc,#6fe9ff)}
+.tnode.has{border-color:rgba(111,233,255,.45)}
+.tnode.can{border-color:var(--tc);box-shadow:0 0 16px -4px var(--tc)}
+.tnode.can::after{content:"+";position:absolute;right:5px;top:3px;font-size:11px;color:var(--tc);font-weight:700}
+.tnode.locked{opacity:.42;filter:saturate(.4)}
+.tnode.locked::before{content:"잠김";position:absolute;left:6px;top:5px;font-size:7.5px;letter-spacing:1px;color:var(--mut2)}
+.tnode.max{border-color:rgba(255,212,121,.55)}
+.tnode.max .tl{color:var(--gold)}
+.tnode.evol{background:linear-gradient(170deg,rgba(40,30,10,.55),rgba(8,14,20,.96));
+  border-color:rgba(255,212,121,.5)}
+.tnode.evol .tn{color:#ffe9b0}
+.tnode.evol.can{box-shadow:0 0 22px -4px #ffd479}
+.treedesc{min-height:34px;margin:10px 0 4px;padding:7px 9px;border:1px solid var(--line);
+  background:rgba(4,16,24,.7);font-size:10px;line-height:1.5;color:#b6d8e6;letter-spacing:.2px}
+.treefoot{display:flex;justify-content:space-between;gap:8px;margin-top:8px}
+#btnTree.glow{border-color:#ffd479;color:#ffe9b0;box-shadow:0 0 14px rgba(255,212,121,.35)}
+#btnTreeDone.pulse{animation:pulseSk 1s 2}
+@media (max-width:520px){
+  .treemeta{margin-right:30px;gap:5px}
+  .treemeta .dpoint{font-size:8px;padding:2px 6px}
+  .treemeta .dpoint b{font-size:11px}
+  .treemeta .tlvl{display:none}
+  .ttab{padding:6px 5px}
+  .ttab b{font-size:11px;letter-spacing:1px}
+  .ttab small{font-size:7px}
+  .tnode{min-height:78px;padding:6px 2px 5px}
+  .tnode .ti{width:20px;height:20px}
+  .tnode .tn{font-size:9.5px}
+  .treegrid{gap:10px 6px}
+  #screen-tree .panel{padding:12px 12px 10px}
+  .treedesc{font-size:9.5px}
+}
 
-/* dock */
+.wrow .nm .role{font-size:8px;letter-spacing:.8px;color:var(--mut2);border:1px solid var(--line);padding:0 4px;margin-left:5px;vertical-align:1px}
+.wrow.store{border-style:dashed}
+.wrow.store .lv{color:var(--edi)}
+.wrow.poor{opacity:.5}
+
+/* dock *//* dock */
 #screen-dock .panel{max-width:1180px}
 .dockgrid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}
 .blueprint{position:relative;border:1px solid var(--line);background:
@@ -669,12 +714,13 @@ body.titlemode #hud{opacity:0;pointer-events:none}
         </div>
         <div class="readouts">
           <div class="ro"><small>LV</small><b id="lvTxt">1</b></div>
-          <div class="ro edi"><small>EDILIUM</small><b id="ediTxt">0</b></div>
+          <div class="ro edi"><small>EDI</small><b id="ediTxt">0</b></div>
           <div class="ro sector"><small>SECTOR</small><b id="secTxt">1</b></div>
           <div class="ro"><small>TIME</small><b id="timeTxt">0:00</b></div>
         </div>
         <div class="topbtns">
           <button class="tb" id="btnDock" title="전술 도크 (Tab)">도크</button>
+          <button class="tb" id="btnTree" title="숙련 트리 (K)">숙련</button>
           <button class="tb" id="btnSound" title="소리">♪</button>
           <button class="tb" id="btnPause" title="일시정지 (Esc)">❚❚</button>
         </div>
@@ -719,7 +765,8 @@ body.titlemode #hud{opacity:0;pointer-events:none}
             <b>WASD / 방향키</b><span>이동 (마우스 드래그 조이스틱도 가능)</span>
             <b>SPACE</b><span>모함 특수 스킬</span>
             <b>TAB</b><span>전술 도크 · 하드포인트 · 전력 · 함대 설계</span>
-            <b>1 2 3</b><span>프리셋 아군 유닛 즉시 생산 / 레벨업 카드 선택</span>
+            <b>1 2 3</b><span>프리셋 아군 유닛 즉시 생산</span>
+            <b>K</b><span>숙련 트리 (레벨 업마다 포인트)</span>
           </div>
         </div>
         <div>
@@ -729,7 +776,7 @@ body.titlemode #hud{opacity:0;pointer-events:none}
               <div>
                 <div class="nm">토나티우 <small>TONATIUH · 지구 함대</small></div>
                 <div class="ds">강철 장갑과 레일건. 정직한 화력과 두꺼운 선체로 정면에서 밀어붙인다.</div>
-                <div class="st"><span>선체 <b>120</b></span><span>속도 <b>보통</b></span><span>스킬 <b>레일 오버드라이브</b></span></div>
+                <div class="st"><span>선체 <b>132</b></span><span>속도 <b>보통</b></span><span>스킬 <b>레일 오버드라이브</b></span></div>
               </div>
             </div>
             <div class="fcard vi" data-f="atlantis">
@@ -737,30 +784,38 @@ body.titlemode #hud{opacity:0;pointer-events:none}
               <div>
                 <div class="nm">프라펫 <small>PROPHET · 아틀란티스</small></div>
                 <div class="ds">생체 장갑과 플라즈마. 드론을 풀어 적을 갈아내고 스스로를 재생한다.</div>
-                <div class="st"><span>선체 <b>100</b></span><span>속도 <b>빠름</b></span><span>스킬 <b>프라펫 스웜</b></span></div>
+                <div class="st"><span>선체 <b>106</b></span><span>속도 <b>빠름</b></span><span>스킬 <b>프라펫 스웜</b></span></div>
               </div>
             </div>
           </div>
           <div class="startRow">
             <button class="btn" id="btnStart">잠항 시작</button>
-            <span style="font-size:9.5px;letter-spacing:1px;color:var(--mut)">외부 연결 없이 단일 파일로 동작합니다</span>
+            <span style="font-size:9.5px;letter-spacing:1px;color:var(--mut)">그래픽 Foozle · Void (CC0) — 외부 연결 없이 동작</span>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <div id="screen-levelup" class="overlay">
+  <div id="screen-tree" class="overlay">
     <div class="panel">
-      <div class="lvhead">SYSTEM UPGRADE</div>
-      <h2 class="lvtitle">레벨 업</h2>
-      <div class="lvmeta">
-        <div class="lvsub" id="lvSub">모함 개조 카드를 선택하세요</div>
-        <span class="lvbal" id="lvBalWrap">보유 <b id="lvBal">0 E</b></span>
+      <div class="ph">
+        <h2>숙련 <i>SKILL TREE</i></h2>
+        <div class="treemeta">
+          <span class="dpoint">숙련 포인트 <b id="treePts">0</b></span>
+          <span class="tlvl">LV <b id="treeLv">1</b></span>
+        </div>
+        <button class="xbtn" id="btnTreeClose" type="button" aria-label="닫기">✕</button>
       </div>
-      <div class="cards" id="cards"></div>
-      <div class="lvfoot">
-        <button class="btn ghost small" id="btnReroll">리롤 · 15 E</button>
+      <div class="treetabs" id="treeTabs"></div>
+      <div class="treewrap">
+        <canvas class="treelines" id="treeLines"></canvas>
+        <div class="treegrid" id="treeGrid"></div>
+      </div>
+      <div class="treedesc" id="treeDesc">노드를 눌러 숙련 포인트를 투자하세요 · 진화 노드는 두 선행 노드가 필요합니다</div>
+      <div class="treefoot">
+        <button class="btn small ghost" id="btnTreeReset">포인트 회수</button>
+        <button class="btn" id="btnTreeDone">전투 복귀</button>
       </div>
     </div>
   </div>
@@ -774,6 +829,7 @@ body.titlemode #hud{opacity:0;pointer-events:none}
           <h2>전술 도크 <i id="dockFaction">TONATIUH</i></h2>
           <div class="docktopright">
             <div class="dockbal" id="dockBal"><span>보유</span><b id="dockEdi">0 E</b></div>
+            <button class="tb" id="btnDockTree" title="숙련 트리">숙련</button>
           </div>
         </div>
         <div class="docktabs" id="dockTabs">
@@ -896,7 +952,7 @@ body.titlemode #hud{opacity:0;pointer-events:none}
     <div class="coachcard">
       <header><b>잠항 브리핑</b><span>FIRST DIVE</span></header>
       <div class="cst"><i>1</i><div><b>이동</b><small id="coachMove">화면을 드래그해 모함을 조종합니다</small></div></div>
-      <div class="cst"><i>2</i><div><b>회수 · 자동 사격</b><small>무기는 자동으로 발사됩니다. 에딜륨 코어를 회수해 레벨 업 카드를 고르세요</small></div></div>
+      <div class="cst"><i>2</i><div><b>회수 · 자동 사격</b><small>무기는 자동으로 발사됩니다. 에딜륨 코어를 회수해 레벨 업 → 숙련 포인트로 트리를 찍으세요</small></div></div>
       <div class="cst"><i>3</i><div><b>함대 생산</b><small id="coachFleet">하단 1·2·3 버튼으로 프리셋 유닛을 바로 생산합니다</small></div></div>
       <div class="coachfoot">
         <span class="hint2">도크에서 선체 · 무장 · AI 칩을 조합할 수 있습니다</span>
@@ -909,10 +965,17 @@ body.titlemode #hud{opacity:0;pointer-events:none}
 </div>
 <script>
 /* ===== 00_assets.js ===== */
-/* ==== sprite atlas: built by art/build_assets.py — all sources CC0 ==== */
-const SPRITE_META = {"ship_tonatiuh":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAD8AAAApCAYAAACC0PFZAAADqElEQVR42u1ZTUhUURT+RqymEZpFOQ4W1UxiSSGOA0PZpiQLJTGFpjZCqQRhuioSJAhKUGpliSCZCzfqokkqJ5sao0hSmn7EsB8LMxV/Voqa1eK1qHe972/ejzMvHeeDx3v3vHPfuefcc+459z4DlgFMZgvjzMwDAAT87ZifnjToITcGqxix/3O2V6XyJrOF8XQ+4dCu1tQub+VNZgtDx6OS2ZOK33efvyM+P5u0i5obMOXxIuBvVyRbN+VZJbsCfTjoTGXmpycNJrOFab7bIdu38FgOGTTfWFMeb1B5rBy+bN2UN5ktTFegj7TZQQDAl5FJVV7Tev8RaT/wPhTlo3lOHD0sKjtUBohRmoJo0DTWdaXuNAaGxshlT0kVvWgeKdmhWiwVuf35C5ck37GuK3Xnu3t8fjamPF7ZuxLZS4VBibvyZ8Dl2A0AmFtYkBUQZzSS5wRbsqrBXT53SjD7oSyCZGd+fnrSEPC3q3YzdtWmB5+rUnn6O3LZI2xuL5becgvyJfnv3fFw2sF4taZKXdxeLEWJLUR8pLlcAIC3vb2ElmRLVDW41sb6sBpEUcwXV1QheVsiPn0bEyikRnk53mCg5TdWV4bEILFy1VpxRRUAEMEAMD70Qf7L/xRSwxsMtHx2TLRRGqsrGbWGIJXX8YEJAIC16SZ5ucVm5wgFgAN7HeTZ53uMrKxDgo/qQXc4/o5j06aNhP705RuBZwQzBJn5kxuAlhmg+9ViRZUWYxR04Fd1UlVeuOn9g8OotbYBs4u0AitQPu5GTX0THSKMlBGI8i0zK28/Xj7uFtD2JG3l3Nn16uLZ04KymCj/tfRMRBxQ9A8OixqjuKKKsy5wlLfXNUSEEfjZhW7zU7Qg5iMB169dkU8wOxJWdsxr2YhFdMzzC6b+3mcAgB5/p7TykRLzrLIsevydyMjKEc35Kzrma61twvTncmMg8ALdvg6icLevQ/T0R1DhPT+yj7y079yFFOd+TofZqRHyvM64Hj8XfggGoAf948B7AMB2m110I6SkxFV0EkvX0gCw9vec7Kz8WhOnmlcp6PI1IyuHM8th2dKyQupGJ3C7ULguFDU3cOjswpNeViLLTy9S6WUleH3jlmDnVjc6gdLNCRwlTWYLw9K17OoUK5+Z5142se5vb+MYQOv+XnEnOiycmXmyJzn0MZZSXr1Pd2LVCmSNwD+qCgYlvHr9mdWkPA1FBxQaePWGJmur+Ue3lP95UUQRRRRRRBFFFFrxB4U1BB0/lDv+AAAAAElFTkSuQmCC","w":252,"h":164,"aw":63,"ah":41,"ax":126.0,"ay":82.0,"face":"right"},"ship_prophet":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAD0AAAAsCAYAAADW6LDXAAAEOUlEQVR42u2ZT2gTQRTGvw29hOhNqzZBqW0WpFBbLwHxYG1BKEnAKliEoAf11h5y9ySKF3NobyIiBLSCfyARQWiaHrzUg7UFUZK0VUharR4EDb0ZD3XG2d03O7tJN7WSDxaSzWRnf++9efNmBmippZb+J2nN6qivI1YTv79dzWrbBd3WLOCpxKTh3mga22YEbTuAKY2mx5pmAK1ZwPlSjmwz0D0oNYBX8D4vgbPX73Lg6HCU/yZ+Duh+5Es55Es5BHQ/AGAqMYns9buWPNDUMS3rXOYJJx6WKV/Kkd73BNrOqhdOjdM/zKBmBmfA+VIOUT36T05ZbexFpWAApueycmPMGLMwBx6O4vmL5zyc3XwO6H5UCxuYSkxiNG017JZ5WgYGAOvVFakxmLG6+vdgaf4bPt7KoxM+PEwsAv6DAICH+b+fX39f3fZ5XnMS3rYhvsXqTZcBACvnfvGxPZoeQ3ug0+KIesE1lWXNnjS/3GIihMiQTj5jbrpguRcPhi33vhzRLO3F/lgUJgv9AICUPt8QuNTTMs9SgJUPPyz3yuU1Q/t97zcfP/40ZWk7MZIEAGQqRbK/Gzduc2CmlD7fGLQ5kZm9KioUOuD44eXyGkKhAzhW20XCirp09iqO1XZxrzNtXJwh2zPoesY4hxbHzFAkZvsnp+Dl8hriwbAB+OWzgKHN6TNVQ7/xYBhvtJ+GNvef3CHDm0q2TuDJ8FYlLafQoofNsGYxeBW4Sk68r1EJzEmmVoGbQ5pDHz5vbLj8yOJxFupmcJn3Kc/bJTqfCOtVrSsFBoCem5ZIYEnQqZKFfn6Jag90klxtbrxLZWepp4mpidTGQt19yAwgJjuWq/o6YryyIysyVSLb6WpjA95taNuVrQAQ/zP3NiJVH7KpTJXVfWKm82rRzpPUn6SlSmRuYVP6PL+oRGbmcrS0rNcDQ5GYtS0FrvpPHZ5VTlluE5nTl5oYSSJTKRraq4oTVp9TFZyqOOnp6sW7pUVlgeI6kbnxQqZSRDwYxrQEkswFCmBxbia86mjt7WN/WK+ugF0Ln2YbHsfMcONPU3xBoWofD4aRqRQxFInxSyVxzDrNSZpqwe4k7Cnvm1+YLSnN4a5aZTV1ackexu73dPXi6KGTDUcAtZ7OVIqG9TkALHyaxbXjV7zbRKAS2YOZCXJtbefVeDDMdz87H/v4Dkg9EndNqDqikelVukcmA6X2y6bnsti7f/cmePcg8qUceu4Nk5t+r9aXcaL9sHKTsFrYwFZBOq7IZKBU530dsdr6EvD18w8gEkPcZt/61qVxDqcS8/JWF0vKPTI3VhY3IyZGkgjo/rq2gQe6BxHQ/Yhdu+wJtE81FbjpVJz62HmU29MKr083bKHrFWUoFchA96ChjXiC6YU8P7UENk89nIxf0XDi+ndHQYvw1kP5Mc+y8z8BbVf8tNRSSy01qt9Rz6oW38d/iAAAAABJRU5ErkJggg==","w":244,"h":176,"aw":61,"ah":44,"ax":122.0,"ay":88.0,"face":"right"},"ally_scout":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABcAAAAQCAYAAAD9L+QYAAAA/UlEQVR42mNgGAVYACOlBnDxi/2Hsb99fMWI1XBkRaSArxP04WzugosoFrDADE6uaGVgYGBg0FGRY7hy5xFcg4OFIYaBB06cR1K3CqfFLFz8Yv/75yyGG4hsMAMDA8PdJ6+wakRXhxwCMNczwlz9KT6FgYGBgYFv4RwUxbIy0hgGiAZ6MpybPAeni+d2VDN8+/iKkQUmsECSgSHhOXHhfG7yHIaYUF+8hsPDnIEBt8HXz5/EEOMRlWFYsnozTkNhwcLCwMDAcOviKQa1hdgN5xGVweuLSRKICJ2LlhwZ0ZOhrac/w+HtG1EMwCeGLyky4ottQmKE0jlNc+jQBQC623Hu2u6ADgAAAABJRU5ErkJggg==","w":46,"h":32,"aw":23,"ah":16,"ax":23.0,"ay":16.0,"face":"right"},"ally_destroyer":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACcAAAAaCAYAAAA0R0VGAAABdUlEQVR42mNgGAWjgL6AkdYWcPGL/Ufmf/v4ipHmjkO3FBfYf/YSCt/RWA+rOmyOZiHXYet37iWorqVzEkHHIjn6P7oDWcgNmYu3HzOIBnoyvF6/HSfNwMDAUFJai6Kvp7uZvDSH7KDkila4uJWNJcOxI8dRNMrKSBM0/PGTpwwXTp1CETMwM2OY21FNVLQyIjsquaIVwyFuNqYYBu3ef4hBRlGFoOOe3L/D4OpoB+fvOnIaQ42VjSVDso8TVkcycvGL/Td28kfxGaEQenL/DobjiBF7/OQpQQ/N7aiGO5CJgYGBQWnqLAalqbMGRdk2d8s+Bi5+sf9c/GL/WQbKETGhvgSLHxYGBgaGBZIMDAnP6es4M2VxgmpYGBhQHYaeu2RlAqnmIGSzT931Jc5xAwHQyz8YOLtvI6rj7mWnDWgmQHYQSlGCqzaAFS8qilIYhvEKCDN8/vCWZLE7959hOAZfY4CR0oqdHEBKy2QUjIJRMAooBAC3PpZrOP5QUgAAAABJRU5ErkJggg==","w":78,"h":52,"aw":39,"ah":26,"ax":39.0,"ay":26.0,"face":"right"},"ally_lancer":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACIAAAAPCAYAAACBdR0qAAABTElEQVR42mNgGCSAkViFXPxi/7GJf/v4ipFuDuHiF/tv7OSPVe7svo1UcQwLKb4nJbRIdRwLNoP65yxmuHLnEQMDAwODg4UhAwMDA8OESTOxGrB4wzYMsQMnzjPM7aj+j8th6PZ9+/iKkZGLX+x//5zFDMes3RgYGBgY+BbOQTFUVkaa5GB+/OQpCl9HRY6hMCUWzv+6qQBFnttvAiRErtx5xMBgTXmCs7c0grKMMOT2n72E4ByOxZ1GFkgyMCQ8p8whZsrixCk8jCexUuoIBgYGhlN3XxLnYFyJ9dbFUwwSDCkMDAwMDHM7qhmSK1rJcsjB4+fgaWRuRzVc3NbTn+Hw9o1w/ooEKezlCHoqRtYYnpzJwMDAwHDn/jOslqsoYhq6cu50jFxCMNfgKhdgGmGa8BVo1ChtWQgV298+vmIkVMBRo2QdNHXNoAEAorWAArGDtuYAAAAASUVORK5CYII=","w":68,"h":30,"aw":34,"ah":15,"ax":34.0,"ay":15.0,"face":"right"},"ally_tender":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB0AAAAWCAYAAAA8VJfMAAABnUlEQVR42mNgGAU0BIzEKuTiF/tPSM23j68YKbYU2aL+OYsZPv74i1Xd4ydPGXRU5BgKU2KJchAjPouSK1rh4rIy0gyPnzzFaqCsjDTccgcLQ6xqYgO84BazoFuWXNHKoKMix3DlziOsFhaVpsDF+7rnwC2Dqbv75BWKZaKBngyv129HEWOBWYjsK1wWwkDDKwaGBjHswQzzNQygW8jAwMDAwsUv9r9/zmIUiygB18+fJKiGhYGBgWHJsjVwAQMzM6LiERfgEZUhqA8ep0pTZzHcy07Dqgg5HnGJw+KXGMBCrMKGV7j52OKXOpaKEU5IJFuKK2jRg45QkBKTDiBZhp2BQU3fDGcWICUxKcuIMSjLYAbDXGRLv318xXh4+8b/h7dvxCiFyAHohQM2wAQrF2F4bkc1w62LpxjmdlSj+BY50+OKT/SCAVYiEVXgc/GL/f/28RUjes3SMGUBQ0NOAmYim7IAQuckMIQnZ2J10Mq50+FlL1FVERe/2H9bT3+Gw9s3wi1AsTQngQEmT1Ytg89ibL6HGQiTH22iIAMAnta6L439tdEAAAAASUVORK5CYII=","w":58,"h":44,"aw":29,"ah":22,"ax":29.0,"ay":22.0,"face":"right"},"e_drone":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA9UlEQVR42s2SLW4DMRCFP1uBAYs3icK7lloYXFCVFAX0ApVKF+cAxQvbQywqqQqCFxbYJ9jI2CA4DrJlp07UsoxkyZqfN0/zHlxVNHXl03/6Sj0AIi3oVqE6DcB8KjPw3f4AQOgx1gmASWgw1gnVaR8GPzZPfG9/IkA/jEXWk1JyvVoA8HB/l+X7Ycy2ZwBNXfn5VMbhEK9vn5FRZFJXPoDIS0cNwwDL21mxR/5Vocfn9/8DBNrpXc4CGOvEbn/4de31ahGH+2Hk6+Um84M89UEqWUlG1Wl0q9CtoqkrL0omumQkY50I2411InNiqu+pZdPadcURmcdsoh6paoIAAAAASUVORK5CYII=","w":32,"h":32,"aw":16,"ah":16,"ax":16.0,"ay":16.0,"face":"right"},"e_swarm":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAkUlEQVR42mNgGPKAEZmjLSXwH13B1WcfGIkyQFtK4P+VAh0GBgYGBo851+AKnnz5h9dARnTNMDD7ymc4e+2JxxgGwgxiRNc8+8pnBjcnAwyn7tp3AcWwJ1/+MVx99oER7gIZHiaGmVW+BAMNZtDEPQ8Zrj77wMiES6G8vjSDvL404VigmhfIDkSqRCMlCWkYAAC+mWDeziTj0gAAAABJRU5ErkJggg==","w":32,"h":32,"aw":16,"ah":16,"ax":16.0,"ay":16.0,"face":"right"},"e_drone_rust":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAtklEQVR42mNgGGjAiEtCW0rgPzL/6rMPjEQZANMow8OEIv7kyz+sBjGia5bhYWKYWeWLYVN622a4QciGMBHr12ALWaziTOi241IIM0SGhwklfFiQNcPArn0XMDSnFnozzO7fiukCbSmB/1cKdAh6YXb/VobUQm8McZarzz4w6ky48h891I1d/DAUn7uMaTALPGqg/lp74jFDsIUsw+sbJ7C6BGcsIAuuPfGY/JRIUUIiJykPPAAAmA5NSZQ4fz0AAAAASUVORK5CYII=","w":32,"h":32,"aw":16,"ah":16,"ax":16.0,"ay":16.0,"face":"right"},"e_interceptor":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB0AAAAVCAYAAAC6wOViAAAA+0lEQVR42mNkIBFoSwn8Rxe7+uwDIylmMJJqkYUSH1x8jp8cAwMDA4POhCskWcxCjIXIFjEwMDCYKwkyMDAwMMy+8pmBHMBCjqaT994znLj3iTbBi+xLmO/QwcQ9D0m2lIlhAAAjoZSJHJ/IQYoPEPI5I7Jl6AmGXIDuOHRHMKKnTlxxRwmYuOchigNYYPktZdMjuERqoTfDw4tPybJg174LDCfvvUcR29rmD2d7V238D0lI8S00TzzyQYlo+XRhDYqC2f1bqW7pw3XzBzZOByb1Dlg+HXnFILFVG3pQk+pTsqo2cyVBlOCeuIfhPykWD0jLgZFUX1KjjQQApGJ9yupiHtEAAAAASUVORK5CYII=","w":58,"h":42,"aw":29,"ah":21,"ax":29.0,"ay":21.0,"face":"right"},"e_gunship":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAC4AAAAhCAYAAACm75niAAABuUlEQVR42mNgGAWjYBQMSsBIrEJtKYH/1Lb86rMPjOTqZSHW0RZKfLQIuP/kepaFVI3mSoJEqZt/4D5BNXw4bD+Wo8fAwMDAYDXlEtZAvPrsAyMLrdLg8qZA8jW/uovVDHkHTwYdqwzCSYWSdB1Zt55sd8NCHNOM9QwMDEyIzInLgTRK1zjBiXufiE7jjIQyHrFpmhZg4p6HOEseotK4m5MBzR25a98FvMkV3QMs+EL25L33DAwMDAzNc/ZjNbQ2xZGBgYGBoWbGXoaWDGe4OKl8bODkvffoSfU/suMZtaUE/l8p0GGYfeUzQ6oOLwp98t57BnMlQYaT994zzJkcg2JwSu4SuMNpEeIn771HMd+7aiNKqDMxMDAwpGx6xMDAwMAw+8pnFBoDqIdB8CAALLRIl4PP4TdXDZpGFtNQbR0SHeIpuUtwyh269ZbBTk2YbD4ugKs0GxIVEK4mMMEQh5Xl9ADYAglXzTl02yrEtg5hnvj04w9Rjnjy6gvFrUNs7fFPf5gYrj77wEhU1wk5HxDr8O4cV7IdLg9tjz8UU8baHqepwwddiNM7TZOVxgdzL38UjIJRMEgBAKBQ0STvtkBEAAAAAElFTkSuQmCC","w":92,"h":66,"aw":46,"ah":33,"ax":46.0,"ay":33.0,"face":"right"},"e_raider":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAD0AAAAoCAYAAABNefLBAAACFklEQVR42mNgGAWjYBSMglEwCoYEYCRXo7aUwH9qO+bqsw+M9PA0C7ketlDio4V7/tPD4yyUGmCuJEixI07ee08wBVEzMCj29KJDD7CKL2kIQOHHNGzAqi7OTgGFL8j2H2fqopbHmWiRfA5n6Q6IOqoVZLiSGyxPUzN5n7j3iS4FHyOhkphGBRZVwIl7n8jyOAsxJTE1YpPaAJY6sEUYoYAguiBzczIYNB7ete8Cg7mSIM7ImLiH4T++QGC5cmwGA8OqKQyzr3wmWJ0QA6YsO0Izz+ZE2RCVArCk3P/InmfRscpgsFDio2oSjoyJorqHly9ZRnY7Aua3iXsgjR8WWsTI6xsnBkU2qE1xZNi17wKcn+8izzBxD8N/FlLyEanAPdSUYefq0xSzKXEDepnk5mTAwHTl2AyGOX5yNAlpZEdTwqYWkH91l0H+1V0GJh2rDIaUTY9o4mn3UFOqsKkFHoopMzwUU2ZgoWWeGkwxDcsaE/c8pE3be7CA5jn70ervhwxXn31gJFhPkwP2nLk3qFpusDY9rJ5mHKrNUHxg4p6HeJulLMSG1mDtcJDT+2KBKhiSvSxyu5cU96dvPvmIVZ8gPycK//3H7zjVifGywWMO18jJ+1+MVOtPMxETkuh4oEZOSHUH2TGNK/ZhMf3q8y+KkyhyTFN7lISi/vRgzqN09zQsloYSGJEzHKNgFIyCUTAKhiIAAMUyGOIUjwPTAAAAAElFTkSuQmCC","w":122,"h":80,"aw":61,"ah":40,"ax":61.0,"ay":40.0,"face":"right"},"e_bio_drone":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAABTUlEQVR42mNgGHLAQMr3P1UNu1H+4D+yoQZSvv+RMSEHsCBzLjzbzBixmOH/itjJDBGLGf4zMDAwrIidjGIATBwGYGovPNvMyMDAwMCIy6UwgzY9vY0i5yetimZBLgPMMAYGBgYmXIZtenqb4b2cAIZlm57eZtj09DZD3ro+rMHGgi9MP2atZ7BlCEQRO3z8NN54YEJ3nRi3IpzPPw1hmIV9J4OFfSeDraUpAwMDA4OLuS9D3ro+hhWxk1EiBsPLk4KKMMLNwr4TK5ugCwkCOX+CSogy8MTBcgjj0UaG7g4nvGqxRsqek5sZXMx9UcTQDdpzcjPDpKAi/MkGkrBzGSYFFaHENKGYJSrZ7Dm5GeLS474Y4gwMDAyvvt7HmlNwGojsSuRE/OrrfXh2jFici2EoTgNhirHn51x4EMHyN3I44i1tiClx6FceUgMAAOuMoiTBRfUIAAAAAElFTkSuQmCC","w":40,"h":40,"aw":20,"ah":20,"ax":20.0,"ay":20.0,"face":"right"},"e_bio_stinger":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB8AAAAZCAYAAADJ9/UkAAABqElEQVR42mNgIAMYSPn+v1H+4L+BlO9/BgoAEzkWw9grYiczUOIAFlItXhE7mYFagIkcHyMDSnzPSC0fRyzOZbjwbDMj1YKd0gRFss+RLYxyykORUzYUYbh7/g1Wg5QNRRiae+vgfGJCgRHd0iinPLyWEAuW7ZtE0BGMMIvRfam3+AnDpVgZgpagq0PmI4cGNkcwGkj5/q8tbsLr0z0nN6PwXcx9qRISjAZSvv/FuBVxGgqzeOd6bgYGBgYG98CvZDsAFhIwBxCVz2EWo7NJBTNnzGcQ41aEpy/SilelcIoS4auv9xlefb1Pms9hQc1wbyWCTSZAjnOClsPi1j3wK0XxvWzfJAY9VSOUcoSFgYGBQUJKkEFH1oagA6iQ3/+j+PzCs82Ml26fY1i2bxJcISy/EgPQ1cH4y/ZNYrjy+AhKUKPndazFq56qEcOl2+cwildifQmzyEDK9z++Eo4FR4KAaNrHgNJwaDsxn6HKIhGrQW0n5mMkKELl+4BWqUQrhqVSbI4gx2KSChlchpNrMcltuAvPNjNGLGbAGQJ0AdRqOlPkAErNAABDkdwmkrZXtwAAAABJRU5ErkJggg==","w":62,"h":50,"aw":31,"ah":25,"ax":31.0,"ay":25.0,"face":"right"},"e_bio_carrier":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADQAAAAoCAYAAACxbNkLAAADSElEQVR42u1ZMUgbURj+LtyW1Th4GSISi4sYB5NVCTglYCcJOHTqZAa7SKFLC8WlGXTq1EEQJwveVJDYoYNmSEQK0gRRqAmSFpyytaRDeMd7d+957+69O2rrDxny7t373/d///vf//8HPMrfLUZUC89NlIb0/7OebTxYQHMTpeF4cpIZ6w+uYgFl6LY4AbP9dIMZrx7UuKB0M2nIAuFZ3L0BERgRqCiYNGVdh2dxMke0geutYwBAZnMxEJP3reknCZlJPIuLWAhyxkTrjicnPa6oDIin9Hrr2LG6jPLM5iKXHR6T9LoqkpCdSCvkKSeg+oMrxx155ydqMVVePux2UMyXmLGp3BguWz9x2O0w47x5h63RnLIEi8pRjrgc2QjZaFyyV992omiQIGGIXKeyVA20gYubE8ykC9qeEwPu1beRm15Aq92QCueeS+7Vi9ehmdANyv2s1W74Xr4mDWZ/bQfoA5eIz7Vkpdv9gcpSFVO5Mbx5B6ELGjSY1d11VJaqKFtZz6EOytLRqc0NCmFZotcr5kvMGWMYosHQ0UvFkt2uLdyQZaWU2To6teEErDrLVuKsZxuru+vaM+FPH5PMj8hMuoCLmxPhe37PAWCjnWOA0Rd7QmetQligAdAA3a6jIhvtnAOMBuXJFMpWFmUrG+kB18GSmy0CyqTvnv21HaXzw5Unz4Fv72OLhk5QAOBEOa0SMZjadIupo8xRUMBQx+LFfAlHpzaWVwaec7S8MnDmqF7ANBB3UWjSQSFsDcITAiBKVsh9xIRtHhCVoGBZKU9mTZTrYqeYL6E/uPKAcV2sI7dTyRLuKxd0iGWlMJMucIE4gMgZIoFBBUyUyallpdBqN/B7+Mu/wKMDw2x2Huedpv5op1gX5aYXAADnnaZctk1NGuVGdTAFXtzsfP3+BeedpgMmVD10X5Pk7ckHVD5nmAaIrkvYHYR4/TvZ9Ey6p0CDoTfibn7MZudx27sTdk7peS8Lz3z7d0FzTemuD62Mp5go5YGhW15Ebnt38XZ9SHOielBzNugGIupXy3RORcaKpS8n6rOFlbOebfj178KWNKafYpJFuJXzmvVBLE97gHtdlfrs//ucEkYexAevMKB0Wv5R/hX5Ay2VWG6bFO1GAAAAAElFTkSuQmCC","w":104,"h":80,"aw":52,"ah":40,"ax":52.0,"ay":40.0,"face":"right"},"e_guardian":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAcCAYAAAAAwr0iAAABsElEQVR42mNgGOmAkRTFXPxi/4lR9+3jK0aqOgBmceGMHqIM7c8oIdoRLMRYbBEeQnLQwvQScggLPgNwWczsqcTwd/s9nHxkfSdWrvmPzxFMpFrOwMCAYhk2PjKwCA/Bm3aY6JHS8TmChRTfH99/gsHS0QLORgeWjhZYxUnKBfgcgG6BTVcUnH2kbBlBR5xYuQYjUbKQG6w2XVFwS5H5sFAiNiSYkH1OKPHhshwWArAQQY4qQmmBBWY5ciGDL36RLV8xE6InIr0ExRHojiMqBEgFMMvR2aTmCJxp4PG1axghABNDl0MXe3ztGop6BgYGBlktLdJCAJcGGLC29cLKJmQWek5goaSAQbc4cksLw3KfGpLMYIFVGP0ZJf/Ry3JZLS14MK6aOo8hLDuJYblPDUkW4fM9ShR8+/iKkdgqFOYIXL4Py05iWDV1HvEhQA5AdwQ2ywn5HmeDBL1AQk7NYdlJ8ChBBzDLsSVgihyAnBWJAegFGS7LcWbDbx9fMZ5YuYYqVTE+y/GmAagjsDbJCLWIkB1PdpMMWTPMIbAoIKZFRGyOIqouIKWZPeT6BQMOAJnzEOKYJthNAAAAAElFTkSuQmCC","w":64,"h":56,"aw":32,"ah":28,"ax":32.0,"ay":28.0,"face":"right"},"boss_leviathan":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADgAAAAqCAYAAADmmJiOAAAC70lEQVR42u1aQWgaQRR9yt68BmmkUkQwhYBVGhByKqngaQ8NFELBYy+FpNAcAgV7SCC3Bmqglx6FECikhz0FrORUEIQYQYiCJGFlW0KvnreHOtt1nd2Z0d1NtPtA2P3+mZ3nf/Pnz6xAgP8cmZisZ2Ky7rfdN3KXO9f65c71yCC8tosgPO8Km3uCoWnkeVw8HLFtVDYBAF7am5oSCiI4bQRp0fMLolGcSqJO379a2+LqJ5ldQO/8NwDgqFZm+otKNOQGMRoZ88CnQTK7gL2PH4SJCRMkxAgZQqCjNbAUWxnzd9tujq4IWYkM3q6RlRiBG9ExQ1V/QlUV4z6fk+1VUoPOSzRMEoZdmVTa3nWcT0uxFXS0hnGfrvSRrvTH7Cx/K6p1hepPyJa2d8FT3Ujk4rh4iI3K+C8jGqlW8aGQ/0Hq3Lg+/RYBABReDAyS1kgSe7U+jCojmpL5hqR+QtRPEHIAcNr9hELqLbNNta4gGkmMJT8zWYnW8B/RTa7BERlZk4So3UD7PdP/pDvqs57aH8sbTU0JOVYyfi7mRJbW60kQjSQQjSSQicm6dNelVD4nGwnFSow2/2gRo0r+zZq9RO+SJA85lkQ9KbZ5lwU7ez4nG594fJG7H+5lYtbAkujME/Rdon7VpDMrUXOSUVWFmWRYEi18ruF2cOVMcOvkgPkgt8mZbU7PdpLo7eDKqGgku12zKF5+fwCgL1yLmvGumx2rT3lBSDmWaoQYceA9i+xoDaDo3Xyi+a+n9pHPycY+kVlsT3Ji5TZ4I0eke1QrM8ccbmpKyIncxc0Z11kJL9KV/lDOzlWL0/w7qpVxcXPGn0XtyA3tf3f7w32XdfMrKsOvz39R7fH4ouiRhc6jOOYyQToxOhsSXU6m0e618PTxqufSpUmRdzp5dmy4nEzjyaNnwkRo/bR7Lf+ODQk5t/aKez++oLT6mttfNBlOVKqRxER7uKjdHB0e/+DdhJsIXoDeAwQS5ZHp3P4JIcA9wB8ivCqxHX7KywAAAABJRU5ErkJggg==","w":224,"h":168,"aw":56,"ah":42,"ax":112.0,"ay":84.0,"face":"right"},"boss_golem":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADQAAAAqCAYAAAD8pHgAAAACpUlEQVR42u2Zz2sTQRTH34T0UsRcShEk19KOLHooIb0IGnL1IIVKCkJOiuD+AZJj8A/Yk3oRAopCieC1VKGXluDBENiGXtNKKL0kSC8e6iHsOruZnZk3O7MmkAdLyP54u5/3ffNm9i3AwhaWqRHTDpcLq9eY869GF2SmgOIA5Z1t1PXHn/eMwpG0EFgA23BEB4QHsfWgjLrx0fdjKZwOFDGphiqUDIanmKpyRAbz9usn4U3ff9hDAclg6rvioD179EQIlZc9QP/XGSqNRFCy49j7oYCWC6vXOgNeNZ1sWT4tjCzicUAVldJYzpQyadRq9jxln+WdbeHkTTAwJksz66vpnAB83IeG44aAlcuSVlnP2ZIeM5YavQ1oOO4/pWpVbaUINt2CyDZ7XiSiDceFLy9fcK+59fipEtiBW4CKN0KvLlil9BWqVcOI3nnXT4QBABi2WzBst6QusTCpx1DSw0Ym2rs3oxNld6yllq5CeVOO4yDx/XGwTOchrDosTMm9Fzmn4/0Mz6l3xzBst4yrZK3KhTAPX002DuB/V2jg+4nHlmbwFVyqUJFSZWdBesG315ON3TcrCglBKYVhuwX17jgcR0kAQVGwOX6MVrnggWVleyYUKlI6NZbC/+ubsNT/oQRgWx2UQsFY4hWJP+ubkyLBgGUNop1yPLXiYML12koHKpclGPg+nN7/DWuHN1ABla24c7Yjxj7IwUonXEnbgJkCuhpdEF6nxYQFylS80RRY2vWbtOvDLlJFEysmurxXg4Hvw+mbLVh7fqTs77znC7s+RNYkwQLxIi56+8T6lwEljiHV9CtSGtmgVp0AML9ZmrTReNuhxpZGKiZTTFuheTVUb5ttUNi2pHRP1dtWgZzrzykqCs7lBy9siorM9CfJhS0sY/sLMLJazbl3/iIAAAAASUVORK5CYII=","w":208,"h":168,"aw":52,"ah":42,"ax":104.0,"ay":84.0,"face":"right"},"boss_ancient":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAAAwCAYAAABaHInAAAAEFklEQVR42t2aPUgcQRTH3+oVwhUSCEc4I3gcWkk4g+FAreQOi7AROxFstfKKpJZghJRXnJU2KYTDykCOFOHkqkQiARVJFRGLGAkSCCkObMKmOGfzdnY+3u7MniEDFi4zN/Pb95/33rxZgP+0OUlPUMi6nq7P8WXD+jpSSQOtlpe0fdeb4NmGdJKyDgNab24px2TSucD/V+1zKxZ1krIOBtpZ3BCOq+xWSb+PYamQjg0o3jo8yPz2itZS1HbVPifBOTageCAeBC+kkHU9KtTTL2MAAFAdOYoEZeQ8RFAMSDY5BYrBYKCueUUZlOptqqAoMMsTZa0jMpKiTSheajrnwealyNEojsWBiiM1LPNEpMhbixICGBTVOiJrzW+v+HCd+cHTWc2xKcFAgH72As6Ofih/Mz921+9Tb9WU6VYh63pBOLUkHVMoDLMwXbGaljFYNg+WpA6OLMXN/aYvK/bjhazrLUxXoLD9CI4XP1nPN32rt8CLOjZF3SeloiuVkS0o/IL2DhoA4AaUgPdabHePvVmp6PqysC03WeuAQeiFYomq5OhQrJTvvYaz333Gi+SbaNGyMSLFwMmFFCyVpJVkQBSr6Pp2tkEfTYrMGQTMTXDbOqh3r9PCPjNzbalF8PhS0VVasN6qhazm6AIr5W3GgdLB8WC65zxcj+xUWyq6saBw00FR+/CWYuvaO2j4oAvTlUCC0CPaY2x/ybIBirX4BT+//zjwJ4LT7UmZFEXjekQDRJo1aQxkrX8S1vonA89MGm+9TDrnWy0VystuojylbPYvtxSlcmTa1i7ediT460Pgma0gLlJaSrbHTOSxd9CAmbl2YJ+pQJhnjDKvzDtKLYYDs2kKxcPp3L0JEO8XhHsMn4FMrKaDUwXoKClWpADNzkAPhh/C6OBUIimVCoqaX8o8uDRXZIAnp4cwOzQeKwnGrjhqEkzpm++9pntFfjGsQlRv1WBncQPefDuNDRhX1nx7MjAMLz++gvzQOA0MxzHmNPi3XW/VunYmE8kOHzRnqWCBKi4C3NxvwGp5KXCCNdl7lBM07xxCZYO4NQ8MyOAy6RxUdquQSedgdHAqNCGzZNwaCD/m89f3cHJ6KCzmGNcVmTx5+Qm90Y2V6wPR45+u/Ga1mMPDhUtwwcIljn/sbavSs3vZO/D98qcyjStk3VBx1FpdMUrRlF8QCyFxK8HMM0cplkaqKzKLrDeBVOZmEzO46kjnuUntvmuXEn+9pLqWji2HYahWpF7pxpZiHEnKMhvcqFaMcqMZ+5SsutFUeTPdraYKsitgMjgsUxkk9R5aJNWuXK5jOAD5JxCyoEo9qd/K5xD4JBD1Ow+RY1ieKIfG39oHLDwghqTcfor6mlbJEvtILNq3VFtWYLoCJrKiNuG22P4AkoM4J3bGNMUAAAAASUVORK5CYII=","w":216,"h":192,"aw":54,"ah":48,"ax":108.0,"ay":96.0,"face":"right"},"gem_s":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAHCAYAAADEUlfTAAAAX0lEQVR42mNgYGBg4DM2+K+/csF//ZUL/vMZG/xngAGYxOqvN//XfTiCooBJsawArrCR35qBgYGBQbGsgIHP2OA/I5+xwX9kBQwMDAz3uyYwfDp7gZEBr53IdmOVwAUAfHgsQFtTJxQAAAAASUVORK5CYII=","w":14,"h":14,"aw":7,"ah":7,"ax":7.0,"ay":7.0,"face":"right"},"gem_m":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAAJCAYAAADgkQYQAAAAa0lEQVR42mNggAI+A5v/+vNP/teff/I/n4HNfwZ0AFNw8MP///Nf/MdUiKwApghdIZNifi+KqQniCLZifi8Dn4HNf0Y+A5v/6Aph4P7EYoZPF44wMn26cITx/sRinAqwOh6n75AV4lWADwAA7wdNCo355F4AAAAASUVORK5CYII=","w":18,"h":18,"aw":9,"ah":9,"ax":9.0,"ay":9.0,"face":"right"},"gem_l":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAn0lEQVR42pWQsQ2DMBBFnylTeIdI6d24oUuXUbIDAzBN5BHidBCJDShYgSBRH5WRcRxQfmXp3r+nMyTRpRXjnejSii6tsJcA9zKL8W4tHsK9zNLKKK2MeVMKx4UvUw6OC7EJQBnvNrrH9QbAhRNvPtxfz3U2VDUqNM91tfshQ1UzNZ0qpqZTHCTAACo+PGeKYYAiPHKmFN4YUtOvJX9nAW/wlkBYxWYvAAAAAElFTkSuQmCC","w":24,"h":24,"aw":12,"ah":12,"ax":12.0,"ay":12.0,"face":"right"},"gem_rare":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAYAAACNMs+9AAAAmklEQVR42nWQIQ6DQBBF3za9xXoSdA9A1ldXbBUO3WPQC+DwVRX1BF9dAhou0AtMDUO2ZPfLyZs/8z8Eyq2T2o9S+1Fy64SYFJrfIp+nSG7dH2wUKosGf8sA+M7wekwAtH3FsHTmuIdU50u2gqtj7cfNXmF7gvt12pbavsLoH2XRRH/X04dh6QwJKbSF0UChcwglK0p2uIdj8x/KgUxn+KB73wAAAABJRU5ErkJggg==","w":20,"h":20,"aw":10,"ah":10,"ax":10.0,"ay":10.0,"face":"right"},"p_bolt":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAFCAYAAAB4ka1VAAAAKklEQVR42mOQr1/xnwEPYMSm4EB1OJzNwsDAwLCgPByrbgVWIkxgIOQGAOupDdJEdZIHAAAAAElFTkSuQmCC","w":16,"h":10,"aw":8,"ah":5,"ax":8.0,"ay":5.0,"face":"right"},"p_bolt_v":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAFCAYAAAB4ka1VAAAAKklEQVR42mOost/wnwEPYMSmoG6tP5zNwsDAwFA20x+rbnZhIkxgIOQGAAoqDhOrKDRcAAAAAElFTkSuQmCC","w":16,"h":10,"aw":8,"ah":5,"ax":8.0,"ay":5.0,"face":"right"},"p_slug":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAFCAYAAAB1j90SAAAANElEQVR42mNgIBMwyma1/SdG4eNpVYwMDAwM/////8/AwMDAmP/y//9MIeJtUmeh0EayAQABIRP4nIDIMwAAAABJRU5ErkJggg==","w":28,"h":10,"aw":14,"ah":5,"ax":14.0,"ay":5.0,"face":"right"},"p_orb":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAHCAYAAADEUlfTAAAAUUlEQVR42mNkYGBg0M/f8J8BCVycGMDIwMDAwASTKKj0Zyio9GdAVswEk4ABZDYTsnEJ4gwogImBgYFhQvtGBgYGBoYFLxFsBgYGBkZ8DsILAA+cFxUcLr6VAAAAAElFTkSuQmCC","w":14,"h":14,"aw":7,"ah":7,"ax":7.0,"ay":7.0,"face":"right"},"p_torp":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA0AAAAGCAYAAAAYLBS/AAAAaElEQVR42mPQlhL4z0AAoKth/L8l7r9O2ia8mq7symTQcZvOcPXZB0YGBgYGxq4oA4I2lVZ5MjAwMDDouE1nYGBgYGBhYGBgCEtLIKDtJcLWp++JtwnmPG0pgf9E+YmBgQHuHwYGBgYAJRwlBqeVEoYAAAAASUVORK5CYII=","w":26,"h":12,"aw":13,"ah":6,"ax":13.0,"ay":6.0,"face":"right"},"p_ally_bolt":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAECAYAAABCxiV9AAAAJ0lEQVR42mPQ7yr4z4ADMKJLHi3tgbNZGBgYGHaWdmDo4mZgxq8TAMvEC8/5rrP4AAAAAElFTkSuQmCC","w":14,"h":8,"aw":7,"ah":4,"ax":7.0,"ay":4.0,"face":"right"},"p_ally_slug":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAECAYAAAC6Jt6KAAAAI0lEQVR42mNgIBEwyldF/T/QtJSgQgVmJA3EmPygdSkDWQAAX4IH+y2+LdsAAAAASUVORK5CYII=","w":24,"h":8,"aw":12,"ah":4,"ax":12.0,"ay":4.0,"face":"right"},"p_ally_torp":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAFCAYAAABxeg0vAAAAUklEQVR42mPk1VL5z0AE+HztDiMDAwMDi1KAG16FBWVZDAwMDAx5VgH/P1+7w8jCwMDAMKGmDKeGB7++oPAZ9auy8Drp3oZdKE5iJOQHmEIYAADkbRoBZ2q3pQAAAABJRU5ErkJggg==","w":24,"h":10,"aw":12,"ah":5,"ax":12.0,"ay":5.0,"face":"right"},"p_ally_orb":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAYAAAAGCAYAAADgzO9IAAAALklEQVR42mNgYGBgkM8K+i+fFfSfARnIZwX93//twf/93x6gSDIx4ANYjSIZAADs4xJHk4qCnwAAAABJRU5ErkJggg==","w":12,"h":12,"aw":6,"ah":6,"ax":6.0,"ay":6.0,"face":"right"},"p_mine":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAAJCAYAAADgkQYQAAAAl0lEQVR42oWQMQrCQBBF36bYZm1cKwsFYavUlsL03mDPYOelco4Fz2AVELSwSqzSpFkLmbAKwYGBz/BmPvMB8M5m7dOxzt7ZrHMA453NUQKPe0dZl9uLKIEmtR/osFsCIPUagHR9TmA/jKbSTQV+tXc2V1HCl815v5h0lECU8N8OwOhJBbU22xVNaumH0VC+Pacp85jL6Q3XGEGtEBloJAAAAABJRU5ErkJggg==","w":18,"h":18,"aw":9,"ah":9,"ax":9.0,"ay":9.0,"face":"right"},"fx_spark":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAHCAYAAADEUlfTAAAALklEQVR42mNgQAL7v/3/j8xnYmBgYMh/iSqIzseqkxFZwIGTgeHAdwbsgHp2AgCQliHdVCsWhwAAAABJRU5ErkJggg==","w":14,"h":14,"aw":7,"ah":7,"ax":7.0,"ay":7.0,"face":"right"},"fx_muzzle":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAALCAYAAACprHcmAAAAU0lEQVR42mNkQAL5L///R+ZPFGdkZMAH8l/+/4+uCQaYGCgB/6EAmxwjAwMDw/wXEMkEcVTJBS8hdKIExO20cwYLukDBK9wGkeQMJlyRgiusiQYAViAosdp0s2QAAAAASUVORK5CYII=","w":22,"h":22,"aw":11,"ah":11,"ax":11.0,"ay":11.0,"face":"right"},"fx_bubble":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAANklEQVR42m2MsQ0AIAzDHJ6A8+Ay3usXYaBlIksiy4oAdthk1pC0w54dlBugwQVlPVhGtX6fB+gUFxbpN2irAAAAAElFTkSuQmCC","w":10,"h":10,"aw":5,"ah":5,"ax":5.0,"ay":5.0,"face":"right"},"fx_shield":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABCklEQVR42u1Xyw2DMAzFqNOwRNgARiinHsMo5dgTHSFsUJZgHfdQGaUpH0MSC6n4hpr0PdnvxXaS/HvAlsNKG7S/X/ciyevu51zflBCMACIigVxvBetPn49uJAgA4JUipQ22A2I7IHLv2OfdrG0CJvC95HeToAs+4LtJhATnkEhdwdGFKvMUjxVVBkAkCGNRcLE83w6IbhZS6Yenb0qY1EOM2nOykLo/hqw9J8RLcBKYFeKiPwOL0MYbM5DXXXQH2I6jLnmKUJTA1Dtz+R6jPr1A8jESL4HSBmdnRrsdx+oBq3aXHkiON5IdYiiVHMtZdqPlhLuYVBmA0gY5i4nXarbW8UR8LdVFo8UbVrf6BrR0mK8AAAAASUVORK5CYII=","w":128,"h":128,"aw":32,"ah":32,"ax":64.0,"ay":64.0,"face":"right"},"boom0":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAJElEQVR42mNgGAWDHJz49v//iW///5OtGQbwGcI0eL0wCugIALJ/HmPFpBlyAAAAAElFTkSuQmCC","w":64,"h":64,"aw":16,"ah":16,"ax":32.0,"ay":32.0,"face":"right"},"boom1":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAPUlEQVR42mNgGAUUA0Zsgv+3xP3HqthnEYZ6FpxGOxWh8vf1YVXGRKztuOSYKA0DJmL8SV4Y4PDzKKABAADSvA9cDLZJ/AAAAABJRU5ErkJggg==","w":64,"h":64,"aw":16,"ah":16,"ax":32.0,"ay":32.0,"face":"right"},"boom2":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAb0lEQVR42mNgoBf432XzH5s4E7EKcQFGUmxjLDvCSJELkOVgbEacmr1sUXVvO4zVNSxYbUXXDBNDMwTuBWx+IxYwURq9FBtAViAylh1hJBwLuGxECy8mZM2MZUcY8QUoyYGN7iKSkjkuxUQbQqxCAOvfP4A32aodAAAAAElFTkSuQmCC","w":64,"h":64,"aw":16,"ah":16,"ax":32.0,"ay":32.0,"face":"right"},"boom3":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAc0lEQVR42mNgQAMnnaX+M+AA2OQYiVXIwMDAYL73GSNeA/DZjssgJlI1o6tlxKXZzF0JQ+OpnfcwXMKIrhmbRnyGMDFQCJhIsR2bGuq6AN1/RIUBtsRBCqBONJrvfcZISkJCTo0UJ2WSMhOuDEV01sUmBgCN/T/zPonGuwAAAABJRU5ErkJggg==","w":64,"h":64,"aw":16,"ah":16,"ax":32.0,"ay":32.0,"face":"right"},"boom4":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAaUlEQVR42mNkQAJdXV3/kfllZWWM2OQWTmhjuPrsAyMDPs3aUgIofGTxrq6u/yjq0TUTC7q6uv6TrRkGmPA5d/CDoetyKvuF0oBgii+ooshyJkpsh2coivICMqerq+s/vlyIrpaBgYEBAMRuOk34SME6AAAAAElFTkSuQmCC","w":64,"h":64,"aw":16,"ah":16,"ax":32.0,"ay":32.0,"face":"right"},"pk_repair":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA0AAAANCAYAAABy6+R8AAAAZklEQVR42mNgIAMwogvwaqn8R+Z/vnYHQw0LugYhBz10Nf+xaYRr4NVS+a8/q+j//T//4RgmjmETDhsYGBgYGJDEUW3EZgM6RraNiZzQg2v6cOEB6bpJCQgm9PjAZiN6kJMVufQDAFNiZFLxTBsCAAAAAElFTkSuQmCC","w":26,"h":26,"aw":13,"ah":13,"ax":13.0,"ay":13.0,"face":"right"},"pk_shield":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA0AAAANCAYAAABy6+R8AAAArklEQVR42p2SsQ2DMBBFn5EH8ACWUqa1lAUyAQOkSiYLFQMwAQsguU2JxABs4DRgLuaIovzqdP7f3/fPBgHnQwI4XW4AjEMLwDxFI3lWI4drTYEkxcb5kFayJoh9l+txaJmnaKx2+/1xznVDncULN1UHz9lBcqw8kA5lr3m+cq/iD+QgDmdaHGLfbUEsMaZvs0kBgJGLLR01wUcQmqMm2KUnhXKZP6XjfEjr19LwBp35XahNbG+MAAAAAElFTkSuQmCC","w":26,"h":26,"aw":13,"ah":13,"ax":13.0,"ay":13.0,"face":"right"},"pk_bomb":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA0AAAANCAYAAABy6+R8AAAAuklEQVR42p2SvQ6CMBRGTxvCAAMJbkyMxlfwHVwY9Kl09wl04BWcdHdkZJFNIgMdWOpiCRTw70xt7ndu0tsLXxL6rtbqqkPf1c5YsXsv60a0l9MWAMcOzwOv1yQDDXA/bpitD5R1I4QRTHi3XABwvj0ASPOCy37VCgA9yQiGrphVqpWkEZI4mhxCEkfMA699ghzrbJ9tBtN7FzZI/kCWdSOySpHmxWRoMAi7OCbYiI+fW6nBZoif1ujFE9jrWjgnJ/6ZAAAAAElFTkSuQmCC","w":26,"h":26,"aw":13,"ah":13,"ax":13.0,"ay":13.0,"face":"right"},"drone_ally":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAJCAYAAADkZNYtAAAAmElEQVR42p2QIQ7DMAxFXwJLyroblBSWDPcCPcVISaQeZNJIycDOsAsMjwyO9AYNizSFZsiRUw3tIfvb8rdNVTepqpsEIPHtk7KmdeO2lACu7YF+GNG8HncATusGgJWCNE6zY5pdoQlG7PphzE3Ccr7k6QA2Bm/Y8Wy7Io/Bmxi8sftJAMf1neNiDX3xrwO1c7GCfpfY8y9fhxA6YL5BWIMAAAAASUVORK5CYII=","w":22,"h":18,"aw":11,"ah":9,"ax":11.0,"ay":9.0,"face":"right"},"turret_base":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAKCAYAAABi8KSDAAAAnklEQVR42mNkQAJc/GL/kfnfPr5iROYzIitKrmhFlmOY21GNoomRi1/sv7GTP4OBmRkDAwMDg5WNJQMDAwPDsSPHGRgYGBgunDrFcHbfRoZvH18xMmFTeEJNG842MDNjMHbyZ+DiF/vPxIAFWNy6ik2YgQlmFbLV6M6AARYY48KpUwwGZmYoGpAVongQH4B5ECXo0DWd3bcRNehIiRQAPENDfDEhOkAAAAAASUVORK5CYII=","w":22,"h":20,"aw":11,"ah":10,"ax":11.0,"ay":10.0,"face":"right"},"turret_barrel":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAYAAAAPCAYAAADHw76AAAAAQUlEQVR42mNgYGBg4OIX+///////3lm1/7n4xf4zMDAwMDFAwam7LxmQARMDDjDsJRi5+MX+O0anowjuXzqTDKMAlpoPY67aOiIAAAAASUVORK5CYII=","w":12,"h":30,"aw":6,"ah":15,"ax":6.0,"ay":15.0,"face":"right"},"turret_barrel_v":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAYAAAAPCAYAAADHw76AAAAAQElEQVR42mNgYGBg4OIX+///////XfEb/nPxi/1nYGBgYGKAgpsbGVAAEwMOMOwlGLn4xf43BMxCEWzYkEaGUQDTRg7E47Ot4AAAAABJRU5ErkJggg==","w":12,"h":30,"aw":6,"ah":15,"ax":6.0,"ay":15.0,"face":"right"},"bg_rock0":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEsAAAA7CAYAAAAzbHcrAAADKElEQVR42u2aTWvbMBjHHxmTN1BJ5yU1FHrZZewwWL5CYNd8zJ37Abp7L13pqaNsh8LAbUlrLMg2GLSHzZ5fIsl6l0F/CMGK7Ug//Z/Hj5QABAUFBQ1HyPYX4lfpc/2YPGYowKJAWq03jfaLs9POub4CRK4gseQrQOQTJFGAtiEi3yH55EI0VEg05UsC3z99NgIQDQVSviQwv8daHCgLDrmElC8JAIASBFlwMsCQDUg0V7iCJQsstuEkGgwRSKphaCXB+5S4RWHxrhF1F/IdkmnAIsAiGiicpICTFG6vr6i5RuegTEh32EY0UDY7oXI/VdCr9aazuO8NizxmiGyz6vj3r59eh5rNpB/1OWlfKPad1R3Jq1f7uGwTdcfN5XnjXdV9fd0Vm5rVCk6RN9tbxwAAIwKwg//tMzzv3Kdsu7k8h8XHdwD39lcCMWMlX+UukVCkQRJp6/N53ak8jQgA4L/njghA/qYLbLXewMXZ6TPrycgsHeqJfjyZwsnb91KQdOvp4Q4OF0dC18wO5lXf4g8J1V2sUiJW7bhNSLKg2v3782ULcIx752Zuguc9FaskXeTWQAEAHC6O4OnhDnRNchsUTlJqshdy1u31Fbw+PrHqJFMq+z/D8woULzfHKnZ2IdkwpI3lx7evMJ5MG6D+5epOsmfWWUMrUMVDsaCOa184RrJf4Er6clYhPPmRyoy4BKbDUdztqZa7uLBooegamInQ64x9mzVqLilnDRWYCihpWEMEpgqqd+nQXivWgY0n06ojM3zgJSBdT/NItUP1Dvjgsh0pqpcoqHpuNrI2rHekdJlNh7EmSMRJZJsBTlJqCArBooUiLSxNAeO5VybUeI7S6izTeUyXe1jJ3PhOKQ9YOVBRYCbh0J56ZeRIbf5Rq9oev/7UVUJjATMRWrLlAUtSfwzRAcyWe3SBkoalAswFHB2glGCpAnOx3aMCShmWDDBXUgWlBVYJrNzS8A1Qq04E57B8cpluQMZguQDWrr5N/tXbyI1NArMJxwos3XnMZGh5AUvFZS7d4xRWH2C+wnECax8wX0LLS1j1PDYkQEFBQUFBQUF1vQDdlIqX4XcKyAAAAABJRU5ErkJggg==","w":150,"h":118,"aw":75,"ah":59,"ax":75.0,"ay":59.0,"face":"right"},"bg_rock1":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADsAAAAuCAYAAACWPmGbAAACWElEQVR42u2ay2rCQBSGz4jgBSLa1ioUXBQKXZXipvv6AK77mD6AD9CNFFeW0k1AiLVqSMDLKl00SeN0krknUfKDoDiTzDf/OScnJACF1Mm46HrGRdfLw1qQTkgAgP5gCAAAk/Eo/M9dW+gsYHFIkrICR2lCZg2OVEHevjxD88uQOlYArgsayQCKOJml2yiNUMVlX7thFES/6wZHaULSwHU7jrKCVBHqvMCIB5LkAo8zPGN1ACNix3PZBQCASrUGvfsHbYtNG7gUB0qSCOjWtWHr2lI5rUpHsO7aQu7KCn8f9jvhA3+8vf6COv7HtYXAaRvcHwyBtfcu0QaYsynVuaiDUaCt8wcWQjt24gbpVFlmcuAcDsYyL1DdaEpD9AdDmIxHHi13/8H6E8LcPex3YM6mR4VKBjRu/PzzHe4en/LnbBRUVkeh7juuwm2upgKvzJVqDa5uesxObpYLaLU7XIsJ5tQbTaEwp12GyrLhpxo06TyyjsfCknK3bjRSbxpI4CRoczYFf62xharEl6sO07hWuwOb5YILimVO9Jot3VSoAhYJ4wCY1W0cmKUBSoSN66hYHdYd3rwOczvLAiziqop8dldWYjWmwuLu5s5hDneF28XDfgeVai0EzqJSB+5+z011YUxyFy8KeXBZec6SgLMOa9Zb0bLKEwZhLRPSohtGK05csHhHxZLHeROXszzAukMylVs8VuCzKVBx1flsq/EpAit7ipcU1rrFUomVXHoiJ/GyBE6lqTilsNbymoGMwyIbxvr4Q8sTbpm3Y7J6uaRQoUKFCqWlH0F+yUV3W1NiAAAAAElFTkSuQmCC","w":118,"h":92,"aw":59,"ah":46,"ax":59.0,"ay":46.0,"face":"right"},"bg_rock2":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAmCAYAAACCjRgBAAAB7ElEQVR42u1Yy4rCMBS9GcqoAx18WxAG5hf8BT/Ab/UD/AUXrpyFm4LQeegUAz4Wg7NwEtqY5p3qQC8IaSXpPeeec5MWoIoqrAK5XjBsR2cyxtsE/SsAYTs6j8YTej2fTXP/+wCEXLKeTZ4XWUCuwCCXrKd9DM2PUGmeq+ogl6zrACgCpAsEudC6y5jPplogHu4h+bSP6Xg0nuQ6mSwC10a9y31Ah/U9Tun4KWzm7pFrl1IKXCe/36XX93f6AJxISDV5wjCb/NU1Ux2brmVs4iLWeczzKkF/OIXH1c9lPr6eq2rmwDTpIpaV1+DMM5FYoCufIp1bV5Ljk+7wFQDgLDKztoTWqzdvLZFICwAgXi7gdDzYeSBeLvLM4xRavQF8f757BZFTQicSekHqgXi5gO7wxYtsRM9UYV9aAbLI1zqGPd6Vkjz7HLxJhBtaUGTgsBNRELV6gy5+Oh6g1Rt4BaHKvrKJT8cDXbRWb3jzACFIlX3tLqTDzM0Pc1kZsUEkdenbzzdjX9iF/iZzQbC+MAHhqilIEYoqka0GD4ROkibsa70PkE1FJilbP+kkr3yYyywolVTZptd+qZdJyiZ02Tc6zOFtgvAm+V/vxCa+KIN9KwC2kmKrWPqXORUQIqndzbdRVlI+kqyiCo/xC2mZUDF4+FLFAAAAAElFTkSuQmCC","w":96,"h":76,"aw":48,"ah":38,"ax":48.0,"ay":38.0,"face":"right"},"bg_rock3":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACcAAAAgCAYAAACRpmGNAAABu0lEQVR42u3YPW/CMBAG4IuVga8EJKtiKLAgZS5LV2Z+MTMrC0hdKkaqThVSPoAwkU6mJnHiO9tV1aq3gCLiPLy5GBuAv1idkBedkBffeQ3PFDabLwAAYLNa3o6f04P3ozgZVi4BdYX0XMFUSFuo5xrmMk2PAjtOrtDbM6MUTNL0bBMzAW9WSxSQubqVx8kVjZvNF4CZhpgtrLdnsNuuyelhgMxl81NLB2SmsDyLIc9iI5TcAk1AVvdU6mDnNIFzmkCexTCeRmioamw+HCmBfl0f6WBf00JS+Uw7GECexdAOBtqx968vAADQ7XMAgEJ+ilFdvNuulbByyWmKV9WXK8Mul/wGlBP0MbDo6VkLKyPLqYo0xbGP97c7mKp8zMRKgdVB5fd1sFNyAO1tlWHjaWQMUyFPWYqC3f18dUJe8OHo7oSHx7ET2A1AgFVw3T6HVqtdGbQbhE5QFJiy5+STBVQenAKVz6PCtE+rGExOU1ywCalDYWCoqYSSJgaFhVXWc6LvMKXqTR2KAlMuNuUZmgptQlFh2pWwgGKRTSiTfQR6D0FN0wZltW/VIW1RVjv+ujRdoX7d/yb/RalPU9VjoRoYpMEAAAAASUVORK5CYII=","w":78,"h":64,"aw":39,"ah":32,"ax":39.0,"ay":32.0,"face":"right"},"bg_rock4":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB0AAAAXCAYAAAD3CERpAAABK0lEQVR42uWWvwrCMBDGL9LBP9gKQbr4Ej6Bs0/s7BM4uIjgYnEQCdgU2251MXjGuyapuOi3JST36313SQPwLxKhG4axbPC41Ep8DWpg88XyZX6zXgXDRVeYrRC4cAFdsC5wEZphVVxfxoPxhIVzYBGSYVVcITvsQU5TtDZh4Ry45+pODCx1/jZf6pycNy5R8Xo2cJRIkOmMBcppCupyJj/Ktp5T5FpAZYjtxRlTdX4k0GCbI+KgNwCSDOYjs96A67oCZ02Njrutt10UuG1vRNW0a5ZYl1MGAJl/TW+5Amwx1mgck/O3QgMXyz42UWgGXHBbVC1bG8lYTG3s9wfBEKe9zw4GwPXtEjzonJZaCe5m8i5DrtiL3/mXeWukRLZCfH7uH78cPnlB/L7u1BmyA5NH8msAAAAASUVORK5CYII=","w":58,"h":46,"aw":29,"ah":23,"ax":29.0,"ay":23.0,"face":"right"},"bg_rock5":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABEAAAAOCAYAAADJ7fe0AAAA3UlEQVR42s2SvQ7CIBSFD4bhto04MLjUycTdJ3D2iZ1dXXR2dmkaEtumLRsuBZHSJiYOnoQQfu7HAQ7wL2LhRCqkmSvoasVmIamQZn84zp56PZ9GMPYNIIRZ0MIC5DoHAPTNEwBwv13c2DY7F71OKqTJVhJECbKlgCoLbLa7wXblNquyAFHyHhcPdLVi3LufIcrRNvWo2Ioogda9660W/ia7QJQ4mFXb1G5d6x5tpdyb8ODrDCCd5RAEAG2lRr/DIxkwgHSOfJf+6b74RJiGwMkPBzFANLFT6Z0C/EwvRFl+X89atmgAAAAASUVORK5CYII=","w":34,"h":28,"aw":17,"ah":14,"ax":17.0,"ay":14.0,"face":"right"},"bg_rock_g0":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAAAwCAYAAABNPhkJAAAChElEQVR42u2azWrCQBSF74gLRUvTuC2CG3e+hkvxGfpMfZDisuuuuhJEhFIoSLamioZkZzdJGMfM/52JlVwImohOvpxzbsYkAE01dVdFfAzSDYNz8T6N9+RugQvQyWxablst3qFOeOILtKrqgCcubCsDrROe+FJTtUbzMSxeXp3Bt28FlC4m86gNj/gGHc3H8PP2ZfRdDNsTXVgXivqEJyawo/kYAOBKKRv1bNxRwKuAt0wHrxqYB5sdjuUigpFt5/3+ZDaFyWx6caawAmatrKpiAZnmS7Ta1B6FlosfZUFFahevvIOoExEVlduYkGUTEViX/ixabWAwfAYAgM7jw20oLOvMrJoi2MHwGXbb6Gpd9B3satsqqrOzu21UKsquZ4ejF5VbmPmUFaswa3VZJ1fp6lYKs3bODCBFCovy7UptLYV9ZU1FbdE5WdSppcDRcn3VhU1LZOkqaBqcXej6/vi0t3Q3DM7dMEBVV2ZpXVeZ2F7apbNTAtFyDb3wCd26uvAY8VLOcBL/1goosj0buW4YcHPcUrFzdkrQoF02OrrnWCv8H6BVGqvWTCs7JdDp9y6gXWTbNCrp4VgKo6VwGu9JGu+FStPZvhXVVfaDq3B+9eAiy1XQnX7vYjDfiusebOklEbaBcc+JObgPq/MgCyHSeM+93IP3fzgfjFUcC14GiTbxEFlbBdzW7lWgupDaCutCy3Iug8eG1MqwSZ5Vc06DY1lWlF/tDJsoraM6tpooTauApuetGE3OJaSxpXk2twFHnU9L7IwCXDc4PSNUudWCfuPZB7gupFNgFhwL3gbSCzCW6gUo1pMAXp+iUVUdS83agUWqu4S8qcpnb2doqqmmTOoPW0AFmymvFGIAAAAASUVORK5CYII=","w":120,"h":96,"aw":60,"ah":48,"ax":60.0,"ay":48.0,"face":"right"},"bg_rock_g1":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACoAAAAiCAYAAAApkEs2AAABzElEQVR42u2YTWqEMBSAn4MLRUutN5jN7OYaLmUO0jMVeoPSZe9QEIoUuhkoLoujqJid3ZigNiYvP5bC9MFAZDR++d6LJgL8x5WGY9qBH0cDbfdl5fxJUD+OhmOasOO355fZ/zbBHVuQNPanA5yfPqyDO7qp5kHKwgTcUYVMH+6ZMdOg4BjgnWmqTeKYJnBMk9mE1DYqSzWpG9b2bm+M7IrMuliL00kyq7MJ6DJMwNFGMakmdSME9SegGGiR1Z0O5P50kEJS2/RHJOfKwuVB+nEkvOj98VUKKSoRnt0iy2G878Cz6qqODGMSA0uBSd3A1/lT3ehWkGvAtE3ajmaUa3X1OVpk+SaQS+CuvDBI7Qd+keVAxolgGxIAoCsvP+HLClA1Op40AAB4YcDqJ4jvNoHE2JQanXbCG70uoCok6l1P2o51aAo7vV4FUmnWk7YDLwzYzVRKAQu4Vp9KqyedUpimWQTZl5WeUTqheG8oejOZXRWLRjXal5Uj6mTN7nKy6KZaez0qev97YSAcCAbSj6NBBI3eisgWKxQWA6iz0VPeM8lWVioWf2UXqgKsa9Havl4GawPQ2peSNbsmad7k29PSrk2Lm8QIO8C1xzeLLWoZDrzYBgAAAABJRU5ErkJggg==","w":84,"h":68,"aw":42,"ah":34,"ax":42.0,"ay":34.0,"face":"right"},"bg_rock_g2":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAWCAYAAADTlvzyAAABU0lEQVR42uWVsW6DMBCGfxADiCAC6dRGSH2AvEbGPGzHPkWlqOqO6BiD5SCzJUMwMgZj43TrSQgQnL/773xn4AmL8u1trY/vCory7e1wOg7Ptr6ei6LD6Tj5dv74BCeNcb3gWZD6nwnq/QVojdJgCWYCdZQhTJPh7lxDHayjbPTOKUOUJuCUISterVR6a2CcMlzKCrtiPw0yTUYqddBgCSYr4oo61cR3U2p9GZYVbxNF4hK2K/a4lNUiVGy0uf70pEZ+RLiJ8fJeGBVpN1uvMEwTVF/fqMvfUWp9AOCk8ThpBqfq/OM87tSMaGvYRzGkoCU1ACDOMydwRxm6a2vfh921RbiJncAtqQc/q7YQ9RQ1nTM5AN3iav2sZqlIiwrWQWQfq9Gm1lKoVReRA1gCrD6eRC/JaTbu1H7Hz00a6/NQbWI5ALmldCCnA1gXgM3B+3/sDhYww5Yd1y6/AAAAAElFTkSuQmCC","w":56,"h":44,"aw":28,"ah":22,"ax":28.0,"ay":22.0,"face":"right"},"bg_rock_g3":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAMCAYAAABSgIzaAAAAtklEQVR42p2SsQrCMBCG/0qHSjuYOkbyBr6Gow/bsbOTkxDERRCko5SGpiRbnHqkaSPYm8Ll++/+ywVYGUnsYlvu3Hg2bZf8FPrw8XyivKzqWYHEF/nwUsiqJvFmFDHB0dzuBFnV43m5wqqeckxwcpUSqAdkRU6gUT324oBGPgAAWZFPuqeedwcAn9cbAJCXbGbV6iH+OEzwxfmsHmDabjpjCPiVw04Tq8G+XAiZtouv498PsDq+nkhVDt3BZ+oAAAAASUVORK5CYII=","w":28,"h":24,"aw":14,"ah":12,"ax":14.0,"ay":12.0,"face":"right"},"bg_kelp0":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABEAAAAuCAYAAADOQfKCAAABPElEQVR42s1WOxKCUAxcMlyBxs4OWm2onfEEXsYjcBlO4Aw1jbba2dl4CGzEyYvhfSI6phJfDJus2X1ZUVfDYrtCuV6ia1rc+3MGAFPf8xhzCEqkFCjXS71IauTPtwwAsNnv0DXtEPpRUVdOTj7C4iGftTYAvNp1kDA0k4XGfH5O7CAqtKHPMljiMG+HEy7HKzb7HfhnOcjJItZWnCIaSwAcNFPDfmuHR+jZ1I5pJnLYwSIxS2dmJ4Z68jGjnWl5DhKtFcmaxpCJHdkSfTLQl55YkEgho1QVU5H4WtFU7N6fM8lYHgNb0irV0Lw7HDVZ9OO3W5zy/yGpXqFd0pgjbRc0lfPlzGLoJi+ehR2JlFK01IskRr18/kSx6iVDNfT/8eKvOWBsS95bQexdLngrkMM2GXrSTP7L0K0u+ABre2mOfgFnowAAAABJRU5ErkJggg==","w":34,"h":92,"aw":17,"ah":46,"ax":17.0,"ay":46.0,"face":"right"},"bg_kelp1":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABEAAAA8CAYAAACAX1ESAAABg0lEQVR42s1WMY4CMQyctfIFmuuuO9q7hhrpXsBneAKf4QVI1DTQQkdHwyP2mjOKvI7thCDhLkti7LE94wEAZov5+PH7DQD4+vnEfrPF/XAe5PfL8Tq5AwAJAB8eD9j4O5/5MQAs1yvsN9vxfjgPlEci/yFzZBqhwW67Ey7HK5brFWaL+djkZBKJlUrYiQRTWl4haZxS0kqmmXLn4Ty14pCXvw+wETy8dMlyEI0keRUpRZHfoRJot93JBZbvkGzhbsBGAM3vdClxypuGOcJ7JNNO2mxY86RVLkn2+o+m6EhjQYqylwV639nh5uGeqemfqkhK/UMeg+XRlMAma16881OSUeVEgu06eUY6KELIXunJ0xb5m3aPHG2ZVE2rUB9B76HFTQooiYxqWUyNxEolssu56UR3uebZyaN+raB3meKa/iHJXt4sqVuBNgvVW0EPQW/S4i7VkZFSDZeakUTYy9InirKXtWG/oRa/TAGjKZlbQXSXc7cCCXaToFdh8l6C3qqCfy/sy2T8O7s/AAAAAElFTkSuQmCC","w":34,"h":120,"aw":17,"ah":60,"ax":17.0,"ay":60.0,"face":"right"},"bg_kelp2":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABEAAAAlCAYAAACkhgJBAAABEklEQVR42s1WOw6DMAx1LK7A0q1bWduFGakn6GU4ApfhBJWYWdqVbt26cAi6NJVxjfMDqZ6CEpn3ie0YIJGXxbQ7H+Fw2kPXtEDXYz8Yvj/2gwEAQJ6Ax+P2hKq+LO7Pkoz9YF7X+2zT9f2TJCXUJBadpeRMsiRaMhIJDV3nZTF9k2jK8z3p3AyJRIW7JjkU5Q6nhCmC2shikHx+NAEAVPXFTcc6oCLRqFBnpEL0omNhc1spnaTaoajRpYePc9tWccj9Qd69XLUkOYdSLUhdTjuDsVTomYxf4a5pp1Xbo6/oGNJLVSQ+3UubT+jbvXhQ0TGkIa8irHMWbzYBfSmprwLXt/ergIsdNdCDNPmvgR47Bd91DCUjLgUQyAAAAABJRU5ErkJggg==","w":34,"h":74,"aw":17,"ah":37,"ax":17.0,"ay":37.0,"face":"right"},"bg_coral0":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAUCAYAAACJfM0wAAABCUlEQVR42mNgwAHMhRX+M+AB5sIK//9fePCfkDqSNJkLK/z/0LUCr6FM2ARPvn3AaOHswLCzvIOBJBcRci2M7tL3x3AZMa7FcLG5sML/E3sPMJgLK/w/+fYB49onF0lyDEFFMBfBMDIfmw+IjkSYATBDYEHyoWvF/y59///IwUVMsGAYjhzGyGxcrkcGjIQMD5bRZ0iLjmRgYGBgmLV0OQMDAwOc795ZwXDy7QOsZrDgMxiq6T/DUgjfQs2AQc9Uk2HW0uUMa59cxGkoWcGCHMZEJzd8IC06Eh4UxACiDZ61dDmDhZoB9Q0mFYwaTHuDWSipQbBkJvxZ2lxY4b8yjyhJLrz75TWK4QAijLI2wZnfpAAAAABJRU5ErkJggg==","w":44,"h":40,"aw":22,"ah":20,"ax":22.0,"ay":20.0,"face":"right"},"bg_vent":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAwCAYAAAAPfWqeAAABIklEQVR42u3Xv0rDUBTH8e+tF5UiWIgI0j+IBV0KxUUQhLqofQM3ofgeDj5HJ7c+Qju1U6CLCE4FSzG2gWAgokulUBddwk1yB3Hx/KZLTpJPOPckEJBIJJJ4lO2Jm1vFpen42+tU/Qr0A0T9K2O9cHpnBaospFdfcnSxl/oww+6Y8weVimmbVg27Y+v2JmE66YLSfo3C9g6896yQ2skZUeADGDGdtem3B9d20zLzUss6juxeNph0BgB8FD8J3T4Aa8dl5q6XuHYqVfShAyMzlIuP6qQzoNluAbAxXaV+0wBg7nqZ68V9SLPdMr4KKmuPwucnq845lSpR4PMyejROX+6vvgwCCSSQQAIJJJBAAgn0zyGdVowCn5X1vNWNvn/CEvMFPjRprfb5jCcAAAAASUVORK5CYII=","w":52,"h":96,"aw":26,"ah":48,"ax":26.0,"ay":48.0,"face":"right"},"bg_ruin0":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAC0AAAA8CAYAAADykDOkAAABaUlEQVR42mNgGAWjYBSMglEwCkbBKBgFo2AUjCjASC+LBCTl/yPzPzx/yDioHS0gKf9f28YFRezqkT1kO5xpIKNZQFL+P3oMEANY6OlIYytLDPbZY8cZrh7Z85+UUKero+/ffUAVc5iGYunBQovcTRdH48jd/6np8PcvnjC8f/GEuiGNr2ylhuMFJWQYhMQlMcTfvXzO8OzODfIdTa3cTbc0Tc3cTWswJEuPoV3kUTN30630oGbupnXpMZqmRx1Ni1beQLZVyCo9yGmrDNrSA19bhWZtj4HqidC1uzVQbZWRVXoM5PgI2W0PWqgntlQiu/SgtXp8pRLLYEyzhEqlQeloQqXSaINp0PdcaKWeGHWDrvQgRt1omh42jhaQlP9vGxw7tBz94flDxsNrFw+e0kNIXJLh3cvnVCsViC49YPU6oVyL3voSlJCBs5X1TYlST4z5xKhj9M2p+T/UMiLL3YunR0uPUUfjAABVozn/HvE8LwAAAABJRU5ErkJggg==","w":90,"h":120,"aw":45,"ah":60,"ax":45.0,"ay":60.0,"face":"right"},"bg_dome":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADcAAAAeCAYAAACIeIa4AAAB2UlEQVR42u2WsWrDMBCGpeA3yNSAwQTTqd4MhTxBM7lj+hx5jj5HM9ZTO3U0FEKXdGqNMRjcLnkGd8mFqyxLJ8sqHfSPtszp03/6z4x5eXl5eXl5ef03cdcF5mHcDb07NqXT+oFroChJVUs7l6CBC3eiJGWLZaz9Dta0VekElE8Btco2vXenDZMkHkSR7yZpXW7jEkAByGIZG0HJINuq/AVrA8pNwbBLRb7r3amxgLLv6sOeifVMAAPT9oOTjJJUGRbNxzsZLLy8kj6PkpS1Vcnqw56h+h3VRW7iFgbTufD6/Mgu7jIt2NdDzq5vbrVuY0CqizMKWJHvyGAyZdu1dfJBXdjLKtsoZ6gSTrxfJmCiC/n9k9F6HSAONBVgoHNMloq2yrZrLfCQxCsC91DWojMVGHzQVuU5oinDWacxYFAb9gKhompRrgKbh3Ena0Xhz8JZWupq1Yf9eZ+iIcpRMAQmDu2hwrDhobmnm4eUAzztr9MGinjPKOExdbsOtR81RcX2DCipRE1H2WkDPH4mc43ilAoQ5mAvLbFrY+aYSbuOaT8qILgH6RnYOGYCiX+K8c/xVONFtv/znXt76cfzd/1p9QzfSbwO3ynbGqIwB5eFiSv9ZY1jU/IfiO9r9pcrX54AAAAASUVORK5CYII=","w":110,"h":60,"aw":55,"ah":30,"ax":55.0,"ay":30.0,"face":"right"},"bg_jelly":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAARCAYAAADtyJ2fAAAA1ElEQVR42mNkQAKSAqr/GbCA5x9uM6KLsSBrUJTSYMAB/qMbwCIpoPofpsFAwZYhziEMRceiA6tQDIBpZsKmScNNHq4yziGMwUDBlgHmIpjrmGCakMGNXQ8x3IquhgmPs3CKMTAwMDBaafn+x2YiOrjw4DADAwMDw/1nNxief7jNyHT/2Q0UCWI0MTAwMDA9/3Cb8f6zGwwBDtEMFx4cZrjw4DCDgoIcCvv+sxsM95/dYCiMaoYHDguyyTDb0dnYABMDmWBUIzU0Pv9wm7F/WS08AQAA1M1bfEjWdoUAAAAASUVORK5CYII=","w":28,"h":34,"aw":14,"ah":17,"ax":14.0,"ay":17.0,"face":"right"},"bg_fish0":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAECAYAAACzzX7wAAAANUlEQVR42mNgwAFMvEL/MzAwMLAwMDAweGVV/W9tbWWorq6GK3j14DYDAwMDAxNMAFmSJAAAoNELHLPFOqwAAAAASUVORK5CYII=","w":16,"h":8,"aw":8,"ah":4,"ax":8.0,"ay":4.0,"face":"right"},"bg_fish1":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAECAYAAACzzX7wAAAANUlEQVR42mNgwAE07b3+MzAwMLAwMDAwWEVl/Z86dSpDdnY2XMH7pw8YGBgYGJhgAsiSJAEAfD4Kqv5dpikAAAAASUVORK5CYII=","w":16,"h":8,"aw":8,"ah":4,"ax":8.0,"ay":4.0,"face":"right"},"bg_fish2":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAECAYAAACzzX7wAAAANUlEQVR42mNgwAG8EnP+MzAwMLAwMDAwZHXN+p+amsowe/ZsuIIH1y8xMDAwMDDBBJAlSQIA61sMBCZg5jIAAAAASUVORK5CYII=","w":16,"h":8,"aw":8,"ah":4,"ax":8.0,"ay":4.0,"face":"right"},"ui_plate":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAAoCAYAAAA16j4lAAABKklEQVR42u2bPQ6CQBBGB7VRKIyhp7ATCwusKDyoJ/Agdh7CA1j602iwguBmll0FYjTvNSauzM7uKxC+bBAmafG4nsXGcBIJ4787PhD4axCMYEAwIBi+QxAmaTEahyIiEs0X1UCc5XLcbeV+u4g2XifOchEROR321onKenW0eubv6vO7ejDra9eb2OqZtbW1ld+bnz59ufrz2Ruf9QU8JvGYBNyDAcGAYEAwIBgQjGBAMCAYEAwIhja8pEkabdIYn3TFVb/NuJaOaddPl2u1dzNN67q/tvvrWlslmDSGNAm4BwOCAcGAYEAwIBjBgGBAMCAYeqQxbDBfdH9ydMI3DLBhOzbS1FMX878bNtj2ynUEpe+wgrCBsAG4BwOCAcHQx7/o2WpTsA3/yxPDhEMIUGpaJgAAAABJRU5ErkJggg==","w":240,"h":80,"aw":120,"ah":40,"ax":120.0,"ay":40.0,"face":"right"},"ui_btn":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAAAgCAYAAADkK90uAAAAm0lEQVR42u3Uuw3CQBBF0bG9RJYlLFGBRQFuiAqohwooCzJSAlLExwSEOMWa4NxwtNE70lbtME6hNJWIiO1ub4kEnY+HqNphnMp6Y40EPW/XqM2QKyBABASIgAARECACAkRABASIgAARECACAkRABASIgADRn0Ga92P2ofsy9x+QV72afei+zL1ERNwvJ39Fgpqu/4I0XW+NJH0A0QU79pdm/hsAAAAASUVORK5CYII=","w":200,"h":64,"aw":100,"ah":32,"ax":100.0,"ay":32.0,"face":"right"},"ui_reticle":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAUElEQVR42mNgGAjw/////8SqZaK25aMGYgcFrxgY8l8SHzE4Qf7L//+RDULnk2UgMWIYXv6PA+BKh/jUkuQ6YlxIdS+zkOvS0bw8hAwc/AAAdnxhQxhFqm8AAAAASUVORK5CYII=","w":40,"h":40,"aw":20,"ah":20,"ax":20.0,"ay":20.0,"face":"right"}};
-const ASSET_CREDITS = [["판타랏사 픽셀아트 — 오리지널 제작 · panthalassa/art/build.py 로 코드 생성", "https://github.com/guystyle/guystyle.github.io/tree/main/panthalassa/art"]];
-/* 모든 스프라이트는 1px 그리드에서 하드엣지로 그린 오리지널 픽셀아트입니다. */
+/* ==== sprite atlas: Foozle 'Void' CC0 packs (see README) — generated by assets/build_assets.py ==== */
+const SPRITE_META = {"ally_destroyer":{"src":"assets/ally_destroyer.png","w":42,"h":42,"aw":42,"ah":42,"face":"right"},"ally_lancer":{"src":"assets/ally_lancer.png","w":28,"h":54,"aw":28,"ah":54,"face":"right"},"ally_scout":{"src":"assets/ally_scout.png","w":22,"h":24,"aw":22,"ah":24,"face":"right"},"ally_tender":{"src":"assets/ally_tender.png","w":27,"h":32,"aw":27,"ah":32,"face":"right"},"bg_debris":{"src":"assets/bg_debris.png","w":19,"h":16,"aw":19,"ah":16,"face":"right"},"bg_dust0":{"src":"assets/bg_dust0.png","w":1440,"h":360,"aw":1440,"ah":360,"face":"right"},"bg_dust1":{"src":"assets/bg_dust1.png","w":1440,"h":360,"aw":1440,"ah":360,"face":"right"},"bg_flame0":{"src":"assets/bg_flame0.png","w":63,"h":34,"aw":63,"ah":34,"face":"right"},"bg_flame1":{"src":"assets/bg_flame1.png","w":63,"h":34,"aw":63,"ah":34,"face":"right"},"bg_flame2":{"src":"assets/bg_flame2.png","w":63,"h":34,"aw":63,"ah":34,"face":"right"},"bg_rock0":{"src":"assets/bg_rock0.png","w":38,"h":33,"aw":38,"ah":33,"face":"right"},"bg_rock1":{"src":"assets/bg_rock1.png","w":30,"h":26,"aw":30,"ah":26,"face":"right"},"bg_rock2":{"src":"assets/bg_rock2.png","w":38,"h":44,"aw":38,"ah":44,"face":"right"},"bg_rock3":{"src":"assets/bg_rock3.png","w":25,"h":22,"aw":25,"ah":22,"face":"right"},"bg_rock4":{"src":"assets/bg_rock4.png","w":43,"h":49,"aw":43,"ah":49,"face":"right"},"bg_rock5":{"src":"assets/bg_rock5.png","w":19,"h":20,"aw":19,"ah":20,"face":"right"},"bg_ruin0":{"src":"assets/bg_ruin0.png","w":76,"h":66,"aw":76,"ah":66,"face":"right"},"bg_ruin1":{"src":"assets/bg_ruin1.png","w":92,"h":79,"aw":92,"ah":79,"face":"right"},"bg_vent":{"src":"assets/bg_vent.png","w":38,"h":33,"aw":38,"ah":33,"face":"right"},"boom0":{"src":"assets/boom0.png","w":64,"h":56,"aw":64,"ah":56,"face":"right"},"boom1":{"src":"assets/boom1.png","w":64,"h":56,"aw":64,"ah":56,"face":"right"},"boom2":{"src":"assets/boom2.png","w":64,"h":56,"aw":64,"ah":56,"face":"right"},"boom3":{"src":"assets/boom3.png","w":64,"h":56,"aw":64,"ah":56,"face":"right"},"boom4":{"src":"assets/boom4.png","w":64,"h":56,"aw":64,"ah":56,"face":"right"},"boom5":{"src":"assets/boom5.png","w":64,"h":56,"aw":64,"ah":56,"face":"right"},"boom6":{"src":"assets/boom6.png","w":64,"h":56,"aw":64,"ah":56,"face":"right"},"boom7":{"src":"assets/boom7.png","w":64,"h":56,"aw":64,"ah":56,"face":"right"},"boom8":{"src":"assets/boom8.png","w":64,"h":56,"aw":64,"ah":56,"face":"right"},"boom_big0":{"src":"assets/boom_big0.png","w":72,"h":99,"aw":72,"ah":99,"face":"right"},"boom_big1":{"src":"assets/boom_big1.png","w":72,"h":99,"aw":72,"ah":99,"face":"right"},"boom_big2":{"src":"assets/boom_big2.png","w":72,"h":99,"aw":72,"ah":99,"face":"right"},"boom_big3":{"src":"assets/boom_big3.png","w":72,"h":99,"aw":72,"ah":99,"face":"right"},"boom_big4":{"src":"assets/boom_big4.png","w":72,"h":99,"aw":72,"ah":99,"face":"right"},"boom_big5":{"src":"assets/boom_big5.png","w":72,"h":99,"aw":72,"ah":99,"face":"right"},"boom_big6":{"src":"assets/boom_big6.png","w":72,"h":99,"aw":72,"ah":99,"face":"right"},"boom_big7":{"src":"assets/boom_big7.png","w":72,"h":99,"aw":72,"ah":99,"face":"right"},"boom_big8":{"src":"assets/boom_big8.png","w":72,"h":99,"aw":72,"ah":99,"face":"right"},"boom_big9":{"src":"assets/boom_big9.png","w":72,"h":99,"aw":72,"ah":99,"face":"right"},"boss_ancient":{"src":"assets/boss_ancient.png","w":97,"h":72,"aw":97,"ah":72,"face":"right"},"boss_golem":{"src":"assets/boss_golem.png","w":100,"h":72,"aw":100,"ah":72,"face":"right"},"boss_leviathan":{"src":"assets/boss_leviathan.png","w":88,"h":72,"aw":88,"ah":72,"face":"right"},"drone_ally":{"src":"assets/drone_ally.png","w":26,"h":30,"aw":26,"ah":30,"face":"right"},"e_bio_carrier":{"src":"assets/e_bio_carrier.png","w":34,"h":32,"aw":34,"ah":32,"face":"right"},"e_bio_drone":{"src":"assets/e_bio_drone.png","w":28,"h":32,"aw":28,"ah":32,"face":"right"},"e_bio_stinger":{"src":"assets/e_bio_stinger.png","w":27,"h":32,"aw":27,"ah":32,"face":"right"},"e_drone":{"src":"assets/e_drone.png","w":22,"h":22,"aw":22,"ah":22,"face":"right"},"e_drone_rust":{"src":"assets/e_drone_rust.png","w":27,"h":30,"aw":27,"ah":30,"face":"right"},"e_guardian":{"src":"assets/e_guardian.png","w":36,"h":46,"aw":36,"ah":46,"face":"right"},"e_gunship":{"src":"assets/e_gunship.png","w":39,"h":36,"aw":39,"ah":36,"face":"right"},"e_interceptor":{"src":"assets/e_interceptor.png","w":22,"h":56,"aw":22,"ah":56,"face":"right"},"e_raider":{"src":"assets/e_raider.png","w":24,"h":30,"aw":24,"ah":30,"face":"right"},"e_swarm":{"src":"assets/e_swarm.png","w":22,"h":24,"aw":22,"ah":24,"face":"right"},"engine_glow":{"src":"assets/engine_glow.png","w":22,"h":15,"aw":22,"ah":15,"face":"right"},"gem_l":{"src":"assets/gem_l.png","w":24,"h":23,"aw":24,"ah":23,"face":"right"},"gem_m":{"src":"assets/gem_m.png","w":24,"h":17,"aw":24,"ah":17,"face":"right"},"gem_rare":{"src":"assets/gem_rare.png","w":20,"h":22,"aw":20,"ah":22,"face":"right"},"gem_s":{"src":"assets/gem_s.png","w":24,"h":17,"aw":24,"ah":17,"face":"right"},"p_ally_bolt":{"src":"assets/p_ally_bolt.png","w":8,"h":7,"aw":8,"ah":7,"face":"right"},"p_ally_orb":{"src":"assets/p_ally_orb.png","w":8,"h":7,"aw":8,"ah":7,"face":"right"},"p_ally_slug":{"src":"assets/p_ally_slug.png","w":11,"h":15,"aw":11,"ah":15,"face":"right"},"p_ally_torp":{"src":"assets/p_ally_torp.png","w":18,"h":25,"aw":18,"ah":25,"face":"right"},"p_bolt":{"src":"assets/p_bolt.png","w":17,"h":10,"aw":17,"ah":10,"face":"right"},"p_enemy":{"src":"assets/p_enemy.png","w":12,"h":14,"aw":12,"ah":14,"face":"right"},"p_enemy_big":{"src":"assets/p_enemy_big.png","w":12,"h":29,"aw":12,"ah":29,"face":"right"},"p_enemy_sting":{"src":"assets/p_enemy_sting.png","w":10,"h":12,"aw":10,"ah":12,"face":"right"},"p_enemy_torp":{"src":"assets/p_enemy_torp.png","w":20,"h":27,"aw":20,"ah":27,"face":"right"},"p_mine":{"src":"assets/p_mine.png","w":31,"h":28,"aw":31,"ah":28,"face":"right"},"p_orb":{"src":"assets/p_orb.png","w":17,"h":10,"aw":17,"ah":10,"face":"right"},"p_slug":{"src":"assets/p_slug.png","w":18,"h":18,"aw":18,"ah":18,"face":"right"},"p_torp":{"src":"assets/p_torp.png","w":17,"h":5,"aw":17,"ah":5,"face":"right"},"pk_bomb":{"src":"assets/pk_bomb.png","w":31,"h":28,"aw":31,"ah":28,"face":"right"},"pk_repair":{"src":"assets/pk_repair.png","w":18,"h":21,"aw":18,"ah":21,"face":"right"},"pk_shield":{"src":"assets/pk_shield.png","w":24,"h":24,"aw":24,"ah":24,"face":"right"},"shield0":{"src":"assets/shield0.png","w":50,"h":50,"aw":50,"ah":50,"face":"right"},"shield1":{"src":"assets/shield1.png","w":50,"h":50,"aw":50,"ah":50,"face":"right"},"shield10":{"src":"assets/shield10.png","w":50,"h":50,"aw":50,"ah":50,"face":"right"},"shield11":{"src":"assets/shield11.png","w":50,"h":50,"aw":50,"ah":50,"face":"right"},"shield2":{"src":"assets/shield2.png","w":50,"h":50,"aw":50,"ah":50,"face":"right"},"shield3":{"src":"assets/shield3.png","w":50,"h":50,"aw":50,"ah":50,"face":"right"},"shield4":{"src":"assets/shield4.png","w":50,"h":50,"aw":50,"ah":50,"face":"right"},"shield5":{"src":"assets/shield5.png","w":50,"h":50,"aw":50,"ah":50,"face":"right"},"shield6":{"src":"assets/shield6.png","w":50,"h":50,"aw":50,"ah":50,"face":"right"},"shield7":{"src":"assets/shield7.png","w":50,"h":50,"aw":50,"ah":50,"face":"right"},"shield8":{"src":"assets/shield8.png","w":50,"h":50,"aw":50,"ah":50,"face":"right"},"shield9":{"src":"assets/shield9.png","w":50,"h":50,"aw":50,"ah":50,"face":"right"},"ship_prophet":{"src":"assets/ship_prophet.png","w":98,"h":68,"aw":98,"ah":68,"face":"right"},"ship_tonatiuh":{"src":"assets/ship_tonatiuh.png","w":85,"h":62,"aw":85,"ah":62,"face":"right"}};
+const ASSET_CREDITS = [
+  ['Foozle — Void: Main Ship (CC0)', 'https://foozlecc.itch.io/void-main-ship'],
+  ['Foozle — Void: Fleet Pack 1 Kla\'ed (CC0)', 'https://foozlecc.itch.io/void-fleet-pack-1'],
+  ['Foozle — Void: Fleet Pack 2 Nairan (CC0)', 'https://foozlecc.itch.io/void-fleet-pack-2'],
+  ['Foozle — Void: Fleet Pack 3 Nautolan (CC0)', 'https://foozlecc.itch.io/void-fleet-pack-3'],
+  ['Foozle — Void: Environment Pack (CC0)', 'https://foozlecc.itch.io/void-environment-pack'],
+  ['Foozle — Void: Pickups Pack (CC0)', 'https://foozlecc.itch.io/void-pickups-pack']
+];
+/* 모든 함선·투사체·폭발·소품은 Foozle 의 Void 시리즈(CC0) 한 화풍에서 잘라 씁니다. */
 
 
 /* ===== 01_core.js ===== */
@@ -1172,10 +1235,10 @@ const ICONS = {
   chip: '<rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/><path d="M9 9h6v6H9z"/>',
   skill: '<path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>'
 };
-const ICON_ART = {"rail":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAe0lEQVR42mNgQAISxhb/JYwt/jMQAySMLf7nv/z/P//lf7yamPAZgE0jCy7TwrcdZ2BgYGBY6WX5n4GBgeHF2ROMDAwMDCxIEigaYHx0jSy4nAQzEaYQppEFnx/QbIBoQHcKFj+g2MgCY6B7Hl0hPJQI+YFg5BEd08QCACqGPtbTcLTkAAAAAElFTkSuQmCC","plasma":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAq0lEQVR42pWRsQ2DMBBFnxFbOBNYGcCQgoJFqDNDSmagjpQ5KNJgylQoC9BnA1OgI46NEuVLlqyvf/fv7kMEo61/Pb032np2kIXCPUHM50IeDycAD/C4vcXCT/OoAFTYqWtc4nC+FogYQImliKsW7pe0CGCaR5UNfdq1atcXYugdRlufl3WRFMQOAGW9jvb3Dh9Xklm7xm3/+ErJvePg4hy24JIOP/iv6YZYAAXRUgRn4O1qAAAAAElFTkSuQmCC","torpedo":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAdklEQVR42mNkQAIWGqL/kfknbrxmZEADjMiKj/d4okhalmzH0MSEodh7IVzyeI8nhq1M6FYybI1H4R7ftxpFE6YGZGCUhCGEX8O5eURoQPIDAwMDg6VTKIrHSQ4lRvR4sNYUZTh6/TXOeMDpB2yKsQL0cKcYAADNFS8dab4XwwAAAABJRU5ErkJggg==","pulse":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAPElEQVR42mNggAIZU+3/DFgAVnEZU+3/dR+O/EeXxCVOniYZU+3/2CSxiiMLoCvGJj5snESRJqJjnBgAAKFQgIO6sk1NAAAAAElFTkSuQmCC","drone":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAjElEQVR42mNkQALKBhb/GbCAuxdOMMLYjMiKa1Ycx6aeoSXCEq6JEV1xS4QlimJk8bsXTjAyKBtY/J9/4///+Tf+/1c2sPivbGDx/9mX//+ffUHwkeWZkK1lYGBgOHzkOIMkNwODJDeEjW4rEwOJgAndrbY2lgzPvzIwPP8KYSPLkeVp8oKVlIijPQAAcDpYzaAnIy0AAAAASUVORK5CYII=","wave":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAZElEQVR42mNgwAK0pC3+a0lb/Mcmx4iukIGBgeHY3uMMDAwMDFbOlgwMDAwM156eYMRq6ocb//9/uPH/P8wGZD5WxehOQdYIF8cQwOEnuBpCitE1kW4DyX4gNZTIjwdiY5pkAABwkIRnENf64AAAAABJRU5ErkJggg==","mine":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAhklEQVR42mNggAILOd7/MPp/l81/ZD4DEmCCCR7P0ceQxCbOxMDAwHDi0WdGyykXGY7n6COrZzieo89gOeUiihgjskn4gOWUiwwnHn1mZERWXLLlPlbFPT6KcE0sMGthmmCSMAAzBKaGiYFEQLKTSPY0SpjDIgydxogHmA3oYY4tbhhITRoAYBtfUdp8aPQAAAAASUVORK5CYII=","tesla":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAZElEQVR42mNgQAMW+tL//1+p/G+hL/2fAQtgQld8fGkcAz7AhE2xZfQiuBi6BkZCJltGL2I4cfEpI4oGdNOQbUJWjOIkmAQhZzES42FkmxjRQwmbLejOwogDfPFAB8XImohRDABVBVJvz02S/AAAAABJRU5ErkJggg==","lance":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAWUlEQVR42mNgIAJIGFv8ZyAWSBhb/M9/+f8/TBMTIcXh246jiDHhsg6bYgYGBgYGZOvQnQHDKPLobsSrGJsmgoqJcgayp5E9uNLLkvRwRucTHUrUiXYGBgYAs/xtRXoa1MEAAAAASUVORK5CYII=","armor":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAlElEQVR42mNkgAJVbf3/DHjA7asXGRkYGBgYYYqbZizFp56hLiOa4fbVi4yMyIqXTO3GqjgmuxSuiQUmuGRqN1wCHSDLMaFLRthoY2XDAIaGFUeuYmWjAFVt/f/LD1/57x0R/3/54SsoGCYGC0UmdM8hexybvxiRbUEPLeTQQYkHbJrQwx9nBMH8g+xugkBVWx+nYgDht1xsV/gbQgAAAABJRU5ErkJggg==","reactor":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAb0lEQVR42mNkQAIyptr/GbCAJ6evMsLYjMiKk3bPxKaeYZ5rOlwTI7Liea7pWDXA5J6cvsrIgi6559RRhmUfrzBE8eswLPt4BcMQJgYSAe01YPjBxcwaEjJYFMuYav9nIdZkWJATHQ8YEUdsTJMMAB5xKxdOms68AAAAAElFTkSuQmCC","magnet":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAeElEQVR42mNkgAILCen/DDjAiRdPGWFsRpji46HxuNQzWK5eCNfECFNccmQvVsU9Ns4omliwSSKDkiN7UcSZsFlvuXohVsVYNRDyA1EasNoAsxo5tJDFYMGOsCE5BsV6mD9g4iT5AbuGuUuwq0ATZ0RPFsjJAJs4AL52O10aEGjZAAAAAElFTkSuQmCC","thruster":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAdUlEQVR42mNgwAIsNET/W2iI/mcgBlhoiP7/vyXu//8tcVg1MTGQCJjQTT/e4wnnH+/xZEC3BbsNRkkQTMgGkpyE7hxczsKwwbJkO1Y2igaY6dgUWJZsx+p5uICFhuj//88O/P//7MB/ZDHCkYekgegYxyYOAEKtOi+m8KP7AAAAAElFTkSuQmCC","capacitor":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAX0lEQVR42mNkQAPKBhb/kfl3L5xgROYzoiuuWXEcxYCWCEsMTXDF82/8/69sYIGCYWI4FT/78v///Bv/4TS6JiZ0m3Y+QaXRAYYGdxlUmqAGqttAciiRHA+MpMY0yQAAEpRaBZ6S+QYAAAAASUVORK5CYII=","crit":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAf0lEQVR42pWRzQ2AIAyFX1mDIbjiLCbswTomzIJXE1dwjnqqKbWY+C40fKU/PMAop8h8Vuazck6RLQ86ERNpFuSit+I+sows8LSsG/bjoqGDADl1rHPoq7LXKeCnyP5Cb+UZQ8cAsB8X/V56MCunyNY4zVxzPKdfxsl8s0U1uwHIv2JmvVxdNQAAAABJRU5ErkJggg==","regen":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAdklEQVR42mNkQAIyptr/k3bPRBZimOeazvDk9FVGBnQgY6r9v+7Dkf8yptooGCaGV3HdhyMYfLgmdAF0DehqmNBtwuZUZD4LjIHuWWziSbtnMjAxkAhYkIMPm6kw8aTdMxnmuaaj2oAtvImKA7zBSmrEMZKaNADVjoH3x4O3BgAAAABJRU5ErkJggg==","multishot":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAZElEQVR42mNggAIJY4v/hNgMyIL5L///lzC2+I+LDVPLJGFs8T9823G4ZlxsmCYmZEFkEL7tOMNKL0s4O3zbcQYJY4v/jMjWvTh7giCf6cXZE4wwU2CSMFuRnQtTNwj9wDD4AACWHWIZWNSYcQAAAABJRU5ErkJggg==","cooldown":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAg0lEQVR42qWRsQ0DIRAE5yx3QgOEfCdfjMPvw6k7MSGhE2q5T35fZyQs2V6JgGW42wPjUMrFAW6PJ1HbugDQWzUAEyxQgBT93qqRcvH7yz3lci7tVezNi4cCRi/6Fz5I1aN3ncFx+G1dfHqht2oRkHd2GoeexRLz9bPaTx83Rhjz8492Y55tCbVBpgMAAAAASUVORK5CYII=","edilium":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAkklEQVR42mNgQAMyptr/b/z/8P/G/w//ZUy1/zPgAzDFdR+O/K/7cASrJiZkxXtOHWVY9vEKXHLZxysMe04dZUDWxIRNcSO/NVzT259fUDQxYjMZBtw5FOBsYXYeBhcza4STiFH85PRVRqYnp68yuphZM0Tx6xBUjDOEjv54QlzQwjTBNBCMB2RNRClG1sRALQAADT5zyCevzTcAAAAASUVORK5CYII=","hull":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAh0lEQVR42mNkYGBgUNXW/89ABLh99SIjo6q2/v+mGUuJUc9QlxHNwALjLJnajVdxTHYpAwMDA0IDTNBeX43h4MVbcBrdMCZ0k2CKYDQ6wNBgr6+GQhPUQHUbUDy9ZGo3wxIYG0dosaAHG7Lp2JzFiB7TB4+fRnWipSlqTKObgJ5Mbl+9iKIGAB3hMuOCk1DyAAAAAElFTkSuQmCC","fleet":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAgklEQVR42mNkgAIZU+3/MPaT01cZGXAARpjipN0z4YLzXNNRFCEbwAJTHMWvw8DAwMCw7OMVBgYGBgY0A/7DNDEx4AEwQ5ABy5PTVxnnuab/Z0AyEQZgtmH4Ad3T6ADZDyihgc3z6CHGhK44il8Hq9sxNBALWJDdicvzWD1NaowTDQBxQzpsa60j5QAAAABJRU5ErkJggg==","chip":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAeElEQVR42mNgYGBg0JK2+H+g+v9/LWmL/7jYDFDAxEAiYITZMC3hOF6FWQssGa49PcHIiKx42p4STIUuPSiaWGCcaXtKUCSRAbIcC7pTDGIR7AuL0TQmHMfuaXSFyIApa4ElVsXYNKH4IculB6enkf1GcrAy0DymASCWUoe/B4wFAAAAAElFTkSuQmCC","skill":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAiUlEQVR42mNgQAMW+tL//3+78P//twv/LfSl/6PLszBgA/dWMuACTOimH18aB+cfXxrHgG4LCzZrsTkTxmb8/+3Cf0LOYGBgYGBQCsd0EjGAZA2M6H5A9jQDAwODZfQi1GA9cfEpIzbPIQNkNVhD5P+Vyv//r1SSEHHQEGFgWEScxyz0pf/jch4ApGc0O631GJsAAAAASUVORK5CYII="};
 function icon(id, cls = '') {
-  const src = ICON_ART[id] || ICON_ART.skill;
-  return `<img class="picon ${cls}" src="${src}" alt="" draggable="false">`;
+  const p = ICONS[id] || ICONS.skill;
+  return `<svg class="picon ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 }
 
 /* ---------------- factions ---------------- */
@@ -1185,6 +1248,7 @@ const FACTIONS = {
     hull: 132, speed: 182, regen: 0, shieldRegen: 1, color: '#6fe9ff', accent: '#ffb45e',
     skill: 'railover', skillName: '레일 오버드라이브', skillCd: 22,
     startWeapon: { id: 'railgun', slot: 'bow' },
+    startWeapon2: { id: 'plasma', slot: 'turret' },
     desc: '강철 장갑과 레일건. 정직한 화력과 두꺼운 선체로 정면에서 밀어붙인다.'
   },
   atlantis: {
@@ -1192,6 +1256,7 @@ const FACTIONS = {
     hull: 106, speed: 198, regen: .55, shieldRegen: 1.6, color: '#c07bff', accent: '#7ef0c4',
     skill: 'swarm', skillName: '프라펫 스웜', skillCd: 19,
     startWeapon: { id: 'plasma', slot: 'turret' },
+    startWeapon2: { id: 'torpedo', slot: 'bow' },
     desc: '생체 장갑과 플라즈마. 드론을 풀어 적을 갈아내고 스스로를 재생한다.'
   }
 };
@@ -1206,43 +1271,89 @@ const SLOTS = [
 
 /* ---------------- weapons ---------------- */
 const WEAPONS = {
-  railgun: { name: '레일건', icon: 'rail', color: '#6fe9ff', dmg: 32, cd: 1.5, range: 660, speed: 1500, pierce: 3,
-    kind: 'slug', desc: '관통하는 초전도 탄환. 긴 사거리와 높은 단발 피해.' },
-  plasma: { name: '플라즈마 포', icon: 'plasma', color: '#c07bff', dmg: 11, cd: .62, count: 2, spread: .12,
-    range: 470, speed: 640, pierce: 0, kind: 'bolt', desc: '빠른 2연장 플라즈마 볼트.' },
-  torpedo: { name: '어뢰 발사관', icon: 'torpedo', color: '#ffb45e', dmg: 40, cd: 2.3, range: 580, speed: 400,
-    pierce: 0, kind: 'torp', homing: 1.6, aoe: 82, desc: '적을 추적해 폭발하는 유도 어뢰.' },
-  pulse: { name: '펄스 레이저', icon: 'pulse', color: '#7ef0c4', dmg: 8, cd: .3, range: 440, speed: 800,
-    pierce: 0, kind: 'pulse', desc: '초고속 연사. 근접 적을 갈아낸다.' },
-  drone: { name: '드론 베이', icon: 'drone', color: '#9fd8ff', dmg: 9, cd: .8, range: 420, speed: 720,
-    pierce: 1, kind: 'drone', desc: '모함 주위를 도는 자율 드론을 사출한다.' },
-  shockwave: { name: '소닉 쇼크', icon: 'wave', color: '#6fe9ff', dmg: 24, cd: 3.0, range: 220, radius: 200,
-    kind: 'wave', knock: 260, desc: '음파가 사방으로 퍼지며 적을 밀어낸다.' },
-  mine: { name: '기뢰 살포기', icon: 'mine', color: '#ff8d6b', dmg: 46, cd: 2.0, range: 240, radius: 96,
-    kind: 'mine', desc: '선미에 기뢰를 뿌린다. 접근하는 적이 폭발한다.' },
-  tesla: { name: '테슬라 아크', icon: 'tesla', color: '#8fd4ff', dmg: 17, cd: 1.05, range: 340, chains: 3,
-    kind: 'tesla', desc: '번개가 적 3체를 연쇄로 태운다.' },
-  lance: { name: '에딜륨 랜스', icon: 'lance', color: '#ffd479', dmg: 62, cd: 3.4, range: 720, width: 16,
-    pierce: 99, kind: 'beam', desc: '충전 후 직선으로 꿰뚫는 에너지 빔.' }
+  railgun: { name: '레일건', icon: 'rail', color: '#7de9ff', dmg: 34, cd: 1.55, range: 680, speed: 1600, pierce: 3,
+    kind: 'slug', role: '단발 관통', desc: '초전도 탄환 한 발. 긴 사거리·높은 단발 피해·관통 3.' },
+  plasma: { name: '플라즈마 포', icon: 'plasma', color: '#c07bff', dmg: 10, cd: .55, count: 3, spread: .13,
+    range: 430, speed: 700, pierce: 0, kind: 'bolt', role: '연사 확산', desc: '짧은 사거리 대신 3연장 볼트를 빠르게 뿌린다.' },
+  torpedo: { name: '어뢰 발사관', icon: 'torpedo', color: '#ffb45e', dmg: 44, cd: 2.4, range: 600, speed: 420,
+    pierce: 0, kind: 'torp', homing: 1.7, aoe: 84, role: '유도 폭발', desc: '적을 추적하는 유도 어뢰. 명중하면 범위로 터진다.' },
+  drone: { name: '드론 베이', icon: 'drone', color: '#9fd8ff', dmg: 9, cd: .8, range: 430, speed: 740,
+    pierce: 1, kind: 'drone', role: '자율 드론', desc: '모함 주위를 도는 자율 드론을 사출한다. 사거리 밖까지 쏜다.' },
+  shockwave: { name: '소닉 쇼크', icon: 'wave', color: '#6fe9ff', dmg: 26, cd: 2.9, range: 230, radius: 210,
+    kind: 'wave', knock: 280, role: '근접 광역', desc: '음파가 사방으로 퍼지며 적을 밀어낸다. 접근 저지용.' },
+  mine: { name: '기뢰 살포기', icon: 'mine', color: '#ff8d6b', dmg: 52, cd: 2.2, range: 250, radius: 100,
+    kind: 'mine', role: '설치 폭발', desc: '지나온 자리에 기뢰를 뿌린다. 추격하는 적이 밟으면 터진다.' },
+  tesla: { name: '테슬라 아크', icon: 'tesla', color: '#8fd4ff', dmg: 18, cd: 1.1, range: 330, chains: 3,
+    kind: 'tesla', role: '연쇄 전격', desc: '번개가 가까운 적 3기를 연쇄로 태운다.' },
+  lance: { name: '에딜륨 랜스', icon: 'lance', color: '#ffd479', dmg: 64, cd: 3.4, range: 740, width: 16,
+    pierce: 99, kind: 'beam', role: '관통 빔', desc: '충전 후 직선으로 꿰뚫는 광선. 일직선의 적을 모두 태운다.' }
 };
 const WEAPON_IDS = Object.keys(WEAPONS);
+const WEAPON_COST = { railgun: 0, plasma: 26, torpedo: 34, drone: 30, shockwave: 22, mine: 24, tesla: 30, lance: 48 };
 
-/* ---------------- passives ---------------- */
-const PASSIVES = {
-  armor: { name: '장갑 판재', icon: 'armor', max: 5, desc: '최대 선체 +20, 즉시 20 수리', apply: G => {
-    G.player.maxHull += 20; G.player.hull = Math.min(G.player.maxHull, G.player.hull + 20); } },
-  reactor: { name: '리액터 코일', icon: 'reactor', max: 4, desc: '리액터 최대 출력 +1', apply: G => { G.powerMax += 1; } },
-  magnet: { name: '자기장 코어', icon: 'magnet', max: 5, desc: '회수 반경 +26% · 젬 경험치 +10%', apply: G => { G.mods.magnet += .26; G.mods.xp += .1; } },
-  thruster: { name: '추진기 개조', icon: 'thruster', max: 5, desc: '이동 속도 +8%', apply: G => { G.mods.speed += .08; } },
-  capacitor: { name: '실드 커패시터', icon: 'capacitor', max: 5, desc: '실드 최대치 +16 · 재생 +0.5/s', apply: G => { G.mods.shieldCap += 16; G.mods.shieldReg += .5; } },
-  crit: { name: '에딜륨 조준기', icon: 'crit', max: 5, desc: '치명타 +7% · 치명타 피해 +20%', apply: G => { G.mods.crit += .07; G.mods.critDmg += .2; } },
-  regen: { name: '생체 재생', icon: 'regen', max: 4, desc: '초당 선체 +0.9 회복', apply: G => { G.mods.regen += .9; } },
-  multishot: { name: '다중 사격', icon: 'multishot', max: 3, desc: '모든 무기 투사체 +1', apply: G => { G.mods.multi += 1; } },
-  cooldown: { name: '냉각 루프', icon: 'cooldown', max: 5, desc: '모든 무기 재사용 -8%', apply: G => { G.mods.cd -= .08; } },
-  scavenger: { name: '에딜륨 채굴기', icon: 'edilium', max: 4, desc: '에딜륨 획득 +25%', apply: G => { G.mods.edilium += .25; } },
-  repair: { name: '나노 수리', icon: 'hull', max: 99, desc: '선체 35% 수리', apply: G => {
-    G.player.hull = Math.min(G.player.maxHull, G.player.hull + G.player.maxHull * .35); } }
+/* ---------------- skill tree (Diablo II scale: 3 tabs, 6~7 nodes) ---------------- */
+/* 노드 효과는 모두 파생 계산입니다. 포인트 회수(리셋)해도 안전합니다. */
+const TREE = {
+  hull: {
+    name: '선체', en: 'HULL', color: '#6fe9ff', icon: 'armor',
+    nodes: [
+      { id: 'hullA', name: '장갑 판재', icon: 'armor', max: 4, col: 0, row: 0,
+        desc: l => `최대 선체 +${16 * l}` },
+      { id: 'hullB', name: '추진기 개조', icon: 'thruster', max: 2, col: 1, row: 0,
+        desc: l => `이동 속도 +${7 * l}%` },
+      { id: 'hullC', name: '실드 커패시터', icon: 'capacitor', max: 3, col: 0, row: 1, req: [['hullA', 1]],
+        desc: l => `실드 +${14 * l} · 재생 +${(.45 * l).toFixed(2)}/s` },
+      { id: 'hullD', name: '리액터 코일', icon: 'reactor', max: 2, col: 1, row: 1, req: [['hullB', 1]],
+        desc: l => `리액터 최대 출력 +${l}` },
+      { id: 'hullE', name: '나노 재생', icon: 'regen', max: 2, col: 2, row: 1, req: [['hullC', 1]],
+        desc: l => `선체 +${(.8 * l).toFixed(1)}/s 회복` },
+      { id: 'hullEVO', name: '심연 장갑', icon: 'hull', max: 1, col: 1, row: 2, evol: true,
+        req: [['hullA', 3], ['hullE', 1]],
+        desc: () => '진화 · 최대 선체 +25% · 받는 피해 -10% · 스킬 쿨다운 -15%' }
+    ]
+  },
+  gun: {
+    name: '무장', en: 'ARMAMENT', color: '#ffb45e', icon: 'rail',
+    nodes: [
+      { id: 'gunA', name: '레일 과충전', icon: 'rail', max: 4, col: 0, row: 0,
+        desc: l => `레일건 Lv +${l} (피해 +28%/Lv · Lv4 관통 +1)` },
+      { id: 'gunB', name: '플라즈마 증폭', icon: 'plasma', max: 4, col: 1, row: 0,
+        desc: l => `플라즈마 포 Lv +${l} (피해 +28%/Lv · Lv3·5 볼트 +1)` },
+      { id: 'gunC', name: '폭발 탄두', icon: 'torpedo', max: 3, col: 2, row: 0,
+        desc: l => `어뢰·기뢰·소닉 Lv +${l} · 폭발 범위 +${6 * l}%` },
+      { id: 'gunD', name: '랜스 코일', icon: 'lance', max: 3, col: 0, row: 1, req: [['gunA', 2]],
+        desc: l => `에딜륨 랜스 Lv +${l} (충전 단축 · 피해 +28%/Lv)` },
+      { id: 'gunE', name: '아크 증폭', icon: 'tesla', max: 3, col: 1, row: 1, req: [['gunB', 2]],
+        desc: l => `테슬라·드론 Lv +${l} · 연쇄 +1` },
+      { id: 'gunEVO', name: '에딜륨 스파이크', icon: 'skill', max: 1, col: 0, row: 2, evol: true,
+        req: [['gunA', 2], ['gunD', 1]],
+        desc: () => '진화 · 관통 무기가 명중하면 60 반경 폭발 · 관통 +1' }
+    ]
+  },
+  fleet: {
+    name: '편대', en: 'FLEET', color: '#7ef0c4', icon: 'fleet',
+    nodes: [
+      { id: 'fleetA', name: '격납고 확장', icon: 'fleet', max: 3, col: 0, row: 0,
+        desc: l => `함대 정원 +${l}` },
+      { id: 'fleetB', name: '화력 링크', icon: 'crit', max: 3, col: 1, row: 0,
+        desc: l => `아군 공격력 +${12 * l}%` },
+      { id: 'fleetC', name: '장갑 용접', icon: 'armor', max: 2, col: 2, row: 0,
+        desc: l => `아군 최대 체력 +${14 * l}%` },
+      { id: 'fleetD', name: '조립 라인', icon: 'reactor', max: 2, col: 0, row: 1, req: [['fleetA', 1]],
+        desc: l => `아군 생산 속도 +${18 * l}%` },
+      { id: 'fleetE', name: '설계 해금', icon: 'multishot', max: 2, col: 1, row: 1, req: [['fleetB', 1]],
+        desc: l => '해금 · ' + ['플럭 산탄', '절단 빔'][l - 1] },
+      { id: 'fleetF', name: '지원 설계', icon: 'regen', max: 1, col: 2, row: 1, req: [['fleetC', 1]],
+        desc: () => '해금 · 지원 수리정 H-04 · 원거리 지원 칩' },
+      { id: 'fleetEVO', name: '편대 진화', icon: 'fleet', max: 1, col: 1, row: 2, evol: true,
+        req: [['fleetB', 2], ['fleetA', 1]],
+        desc: () => '진화 · 아군 투사체 +1 · 공격력 +15% · 정원 +1' }
+    ]
+  }
 };
+const TREE_TABS = ['hull', 'gun', 'fleet'];
+const TREE_NODES = {};
+for (const tab of TREE_TABS) for (const n of TREE[tab].nodes) { n.tab = tab; TREE_NODES[n.id] = n; }
 
 /* ---------------- reactor systems ---------------- */
 const SYSTEMS = [
@@ -1256,38 +1367,36 @@ const SYSTEMS = [
 const HULLS = {
   scout: {
     id: 'scout', name: '경량 정찰정', short: '정찰정', en: 'SKIMMER', spr: 'ally_scout', code: 'H-01',
-    cost: 24, build: 1.0, hp: 54, shield: 10, speed: 274, r: 17, scale: .92, dmg: .85, rangeMul: 1,
+    cost: 24, build: 1.0, hp: 54, shield: 10, speed: 274, scale: 1.42, dmg: .85, rangeMul: 1,
     role: '정찰 · 고속', desc: '빠르고 값싼 정찰정. 낮은 내구도 대신 기민하게 적을 물고 늘어진다.'
   },
   destroyer: {
     id: 'destroyer', name: '중장갑 구축함', short: '구축함', en: 'BULWARK', spr: 'ally_destroyer', code: 'H-02',
-    cost: 54, build: 2.1, hp: 158, shield: 26, speed: 146, r: 27, scale: .92, dmg: 1.4, rangeMul: 1,
+    cost: 54, build: 2.1, hp: 158, shield: 26, speed: 146, scale: 1.55, dmg: 1.4, rangeMul: 1,
     role: '전선 · 중장갑', desc: '두꺼운 장갑과 2연장 포탑. 전선을 붙잡아 모함의 숨통을 틔운다.'
   },
   lancer: {
     id: 'lancer', name: '저격 잠수정', short: '잠수정', en: 'LANCE', spr: 'ally_lancer', code: 'H-03',
-    cost: 46, build: 1.7, hp: 72, shield: 14, speed: 192, r: 19, scale: .95, dmg: 1.12, rangeMul: 1.45,
+    cost: 46, build: 1.7, hp: 72, shield: 14, speed: 192, scale: 1.45, dmg: 1.12, rangeMul: 1.45,
     role: '장거리 저격', desc: '긴 레일 배럴로 멀리서 꿰뚫는다. 편대에서 사거리가 가장 길다.'
   },
   tender: {
     id: 'tender', name: '지원 수리정', short: '수리정', en: 'TENDER', spr: 'ally_tender', code: 'H-04',
-    cost: 38, build: 1.5, hp: 98, shield: 34, speed: 200, r: 21, scale: .95, dmg: .5, rangeMul: .95,
+    cost: 38, build: 1.5, hp: 98, shield: 34, speed: 200, scale: 1.5, dmg: .5, rangeMul: .95,
     heal: 2.6, role: '수리 · 실드 보조',
     desc: '모함과 편대를 수리하고 실드를 재생한다. 화력은 낮다.'
   }
 };
 
 const ALLY_WEAPONS = {
-  pulse: { id: 'pulse', name: '펄스 캐논', icon: 'pulse', color: '#7ef0c4', spr: 'p_ally_bolt',
-    dmg: 5.5, cd: .38, range: 350, speed: 830, kind: 'bolt', desc: '초고속 연사. 근접한 적을 갈아낸다.' },
-  plasma: { id: 'plasma', name: '플라즈마 트윈', icon: 'plasma', color: '#9fe9ff', spr: 'p_ally_orb',
-    dmg: 6, cd: .8, range: 400, speed: 650, count: 2, spread: .14, kind: 'bolt', desc: '2연장 볼트. 안정적인 중거리 화력.' },
-  rail: { id: 'rail', name: '레일 슬러그', icon: 'rail', color: '#d8fffa', spr: 'p_ally_slug',
-    dmg: 30, cd: 2.0, range: 580, speed: 1500, pierce: 2, kind: 'slug', desc: '직선으로 관통하는 고속 탄환.' },
-  torp: { id: 'torp', name: '어뢰 포드', icon: 'torpedo', color: '#7ef0c4', spr: 'p_ally_torp',
-    dmg: 30, cd: 2.0, range: 480, speed: 430, homing: 2.4, aoe: 80, kind: 'torp', desc: '적을 추적해 폭발하는 유도 어뢰.' },
-  tesla: { id: 'tesla', name: '아크 이미터', icon: 'tesla', color: '#b6ffe8',
-    dmg: 13, cd: 1.3, range: 300, chains: 3, kind: 'tesla', desc: '적 3기를 연쇄로 태우는 전격.' }
+  vector: { id: 'vector', name: '벡터 캐논', icon: 'pulse', color: '#7ef0c4', spr: 'p_ally_bolt',
+    dmg: 5, cd: .34, range: 330, speed: 900, kind: 'bolt', desc: '짧고 빠른 연사. 붙은 적을 꾸준히 갈아낸다.' },
+  flak: { id: 'flak', name: '플럭 산탄', icon: 'multishot', color: '#ffd479', spr: 'p_ally_torp',
+    dmg: 4.5, cd: 1.0, range: 260, speed: 620, count: 3, spread: .22, kind: 'bolt', desc: '근접 확산 산탄. 큰 적에게 여러 발이 꽂힌다.' },
+  beam: { id: 'beam', name: '절단 빔', icon: 'lance', color: '#9fe9ff',
+    dmg: 15, cd: 1.7, range: 430, width: 6, kind: 'beam', desc: '지속 광선. 사거리 안의 적을 일직선으로 긁는다.' },
+  harpoon: { id: 'harpoon', name: '수중 작살', icon: 'rail', color: '#d8fffa', spr: 'p_ally_slug',
+    dmg: 34, cd: 2.1, range: 560, speed: 1100, pierce: 1, kind: 'slug', desc: '느린 대신 묵직한 단발. 관통 1로 두 척을 꿰뚫는다.' }
 };
 
 const AI_CHIPS = {
@@ -1299,42 +1408,24 @@ const AI_CHIPS = {
     desc: '거리를 벌려 포격한다. 사거리 +20% · 원거리에서 화력 집중.' }
 };
 
-/* fleet-side level-up cards (편대 개조) */
-const FLEET_PASSIVES = {
-  cap: { name: '함대 격납고 확장', icon: 'fleet', max: 6, desc: '함대 정원 +1 (최대 12)',
-    apply: () => { G.fleetMods.cap += 1; } },
-  dmg: { name: '편대 화력 링크', icon: 'crit', max: 5, desc: '아군 유닛 공격력 +14%',
-    apply: () => { G.fleetMods.dmg += .14; } },
-  hp: { name: '편대 장갑 용접', icon: 'armor', max: 5, desc: '아군 최대 체력 +16% · 편대 즉시 보급',
-    apply: () => { G.fleetMods.hp += .16; healFleetRatio(.16); } },
-  build: { name: '조립 라인 가속', icon: 'reactor', max: 4, desc: '아군 생산 속도 +20%',
-    apply: () => { G.fleetMods.build += .2; } },
-  shield: { name: '편대 실드 커플러', icon: 'capacitor', max: 4, desc: '아군 실드 +12 · 재생 +0.5/s',
-    apply: () => { G.fleetMods.shield += 12; G.fleetMods.shieldReg += .5; } },
-  reinforce: { name: '긴급 편대 증원', icon: 'thruster', max: 99, desc: '저장된 프리셋 2기를 에딜륨 없이 즉시 사출',
-    instant: true },
-  repair: { name: '편대 정비', icon: 'regen', max: 99, desc: '아군 전원 완전 수리 · 실드 재충전',
-    instant: true }
-};
-
 /* ---------------- enemies ---------------- */
 const ENEMIES = {
-  drone: { name: '정찰 드론', spr: 'e_drone', hp: 16, speed: 96, dmg: 5, r: 14, xp: 1, ai: 'chase', edi: .3, scale: 1 },
-  swarm: { name: '스웜 러셔', spr: 'e_swarm', hp: 11, speed: 138, dmg: 4, r: 12, xp: 1, ai: 'zig', edi: .25, scale: .9 },
-  rust_drone: { name: '용병 드론', spr: 'e_drone_rust', hp: 22, speed: 112, dmg: 6, r: 14, xp: 1, ai: 'zig', edi: .3, scale: 1 },
-  interceptor: { name: '해적 인터셉터', spr: 'e_interceptor', hp: 40, speed: 148, dmg: 9, r: 19, xp: 2, ai: 'charge', edi: .5, scale: 1 },
-  gunship: { name: '건십', spr: 'e_gunship', hp: 96, speed: 72, dmg: 11, r: 29, xp: 4, ai: 'shooter', edi: .8, scale: 1, shot: 2.2 },
-  raider: { name: '해적 레이더', spr: 'e_raider', hp: 175, speed: 64, dmg: 15, r: 36, xp: 7, ai: 'shooter', edi: 1.4, scale: 1, shot: 1.7 },
-  bio_drone: { name: '생체 드론', spr: 'e_bio_drone', hp: 30, speed: 104, dmg: 7, r: 16, xp: 2, ai: 'orbit', edi: .5, scale: 1 },
-  bio_stinger: { name: '바이오 스팅어', spr: 'e_bio_stinger', hp: 82, speed: 126, dmg: 13, r: 23, xp: 4, ai: 'charge', edi: .9, scale: 1 },
-  bio_carrier: { name: '생체 모체', spr: 'e_bio_carrier', hp: 240, speed: 54, dmg: 16, r: 36, xp: 8, ai: 'spawner', edi: 1.6, scale: 1, shot: 3.4 },
-  guardian: { name: '고대 수호자', spr: 'e_guardian', hp: 140, speed: 88, dmg: 14, r: 26, xp: 6, ai: 'shooter', edi: 1.2, scale: 1, shot: 2.4 }
+  drone: { name: '정찰 드론', spr: 'e_drone', hp: 16, speed: 96, dmg: 5, xp: 1, ai: 'chase', edi: .3, scale: .95 },
+  swarm: { name: '스웜 러셔', spr: 'e_swarm', hp: 11, speed: 138, dmg: 4, xp: 1, ai: 'zig', edi: .25, scale: .9 },
+  rust_drone: { name: '용병 봄버', spr: 'e_drone_rust', hp: 26, speed: 112, dmg: 6, xp: 1, ai: 'zig', edi: .3, scale: 1 },
+  interceptor: { name: '해적 어뢰정', spr: 'e_interceptor', hp: 42, speed: 150, dmg: 9, xp: 2, ai: 'charge', edi: .5, scale: .9 },
+  gunship: { name: '해적 프리깃', spr: 'e_gunship', hp: 104, speed: 72, dmg: 11, xp: 4, ai: 'shooter', edi: .8, shot: 2.2, scale: 1 },
+  raider: { name: '용병 프리깃', spr: 'e_raider', hp: 185, speed: 64, dmg: 15, xp: 7, ai: 'shooter', edi: 1.4, shot: 1.7, scale: 1 },
+  bio_drone: { name: '생체 드론', spr: 'e_bio_drone', hp: 30, speed: 104, dmg: 7, xp: 2, ai: 'orbit', edi: .5, scale: 1 },
+  bio_stinger: { name: '바이오 스팅어', spr: 'e_bio_stinger', hp: 84, speed: 126, dmg: 13, xp: 4, ai: 'charge', edi: .9, scale: .95 },
+  bio_carrier: { name: '생체 모체', spr: 'e_bio_carrier', hp: 250, speed: 54, dmg: 16, xp: 8, ai: 'spawner', edi: 1.6, shot: 3.4, scale: 1 },
+  guardian: { name: '고대 수호자', spr: 'e_guardian', hp: 150, speed: 88, dmg: 14, xp: 6, ai: 'shooter', edi: 1.2, shot: 2.4, scale: 1 }
 };
 
 const BOSSES = {
-  leviathan: { name: '해구 포식자 · 렙테스', spr: 'boss_leviathan', hp: 2500, dmg: 22, r: 62, xp: 60, edi: 26, scale: .82 },
-  golem: { name: '열수 골렘 · 마그마', spr: 'boss_golem', hp: 3400, dmg: 26, r: 58, xp: 80, edi: 34, scale: .82 },
-  ancient: { name: '심연의 프라펫', spr: 'boss_ancient', hp: 4800, dmg: 30, r: 64, xp: 120, edi: 48, scale: .82 }
+  leviathan: { name: '해구 포식자 · 렙테스', spr: 'boss_leviathan', hp: 2600, dmg: 22, xp: 60, edi: 26, scale: 1.5 },
+  golem: { name: '열수 골렘 · 마그마', spr: 'boss_golem', hp: 3600, dmg: 26, xp: 80, edi: 34, scale: 1.42 },
+  ancient: { name: '심연의 프라펫', spr: 'boss_ancient', hp: 5200, dmg: 30, xp: 120, edi: 48, scale: 1.55 }
 };
 
 /* ---------------- sectors ---------------- */
@@ -1345,21 +1436,21 @@ const SECTORS = [
     roster: ['drone', 'swarm', 'interceptor', 'rust_drone', 'gunship'],
     weights: [30, 26, 20, 14, 10], elites: ['interceptor', 'gunship'],
     boss: 'leviathan',
-    props: { rock: [.5, .5], kelp: 6, coral: 3, ruin: 0, vent: 0, jelly: 2 },
+    props: { rock: 26, ruin: 2, vent: 0, debris: 10 },
     ambient: '#2b8ca6' },
   { id: 2, name: '열수 분출공 지대', en: 'HYDROTHERMAL FIELDS', dur: 115,
     tint: '#3a1a10', text: '섭씨 400도의 검은 연기. 용병 함대가 노획한 에딜륨을 실어 나른다. 분출공이 터질 때마다 충격이 밀려온다.',
     roster: ['rust_drone', 'interceptor', 'gunship', 'raider', 'swarm'],
     weights: [26, 26, 20, 14, 14], elites: ['raider', 'gunship'],
     boss: 'golem',
-    props: { rock: [.7, .3], kelp: 0, coral: 0, ruin: 0, vent: 10, jelly: 0 },
+    props: { rock: 30, ruin: 0, vent: 9, debris: 6 },
     ambient: '#c2622a' },
   { id: 3, name: '고대 아틀란티스 심연', en: 'ABYSSAL ATLANTIS', dur: 125,
     tint: '#25123f', text: '빛이 없는 심연. 아틀란티스의 생체 병기와 고대 수호자가 마지막 성소를 지킨다.',
     roster: ['bio_drone', 'bio_stinger', 'guardian', 'bio_carrier', 'swarm'],
     weights: [26, 26, 18, 12, 18], elites: ['bio_stinger', 'guardian'],
     boss: 'ancient',
-    props: { rock: [.3, .4], kelp: 0, coral: 0, ruin: 8, dome: 2, jelly: 6 },
+    props: { rock: 20, ruin: 7, vent: 0, debris: 12 },
     ambient: '#8b57d8' }
 ];
 
@@ -1391,38 +1482,31 @@ function initWorld(sector) {
   WORLD.biolume = [];
   const P = sector.props;
   const rndRange = (a, b) => a + Math.random() * (b - a);
-  const rk = P.rock || [.5, .5];
-  const nRocks = Math.round(34 * (rk[0] + rk[1]));
-  for (let i = 0; i < nRocks; i++) {
-    const big = Math.random() < .45;
-    const name = big ? pick(['bg_rock0', 'bg_rock1', 'bg_rock2', 'bg_rock_g0', 'bg_rock_g1'])
-                     : pick(['bg_rock3', 'bg_rock4', 'bg_rock5', 'bg_rock_g2', 'bg_rock_g3']);
+  // 해저 지형: 같은 조약돌(소행성) 세트를 회전·색조만 바꿔 깔아 화풍을 통일한다
+  for (let i = 0; i < (P.rock || 0); i++)
     WORLD.props.push({
-      type: 'rock', spr: name, x: rnd(-WORLD.W / 2, WORLD.W / 2), y: rnd(-WORLD.H / 2, WORLD.H / 2),
-      s: rndRange(.7, 1.5), rot: rnd(TAU), par: rndRange(.55, .8), a: rndRange(.42, .8)
+      type: 'rock', spr: pick(['bg_rock0', 'bg_rock1', 'bg_rock2', 'bg_rock3', 'bg_rock4', 'bg_rock5']),
+      x: rnd(-WORLD.W / 2, WORLD.W / 2), y: rnd(-WORLD.H / 2, WORLD.H / 2),
+      s: rndRange(.8, 2.1), rot: rnd(TAU), par: rndRange(.55, .8), a: rndRange(.45, .85)
     });
-  }
-  for (let i = 0; i < (P.kelp || 0); i++)
-    WORLD.props.push({ type: 'kelp', spr: pick(['bg_kelp0', 'bg_kelp1', 'bg_kelp2']),
-      x: rnd(-WORLD.W / 2, WORLD.W / 2), y: rnd(-WORLD.H / 2, WORLD.H / 2), s: rndRange(.7, 1.4),
-      rot: rnd(-.2, .2), par: .85, a: rndRange(.5, .9), sway: rnd(TAU) });
-  for (let i = 0; i < (P.coral || 0); i++)
-    WORLD.props.push({ type: 'coral', spr: 'bg_coral0', x: rnd(-WORLD.W / 2, WORLD.W / 2),
-      y: rnd(-WORLD.H / 2, WORLD.H / 2), s: rndRange(.7, 1.2), rot: rnd(TAU), par: .8, a: .55 });
   for (let i = 0; i < (P.ruin || 0); i++)
-    WORLD.props.push({ type: 'ruin', spr: pick(['bg_ruin0', 'bg_dome']),
-      x: rnd(-WORLD.W / 2, WORLD.W / 2), y: rnd(-WORLD.H / 2, WORLD.H / 2), s: rndRange(.8, 1.6),
-      rot: rnd(-.15, .15), par: .75, a: rndRange(.4, .8), glow: true });
-  for (let i = 0; i < (P.dome || 0); i++)
-    WORLD.props.push({ type: 'ruin', spr: 'bg_dome', x: rnd(-WORLD.W / 2, WORLD.W / 2),
-      y: rnd(-WORLD.H / 2, WORLD.H / 2), s: rndRange(1, 1.8), rot: rnd(-.1, .1), par: .7, a: .5, glow: true });
+    WORLD.props.push({
+      type: 'ruin', spr: pick(['bg_ruin0', 'bg_ruin1']),
+      x: rnd(-WORLD.W / 2, WORLD.W / 2), y: rnd(-WORLD.H / 2, WORLD.H / 2),
+      s: rndRange(.75, 1.35), rot: rnd(-.4, .4), par: .7, a: rndRange(.5, .85), glow: true
+    });
   for (let i = 0; i < (P.vent || 0); i++)
-    WORLD.props.push({ type: 'vent', spr: 'bg_vent', x: rnd(-WORLD.W / 2, WORLD.W / 2),
-      y: rnd(-WORLD.H / 2, WORLD.H / 2), s: rndRange(.9, 1.7), rot: rnd(-.06, .06), par: .8, a: 1, plume: rnd(TAU) });
-  for (let i = 0; i < (P.jelly || 0); i++)
-    WORLD.props.push({ type: 'jelly', spr: 'bg_jelly', x: rnd(-WORLD.W / 2, WORLD.W / 2),
-      y: rnd(-WORLD.H / 2, WORLD.H / 2), s: rndRange(.8, 1.8), rot: 0, par: .9, a: rndRange(.25, .5),
-      drift: rnd(TAU), glow: true });
+    WORLD.props.push({
+      type: 'vent', spr: 'bg_vent',
+      x: rnd(-WORLD.W / 2, WORLD.W / 2), y: rnd(-WORLD.H / 2, WORLD.H / 2),
+      s: rndRange(1.1, 1.9), rot: rnd(-.2, .2), par: .8, a: 1, plume: rnd(TAU)
+    });
+  for (let i = 0; i < (P.debris || 0); i++)
+    WORLD.props.push({
+      type: 'debris', spr: 'bg_debris',
+      x: rnd(-WORLD.W / 2, WORLD.W / 2), y: rnd(-WORLD.H / 2, WORLD.H / 2),
+      s: rndRange(.8, 2.6), rot: rnd(TAU), par: .9, a: rndRange(.18, .4), drift: rnd(TAU)
+    });
 
   for (let i = 0; i < 130; i++) {
     WORLD.motes.push({
@@ -1430,10 +1514,10 @@ function initWorld(sector) {
       vx: rnd(-6, 6), vy: rnd(-14, -3), a: rnd(.15, .6), ph: rnd(TAU)
     });
   }
-  for (let i = 0; i < 8; i++) {
+  for (let i = 0; i < 10; i++) {
     WORLD.fish.push({ x: rnd(-WORLD.W / 2, WORLD.W / 2), y: rnd(-WORLD.H / 2, WORLD.H / 2),
-      dir: Math.random() < .5 ? -1 : 1, sp: rnd(18, 44), n: rndi(3, 8), spr: pick(['bg_fish0', 'bg_fish1', 'bg_fish2']),
-      s: rndRange(.7, 1.6), ph: rnd(TAU) });
+      dir: Math.random() < .5 ? -1 : 1, sp: rnd(10, 26), n: rndi(1, 3), spr: 'bg_debris',
+      s: rndRange(.5, 1.1), ph: rnd(TAU) });
   }
   for (let i = 0; i < 26; i++) {
     WORLD.biolume.push({ x: rnd(0, 1), y: rnd(0, 1), r: rnd(1, 3), ph: rnd(TAU), sp: rnd(.3, .9) });
@@ -1483,7 +1567,7 @@ const G = {
   enemies: [], bullets: [], ebullets: [], gems: [], parts: [], texts: [], fx: [], drones: [],
   fleet: [], buildQueue: [], fleetSeq: 0, fleetLv: {}, fleetBuilt: 0, fleetLost: 0,
   fleetMods: { hp: 1, dmg: 1, speed: 1, shield: 0, shieldReg: 0, build: 1, cap: 6 },
-  unlocked: { hulls: ['scout', 'destroyer', 'lancer'], weapons: ['pulse', 'plasma', 'rail'], chips: ['assault', 'escort'] },
+  unlocked: { hulls: ['scout', 'destroyer', 'lancer'], weapons: ['vector', 'harpoon'], chips: ['assault', 'escort'] },
   presets: [],
   weapons: [], slots: { bow: null, turret: null, broadside: null, stern: null },
   reactor: { wep: 2, shd: 2, eng: 2, sen: 2 },
@@ -1496,27 +1580,56 @@ const G = {
   paused: false, levelQueue: [], rerollCost: 15,
   lastSig: 0, dmgDealt: 0, bestSector: 0,
   skillCd: 0, skillMax: 20,
+  tree: {}, treePoints: 0, treeTotal: 0, treeTab: 'hull',
   flags: {}
 };
 
 /* ---------------- derived stats ---------------- */
 function power(id) { return G.reactor[id] || 0; }
 
+function treeLv(id) { return G.tree[id] || 0; }
+function treeHas(id) { return (G.tree[id] || 0) > 0; }
+const SHIP_PX = 1.5;                     // 모든 함선을 같은 픽셀 밀도(1.5배)로 그린다
+
+function playerMaxHull() {
+  const f = FACTIONS[G.faction];
+  return Math.round((f.hull + 16 * treeLv('hullA')) * (treeHas('hullEVO') ? 1.25 : 1));
+}
+
 function playerStats() {
   const f = FACTIONS[G.faction];
   const wep = power('wep'), shd = power('shd'), eng = power('eng'), sen = power('sen');
   return {
-    speed: f.speed * (1 + G.mods.speed + eng * .06),
+    speed: f.speed * (1 + G.mods.speed + eng * .06 + .07 * treeLv('hullB')),
     dodge: eng * .02,
     dmgMul: (1 + wep * .12),
     rateMul: (1 + wep * .07),
-    shieldCap: Math.round(shd * 16 + G.mods.shieldCap + (G.faction === 'atlantis' ? 10 : 0)),
-    shieldReg: shd * 1.1 + G.mods.shieldReg + (f.shieldRegen || 0),
+    shieldCap: Math.round(shd * 16 + G.mods.shieldCap + 14 * treeLv('hullC') + (G.faction === 'atlantis' ? 10 : 0)),
+    shieldReg: shd * 1.1 + G.mods.shieldReg + (f.shieldRegen || 0) + .45 * treeLv('hullC'),
     magnet: (150 + sen * 42) * (1 + G.mods.magnet),
     xpMul: (1 + G.mods.xp + sen * .05),
-    regen: f.regen + G.mods.regen,
+    regen: f.regen + G.mods.regen + .8 * treeLv('hullE'),
     crit: G.mods.crit + sen * .02,
-    critDmg: G.mods.critDmg
+    critDmg: G.mods.critDmg,
+    dmgTaken: treeHas('hullEVO') ? .9 : 1,
+    shieldMul: 1
+  };
+}
+
+/* 적 위협도: 모함 레벨·함대 규모·숙련도·섹터·경과 시간이 모두 난이도를 끌어올린다 */
+function threat() {
+  const inv = G.treeTotal || 0;
+  const lvl = G.level, fleetN = G.fleet.length, sec = G.sectorIdx;
+  const t = G.sectorT / 60;
+  const hp = 1 + sec * .30 + (lvl - 1) * .052 + fleetN * .05 + inv * .020 + t * .055;
+  return {
+    hp: Math.min(7.5, hp),
+    dmg: Math.min(4.2, 1 + sec * .22 + (lvl - 1) * .028 + fleetN * .02 + t * .03),
+    spd: Math.min(1.32, 1 + sec * .04 + (lvl - 1) * .0045 + t * .003),
+    shot: Math.max(.55, 1 - sec * .07 - (lvl - 1) * .006 - t * .004),
+    spawn: Math.min(2.4, 1 + sec * .14 + (lvl - 1) * .018 + t * .05),
+    armor: Math.min(.32, sec * .05 + (lvl - 1) * .007),
+    bossHp: 1 + sec * .22 + (lvl - 1) * .085 + fleetN * .045 + inv * .028
   };
 }
 
@@ -1525,9 +1638,9 @@ function createPlayer() {
   const f = FACTIONS[G.faction];
   G.player = {
     x: 0, y: 0, vx: 0, vy: 0, angle: 0, angVel: 0,
-    hull: f.hull, maxHull: f.hull,
+    hull: playerMaxHull(), maxHull: playerMaxHull(),
     shield: 0, maxShield: 0, shieldT: 0,
-    inv: 0, scale: isMobile() ? .54 : .68, radius: 30,
+    inv: 0, scale: isMobile() ? 1.16 : SHIP_PX, radius: isMobile() ? 27 : 34,
     trail: [], thrust: 0, hitFlash: 0, dead: false
   };
   G.player.maxShield = playerStats().shieldCap;
@@ -1539,28 +1652,46 @@ function addWeapon(id, slot) {
   if (!WEAPONS[id]) return null;
   const w = { id, level: 1, slot: slot || null, cd: 0 };
   G.weapons.push(w);
-  if (slot && !G.slots[slot]) G.slots[slot] = w;
+  if (slot) {
+    if (!G.slots[slot]) G.slots[slot] = w;
+    else equipWeapon(w, slot);
+  }
   return w;
 }
 
 function equipWeapon(w, slot) {
+  if (!slot) return;
   const prev = G.slots[slot];
   if (prev === w) return;
   if (prev) prev.slot = null;
+  const oldSlot = w.slot;
+  if (oldSlot && oldSlot !== slot && G.slots[oldSlot] === w) G.slots[oldSlot] = null;
   w.slot = slot;
   G.slots[slot] = w;
 }
 
+const WEP_NODE = { railgun: 'gunA', plasma: 'gunB', torpedo: 'gunC', mine: 'gunC', shockwave: 'gunC', lance: 'gunD', tesla: 'gunE', drone: 'gunE' };
+function weaponLevel(w) { return w.level + treeLv(WEP_NODE[w.id] || ''); }
+
+function weaponTreeMods(id) {
+  const m = { dmg: 1, cd: 1, count: 0, pierce: 0, aoe: 1 };
+  if (id === 'torpedo' || id === 'mine' || id === 'shockwave') m.aoe += .06 * treeLv('gunC');
+  if (id === 'tesla' || id === 'drone') m.count += 0;
+  if (treeHas('gunEVO') && (id === 'railgun' || id === 'lance')) m.pierce += 1;
+  return m;
+}
+
 function weaponStats(w) {
   const b = WEAPONS[w.id];
-  const lv = w.level;
+  const lv = weaponLevel(w);
   const p = playerStats();
   const slot = w.slot;
-  let dmg = b.dmg * (1 + .28 * (lv - 1)) * p.dmgMul;
-  let cd = b.cd * Math.max(.42, 1 - .07 * (lv - 1)) * Math.max(.4, 1 + G.mods.cd);
-  let range = b.range, count = (b.count || 1) + G.mods.multi + (lv >= 3 ? 1 : 0) + (lv >= 5 ? 1 : 0);
-  let pierce = (b.pierce || 0) + (lv >= 4 ? 1 : 0);
-  let aoe = b.aoe || b.radius || 0;
+  const tm = weaponTreeMods(w.id);
+  let dmg = b.dmg * (1 + .28 * (lv - 1)) * p.dmgMul * tm.dmg;
+  let cd = b.cd * Math.max(.42, 1 - .07 * (lv - 1)) * Math.max(.4, 1 + G.mods.cd) * Math.max(.5, tm.cd);
+  let range = b.range, count = (b.count || 1) + G.mods.multi + (lv >= 3 ? 1 : 0) + (lv >= 5 ? 1 : 0) + tm.count;
+  let pierce = (b.pierce || 0) + (lv >= 4 ? 1 : 0) + tm.pierce;
+  let aoe = (b.aoe || b.radius || 0) * tm.aoe;
   let speed = b.speed || 0;
   if (slot === 'bow') { range *= 1.2; dmg *= 1.1; pierce += 1; }
   if (slot === 'turret') { cd *= .82; }
@@ -1608,12 +1739,21 @@ function addText(x, y, txt, color = '#eaffff', size = 12, crit = false) {
 function addFx(fx) { if (G.fx.length < 90) G.fx.push(fx); }
 
 function explodeAt(x, y, size = 1, color = '#bff6ff', big = false) {
-  addFx({ kind: 'boom', x, y, t: 0, max: .38 + size * .07, size, color });
+  addFx({ kind: 'boom', x, y, t: 0, max: .38 + size * .07, size, color, big, seed: rnd(TAU) });
   burst(x, y, color, big ? 26 : 12, big ? 320 : 190, big ? 3.6 : 2.4, big ? .8 : .5);
   burst(x, y, '#ffd479', big ? 10 : 5, big ? 210 : 130, 2, .4);
   for (let i = 0; i < (big ? 8 : 3); i++) bubble(x + rnd(20, -20), y + rnd(20, -20), 2, 60);
   G.camera.shake = Math.min(18, G.camera.shake + (big ? 10 : 3.5));
   Sfx.explode(big);
+}
+
+/* ---------------- evolution: edilium spike ---------------- */
+function spikeBlast(x, y, dmg) {
+  addFx({ kind: 'shock', x, y, t: 0, max: .28, r: 62, color: '#ffd479' });
+  for (const e of G.enemies) {
+    if (e.dead) continue;
+    if (dist(x, y, e.x, e.y) < 62 + e.r) damageEnemy(e, dmg, false, x, y);
+  }
 }
 
 /* ---------------- loot ---------------- */
@@ -1642,31 +1782,43 @@ function dropLoot(e) {
 function spawnEnemy(type, x, y, elite = false) {
   const def = ENEMIES[type];
   if (!def) return null;
-  const s = G.sectorIdx;
-  const hpMul = [1, 1.55, 2.25][s] || 1;
+  const th = threat();
+  const sp = SPR[def.spr];
+  const scale = (def.scale || 1) * SHIP_PX * (elite ? 1.18 : 1) * rnd(1.04, .96);
+  const hpMul = th.hp * (elite ? 4.4 : 1);
+  const hp = def.hp * hpMul;
+  const r = Math.max(11, (sp ? Math.max(sp.w, sp.h) : 24) * scale * .32);
   const e = {
     type, def, x, y, vx: 0, vy: 0, angle: 0,
-    hp: def.hp * hpMul * (elite ? 4.2 : 1), maxHp: def.hp * hpMul * (elite ? 4.2 : 1),
-    speed: def.speed * (elite ? .84 : 1) * rnd(1.08, .92),
-    dmg: def.dmg * (elite ? 1.5 : 1), r: def.r * (elite ? 1.35 : 1) * (def.scale || 1),
-    elite, t: rnd(TAU), flash: 0, hitT: 0, shotT: rnd(1.6, .4), dead: false,
-    scale: (def.scale || 1) * (elite ? 1.34 : 1) * rnd(1.05, .95)
+    hp, maxHp: hp,
+    speed: def.speed * (elite ? .86 : 1) * rnd(1.06, .94) * th.spd,
+    dmg: def.dmg * th.dmg * (elite ? 1.45 : 1),
+    r, elite, t: rnd(TAU), flash: 0, hitT: 0, shotT: rnd(1.6, .4) * th.shot, dead: false,
+    scale, armor: e_armor(th, elite), shotMul: th.shot
   };
   G.enemies.push(e);
   return e;
 }
 
+function e_armor(th, elite) { return (th.armor || 0) * (elite ? 1.25 : 1); }
+
 function spawnBoss(key) {
   const def = BOSSES[key];
   const p = G.player;
+  const th = threat();
+  const sp = SPR[def.spr];
   const a = rnd(TAU);
   const d = 520;
+  const scale = (def.scale || .82) * SHIP_PX;
+  const r = (sp ? Math.max(sp.w, sp.h) : 96) * scale * .33;
+  const hp = def.hp * th.bossHp;
   const e = {
     type: 'boss', bossKey: key, def, boss: true,
     x: p.x + Math.cos(a) * d, y: p.y + Math.sin(a) * d,
-    hp: def.hp, maxHp: def.hp, dmg: def.dmg, r: def.r, speed: 58,
+    hp, maxHp: hp, dmg: def.dmg * th.dmg, r, speed: 58 * th.spd,
     angle: a + Math.PI, t: 0, flash: 0, hitT: 0, dead: false,
-    scale: def.scale || .82, phase: 0, atk: 0, atkT: 0, spawnT: 3, entering: true
+    scale, phase: 0, atk: 0, atkT: 0, spawnT: 3, entering: true,
+    armor: th.armor * .45, cadence: Math.max(.62, th.shot)
   };
   G.enemies.push(e);
   G.boss = e;
@@ -1679,6 +1831,8 @@ function spawnBoss(key) {
 
 function damageEnemy(e, dmg, crit, sx, sy) {
   if (e.dead) return;
+  const armor = e.armor || 0;
+  if (armor > 0) dmg = Math.max(1, dmg * (1 - armor));
   e.hp -= dmg;
   e.flash = 1;
   G.dmgDealt += dmg;
@@ -1713,7 +1867,7 @@ function hurtPlayer(dmg, srcX, srcY) {
   if (p.inv > 0 || G.state === 'over') return;
   const stats = playerStats();
   if (Math.random() < stats.dodge) { addText(p.x, p.y - 30, '회피', '#7ef0c4', 12); return; }
-  let d = dmg;
+  let d = dmg * stats.dmgTaken;
   if (p.shield > 0) {
     const absorbed = Math.min(p.shield, d);
     p.shield -= absorbed; d -= absorbed;
@@ -1723,7 +1877,7 @@ function hurtPlayer(dmg, srcX, srcY) {
   }
   if (d > 0) {
     p.hull -= d;
-    p.inv = .55;
+    p.inv = .8;
     p.hitFlash = 1;
     G.camera.shake = Math.min(22, G.camera.shake + 7);
     Sfx.hurt();
@@ -1741,7 +1895,7 @@ function useSkill() {
   if (G.state !== 'battle' || G.skillCd > 0) return;
   const p = G.player;
   const f = FACTIONS[G.faction];
-  G.skillCd = f.skillCd;
+  G.skillCd = f.skillCd * (treeHas('hullEVO') ? .85 : 1);
   if (f.skill === 'railover') {
     const tgt = nearestEnemy(p.x, p.y, 1100) || { x: p.x + Math.cos(p.angle) * 100, y: p.y + Math.sin(p.angle) * 100 };
     const a = angTo(p.x, p.y, tgt.x, tgt.y);
@@ -1781,12 +1935,13 @@ function fleetStats(hullId, chipId) {
   const chip = AI_CHIPS[chipId] || AI_CHIPS.assault;
   const wep = power('wep'), shd = power('shd'), eng = power('eng'), sen = power('sen');
   const fm = G.fleetMods;
+  const evo = treeHas('fleetEVO');
   return {
-    maxHp: Math.round(h.hp * fm.hp),
+    maxHp: Math.round(h.hp * fm.hp * (1 + .14 * treeLv('fleetC')) * (evo ? 1.05 : 1)),
     maxShield: Math.round((h.shield + shd * 6 + fm.shield) * (chip.tough ? 1.1 : 1)),
     shieldReg: .8 + shd * 1.0 + fm.shieldReg,
     speed: h.speed * (1 + eng * .05) * fm.speed * (chip.speed || 1),
-    dmgMul: h.dmg * (1 + wep * .09) * fm.dmg * (chip.dmg || 1),
+    dmgMul: h.dmg * (1 + wep * .09) * fm.dmg * (chip.dmg || 1) * (1 + .12 * treeLv('fleetB')) * (evo ? 1.15 : 1),
     rateMul: 1 + wep * .045,
     rangeMul: h.rangeMul * (1 + sen * .055) * (chip.range || 1),
     dmgTaken: chip.tough ? 1 / chip.tough : 1,
@@ -1795,21 +1950,25 @@ function fleetStats(hullId, chipId) {
   };
 }
 
+function fleetCap() {
+  return G.fleetMods.cap + treeLv('fleetA') + (treeHas('fleetEVO') ? 1 : 0);
+}
+
 function fleetCost(hullId) { return (HULLS[hullId] || HULLS.scout).cost; }
-function fleetSlotFree() { return G.fleet.length + G.buildQueue.length < G.fleetMods.cap; }
+function fleetSlotFree() { return G.fleet.length + G.buildQueue.length < fleetCap(); }
 
 function defaultPresets() {
   return [
-    { name: '정찰 편대', hull: 'scout', weapon: 'pulse', chip: 'assault' },
-    { name: '호위 구축함', hull: 'destroyer', weapon: 'plasma', chip: 'escort' },
-    { name: '저격 지원', hull: 'lancer', weapon: 'rail', chip: 'assault' }
+    { name: '정찰 편대', hull: 'scout', weapon: 'vector', chip: 'assault' },
+    { name: '호위 구축함', hull: 'destroyer', weapon: 'harpoon', chip: 'escort' },
+    { name: '저격 지원', hull: 'lancer', weapon: 'harpoon', chip: 'assault' }
   ];
 }
 
 /* ---------------- production queue ---------------- */
 function buildTime(hullId) {
   const h = HULLS[hullId] || HULLS.scout;
-  return Math.max(.35, h.build / (1 + power('eng') * .07) / G.fleetMods.build);
+  return Math.max(.28, h.build / (1 + power('eng') * .07) / G.fleetMods.build / (1 + .18 * treeLv('fleetD')));
 }
 
 function queueFleetUnit(hullId, weaponId, chipId, silent) {
@@ -1818,7 +1977,7 @@ function queueFleetUnit(hullId, weaponId, chipId, silent) {
   if (!G.unlocked.hulls.includes(hullId) || !G.unlocked.weapons.includes(weaponId) || !G.unlocked.chips.includes(chipId)) {
     toast('도크에서 해금되지 않은 설계입니다'); Sfx.denied(); return false;
   }
-  if (!fleetSlotFree()) { toast('함대 정원이 가득 찼습니다 (' + G.fleetMods.cap + '기)'); Sfx.denied(); return false; }
+  if (!fleetSlotFree()) { toast('함대 정원이 가득 찼습니다 (' + fleetCap() + '기)'); Sfx.denied(); return false; }
   const cost = fleetCost(hullId);
   if (G.edilium < cost) { toast('에딜륨 부족 · ' + cost + 'E'); Sfx.denied(); return false; }
   G.edilium -= cost;
@@ -1863,7 +2022,7 @@ function spawnFleetUnit(hullId, weaponId, chipId) {
   Sfx.tone(880, .12, 'triangle', .07, 260);
   Sfx.tone(1320, .1, 'sine', .04, 120, .05);
   G.camera.shake = Math.min(14, G.camera.shake + 2.2);
-  if (G.state !== 'dock' && G.state !== 'levelup') toast(h.name + ' 사출 · 함대 ' + G.fleet.length + '/' + G.fleetMods.cap, 1200);
+  if (G.state !== 'dock' && G.state !== 'tree') toast(h.name + ' 사출 · 함대 ' + G.fleet.length + '/' + fleetCap(), 1200);
   updateFleetBar(true);
   return u;
 }
@@ -1957,6 +2116,19 @@ function allyFire(u, W, tgt) {
     Sfx.tone(1500, .05, 'square', .03, -700);
     return;
   }
+  if (W.kind === 'beam') {
+    addFx({ kind: 'beam', x: muzzle.x, y: muzzle.y, a: a0, len: W.range, w: W.width || 6, t: 0, max: .22, color: W.color });
+    for (const e of G.enemies) {
+      if (e.dead) continue;
+      const dx = e.x - muzzle.x, dy = e.y - muzzle.y;
+      const proj = dx * Math.cos(a0) + dy * Math.sin(a0);
+      const perp = Math.abs(-dx * Math.sin(a0) + dy * Math.cos(a0));
+      if (proj > 0 && proj < W.range && perp < e.r + (W.width || 6) * .6)
+        damageEnemy(e, W.dmg, Math.random() < crit, muzzle.x, muzzle.y);
+    }
+    Sfx.shoot('beam');
+    return;
+  }
   if (W.kind === 'torp') {
     push(a0, { r: 7, scale: 1 });
     addFx({ kind: 'muzzle', x: muzzle.x, y: muzzle.y, a: a0, t: 0, max: .14, color: W.color, size: .7 });
@@ -1969,7 +2141,7 @@ function allyFire(u, W, tgt) {
     Sfx.tone(760, .06, 'sawtooth', .04, -260);
     return;
   }
-  const n = W.count || 1;
+  const n = (W.count || 1) + (treeHas('fleetEVO') ? 1 : 0);
   for (let i = 0; i < n; i++) {
     const a = a0 + (i - (n - 1) / 2) * (W.spread || .1);
     push(a, { r: n > 1 ? 5 : 4 });
@@ -2145,15 +2317,16 @@ function startRun(faction) {
   G.fleet = []; G.buildQueue = []; G.fleetSeq = 0; G.fleetLv = {};
   G.fleetBuilt = 0; G.fleetLost = 0;
   G.fleetMods = { hp: 1, dmg: 1, speed: 1, shield: 0, shieldReg: 0, build: 1, cap: 6 };
-  G.unlocked = { hulls: ['scout', 'destroyer', 'lancer'], weapons: ['pulse', 'plasma', 'rail'], chips: ['assault', 'escort'] };
+  G.tree = {}; G.treePoints = 0; G.treeTotal = 0; G.treeTab = 'hull';
+  G.unlocked = { hulls: ['scout', 'destroyer', 'lancer'], weapons: ['vector', 'harpoon'], chips: ['assault', 'escort'] };
   G.presets = defaultPresets();
   dockTab = 'ship';
-  fabDesign = { hull: 'scout', weapon: 'pulse', chip: 'escort' };
+  fabDesign = { hull: 'scout', weapon: 'vector', chip: 'escort' };
   G.weapons = []; G.slots = { bow: null, turret: null, broadside: null, stern: null };
   G.passives = {};
   G.mods = { speed: 0, magnet: 0, xp: 0, crit: .05, critDmg: 1.6, cd: 0, multi: 0, edilium: 0, shieldCap: 0, shieldReg: 0, regen: 0 };
   G.reactor = { wep: 2, shd: 2, eng: 2, sen: 2 };
-  G.powerMax = 8;
+  G.powerMax = 8 + treeLv('hullD');
   G.camera = { x: 0, y: 0, shake: 0 };
   G.boss = null; G.bossSpawned = false; G.bossDead = false;
   G.levelQueue = []; G.skillCd = 0; G.dmgDealt = 0;
@@ -2162,16 +2335,17 @@ function startRun(faction) {
   const f = FACTIONS[faction];
   const start = addWeapon(f.startWeapon.id, f.startWeapon.slot);
   G.slots[f.startWeapon.slot] = start;
+  if (f.startWeapon2) addWeapon(f.startWeapon2.id, f.startWeapon2.slot);
   G.reactor = { wep: 2, shd: 2, eng: 2, sen: 2 };
   G.player.shield = G.player.shield = playerStats().shieldCap;
   G.player.maxShield = playerStats().shieldCap;
   // the squadron starts with one hand-off escort so the fleet reads immediately
-  spawnFleetUnit('scout', 'pulse', 'escort');
+  spawnFleetUnit('scout', 'vector', 'escort');
   G.sectorIdx = 0;
   show('screen-title', false);
   show('screen-end', false);
   show('screen-sector', false);
-  show('screen-levelup', false);
+  show('screen-tree', false);
   show('screen-dock', false);
   show('screen-pause', false);
   $('bossbar').classList.remove('on');
@@ -2220,7 +2394,7 @@ function beginSector(idx) {
   initWorld(G.sector);
   show('screen-sector', false);
   show('screen-dock', false);
-  show('screen-levelup', false);
+  show('screen-tree', false);
   show('screen-pause', false);
   $('bossbar').classList.remove('on');
   G.state = 'battle';
@@ -2259,7 +2433,7 @@ function gameOver() {
   if (G.state === 'over') return;
   G.state = 'over';
   show('screen-dock', false);
-  show('screen-levelup', false);
+  show('screen-tree', false);
   show('screen-pause', false);
   $('bossbar').classList.remove('on');
   Sfx.explode(true);
@@ -2366,7 +2540,7 @@ function updatePlayer(dt) {
   if (!Number.isFinite(p.shield)) p.shield = 0;
   if (!Number.isFinite(p.hull)) p.hull = 1;
   p.maxShield = st.shieldCap;
-  if (p.shield < p.maxShield && p.shieldT > 2.6) {
+  if (p.shield < p.maxShield && p.shieldT > 2.2) {
     p.shield = Math.min(p.maxShield, p.shield + st.shieldReg * dt);
   }
   if (p.shield > p.maxShield) p.shield = p.maxShield;
@@ -2380,24 +2554,25 @@ function updatePlayer(dt) {
 }
 
 function spawnLogic(dt) {
+  const th = threat();
   if (G.bossSpawned) {
-    // light trickle during boss fight
-    G.spawnTimer -= dt * .35;
+    G.spawnTimer -= dt * .45;
   } else {
-    G.spawnTimer -= dt;
+    G.spawnTimer -= dt * th.spawn;
   }
   const ramp = clamp(G.sectorT / G.sector.dur, 0, 1);
-  const rate = Math.max(.3, (.88 - ramp * .5) * (G.bossSpawned ? 2.2 : 1));
+  const rate = Math.max(.34, (1.06 - ramp * .55) * (G.bossSpawned ? 2.2 : 1));
   if (G.spawnTimer <= 0) {
     G.spawnTimer = rate * rnd(1.1, .78);
-    const group = (Math.random() < .5 ? 2 : 1) + (Math.random() < .45 + ramp * .4 ? 1 : 0) + (ramp > .5 && Math.random() < .35 ? 1 : 0);
+    const group = (Math.random() < .5 ? 2 : 1) + (Math.random() < .45 + ramp * .4 ? 1 : 0)
+      + (ramp > .5 && Math.random() < .35 ? 1 : 0) + (th.hp > 1.9 ? 1 : 0) + (th.hp > 3.4 ? 1 : 0);
     for (let i = 0; i < group; i++) spawnFromRing();
   }
   // a converging pack every 17s — the "vampire swarm" beat
   const packIdx = Math.floor(G.sectorT / 17);
   if (packIdx > 0 && !G.flags['pack' + packIdx] && !G.bossSpawned) {
     G.flags['pack' + packIdx] = true;
-    const n = 5 + packIdx * 2;
+    const n = 4 + packIdx * 2 + Math.min(4, Math.floor(th.hp * 1.5));
     const base = rnd(TAU);
     for (let i = 0; i < n; i++) {
       const e = spawnFromRing(null, false, base + (i / n) * .9);
@@ -2405,15 +2580,27 @@ function spawnLogic(dt) {
     }
     toast('적 편대 접근 · ' + n + '기');
   }
-  // elite squad every 24s
-  if (!G.flags['elite' + Math.floor(G.sectorT / 24)] && G.sectorT > 24 && !G.bossSpawned) {
-    G.flags['elite' + Math.floor(G.sectorT / 24)] = true;
+  // elite squad: cadence tightens as the run heats up
+  const eliteEvery = Math.max(13, 24 - G.sectorIdx * 3);
+  const eliteIdx = Math.floor(G.sectorT / eliteEvery);
+  if (!G.flags['elite' + eliteIdx] && G.sectorT > eliteEvery && !G.bossSpawned) {
+    G.flags['elite' + eliteIdx] = true;
     const type = pick(G.sector.elites);
-    for (let i = 0; i < 3; i++) {
+    const nElite = 2 + G.sectorIdx;
+    for (let i = 0; i < nElite; i++) {
       const e = spawnFromRing(type, true);
       if (e) e.hp *= .8;
     }
     toast('정예 편대 접근 · ' + (ENEMIES[type].name));
+  }
+  // hunters: elites that dive at the mothership once the fleet snowballs
+  const huntEvery = 30;
+  const huntIdx = Math.floor(G.sectorT / huntEvery);
+  if (th.hp > 2.1 && !G.flags['hunt' + huntIdx] && G.sectorT > huntEvery && !G.bossSpawned) {
+    G.flags['hunt' + huntIdx] = true;
+    const type = pick(G.sector.elites);
+    for (let i = 0; i < 2; i++) { const e = spawnFromRing(type, true, G.player.angle + Math.PI + rnd(.5, -.5)); if (e) e.speed *= 1.18; }
+    toast('추격자 편대 · ' + ENEMIES[type].name, 1400);
   }
   // boss
   if (!G.bossSpawned && G.sectorT >= G.sector.dur) {
@@ -2490,13 +2677,6 @@ function fireWeapon(w, st, tgt) {
     }
     muzzle(mount.x, mount.y, baseA);
     Sfx.shoot('plasma');
-  } else if (w.id === 'pulse') {
-    const n = st.count;
-    for (let i = 0; i < n; i++) {
-      const a = baseA + rnd(.06, -.06);
-      mkBullet(mount.x, mount.y, a, st.speed, { r: 5, spr: 'p_bolt', scale: .8 });
-    }
-    Sfx.shoot('pulse');
   } else if (w.id === 'torpedo') {
     mkBullet(mount.x, mount.y, baseA, st.speed, { r: 8, spr: 'p_torp', scale: 1.2 });
     muzzle(mount.x, mount.y, baseA, 1.1);
@@ -2619,7 +2799,7 @@ function updateEnemies(dt) {
         }
         e.shotT -= dt;
         if (e.shotT <= 0) {
-          e.shotT = e.def.shot || 2.2;
+          e.shotT = (e.def.shot || 2.2) * (e.shotMul || 1);
           enemyShot(e, a, 260, 8, '#ff8b6b');
           if (e.type === 'raider') {
             enemyShot(e, a - .18, 250, 8, '#ff8b6b');
@@ -2631,7 +2811,7 @@ function updateEnemies(dt) {
         if (d > want) { e.x += Math.cos(a) * e.speed * dt; e.y += Math.sin(a) * e.speed * dt; }
         e.shotT -= dt;
         if (e.shotT <= 0) {
-          e.shotT = e.def.shot || 3.4;
+          e.shotT = (e.def.shot || 3.4) * (e.shotMul || 1);
           for (let i = 0; i < 3; i++) spawnEnemy('drone', e.x + rnd(30, -30), e.y + rnd(30, -30));
         }
         if (Math.random() < dt * 2) addPart(e.x, e.y, rnd(30, -30), rnd(30, -30), .8, 3, 'rgba(200,130,255,.5)', 'bubble');
@@ -2646,7 +2826,7 @@ function updateEnemies(dt) {
     if (!e.boss) {
       const rr = e.r + p.radius;
       if (dist2(e.x, e.y, p.x, p.y) < rr * rr) {
-        hurtPlayer(e.dmg, e.x, e.y);
+        hurtPlayer(e.dmg * .6, e.x, e.y);
         e.hp -= 18; e.flash = 1;
         if (e.hp <= 0) damageEnemy(e, 1, false, p.x, p.y);
         const a2 = angTo(p.x, p.y, e.x, e.y);
@@ -2659,10 +2839,12 @@ function updateEnemies(dt) {
 }
 
 function enemyShot(e, a, speed, dmg, color, opts = {}) {
+  const r = opts.r || 7;
   G.ebullets.push({
     x: e.x + Math.cos(a) * e.r * .7, y: e.y + Math.sin(a) * e.r * .7,
-    vx: Math.cos(a) * speed, vy: Math.sin(a) * speed, r: opts.r || 7,
-    dmg: dmg || e.dmg * .7, life: opts.life || 3.4, color, kind: opts.kind || 'orb', dead: false
+    vx: Math.cos(a) * speed, vy: Math.sin(a) * speed, r, a,
+    dmg: dmg || e.dmg * .7, life: opts.life || 3.4, color, kind: opts.kind || 'orb',
+    spr: opts.spr || (r >= 9 ? 'p_enemy_big' : r >= 7 ? 'p_enemy' : 'p_enemy_sting'), dead: false
   });
 }
 
@@ -2689,7 +2871,7 @@ function updateBoss(e, dt) {
     const key = e.bossKey;
     const hpr = e.hp / e.maxHp;
     // global attack cadence
-    if (e.atkT > 1.9) {
+    if (e.atkT > 1.9 * (e.cadence || 1) * (hpr < .5 ? .84 : 1)) {
       e.atkT = 0;
       if (key === 'leviathan') {
         const n = hpr < .5 ? 18 : 12;
@@ -2950,179 +3132,187 @@ function updateSkill(dt) {
   if (G.skillCd > 0) G.skillCd = Math.max(0, G.skillCd - dt);
 }
 
-/* ---------------- level up ---------------- */
-function cardPool() {
-  const pool = [];
-  const owned = new Set(G.weapons.map(w => w.id));
-  const freeSlot = SLOTS.some(s => !G.slots[s.id]);
-  for (const id of WEAPON_IDS) {
-    const w = G.weapons.find(w => w.id === id);
-    if (w) {
-      if (w.level < 6) pool.push({ kind: 'weapon', id, level: w.level + 1, cur: w.level });
-    } else if (freeSlot && G.weapons.length < 4) {
-      pool.push({ kind: 'weapon', id, level: 1, isNew: true });
-    }
-  }
-  for (const [id, p] of Object.entries(PASSIVES)) {
-    const lv = G.passives[id] || 0;
-    if (id === 'repair') {
-      if (G.player && G.player.hull < G.player.maxHull * .7) pool.push({ kind: 'passive', id });
-    } else if (lv < p.max) pool.push({ kind: 'passive', id, level: lv + 1, cur: lv, isNew: lv === 0 });
-  }
-  return pool;
+/* ---------------- skill tree (level up) ---------------- */
+function nodeReqOk(n) {
+  return (n.req || []).every(([id, lv]) => treeLv(id) >= lv);
 }
+function nodeAvail(n) { return nodeReqOk(n) && treeLv(n.id) < n.max; }
 
-/* fleet-side cards: squadron upgrades + design unlocks, always one per level-up */
-function fleetCardPool() {
-  const out = [];
-  for (const [id, P] of Object.entries(FLEET_PASSIVES)) {
-    const lv = G.fleetLv[id] || 0;
-    if (P.instant) {
-      if (id === 'repair' && !G.fleet.length) continue;
-      out.push({ kind: 'fleet', id });
-    } else if (lv < P.max) {
-      out.push({ kind: 'fleet', id, level: lv + 1, cur: lv, isNew: lv === 0 });
-    }
-  }
-  for (const id of Object.keys(HULLS)) if (!G.unlocked.hulls.includes(id)) out.push({ kind: 'unlock', what: 'hull', id });
-  for (const id of Object.keys(ALLY_WEAPONS)) if (!G.unlocked.weapons.includes(id)) out.push({ kind: 'unlock', what: 'weapon', id });
-  for (const id of Object.keys(AI_CHIPS)) if (!G.unlocked.chips.includes(id)) out.push({ kind: 'unlock', what: 'chip', id });
-  return out;
+function grantPoints(n) {
+  G.treePoints += n;
+  renderTreePts();
 }
 
 function openLevelUp() {
   if (G.state !== 'battle') return;
   hideCoach(true);
-  G.levelQueue.pop();
-  G.state = 'levelup';
-  G.cards = makeCards(3);
-  renderCards();
-  show('screen-levelup', true);
+  const levels = Math.max(1, G.levelQueue.length);
+  G.levelQueue = [];
+  let pts = levels;
+  for (let l = 0; l < levels; l++) pts += (G.level - l) % 5 === 0 ? 1 : 0;
+  grantPoints(pts);
+  G.treeReturn = 'battle';
+  G.state = 'tree';
+  openTree();
   Sfx.level();
 }
 
-function makeCards(n) {
-  const pool = cardPool();
-  const fpool = fleetCardPool();
-  const out = [];
-  if (fpool.length) out.push(fpool.splice(Math.floor(Math.random() * fpool.length), 1)[0]);
-  const rest = pool.concat(fpool);
-  while (out.length < n && rest.length) {
-    const i = Math.floor(Math.random() * rest.length);
-    out.push(rest.splice(i, 1)[0]);
-  }
-  if (!out.length) out.push({ kind: 'passive', id: 'repair' });
-  return out;
+function syncUnlocks() {
+  const e = treeLv('fleetE');
+  const w = ['vector', 'harpoon'];
+  if (e >= 1) w.push('flak');
+  if (e >= 2) w.push('beam');
+  const h = ['scout', 'destroyer', 'lancer'];
+  const c = ['assault', 'escort'];
+  if (treeHas('fleetF')) { h.push('tender'); c.push('support'); }
+  G.unlocked.hulls = h; G.unlocked.weapons = w; G.unlocked.chips = c;
+  if (!w.includes(fabDesign.weapon)) fabDesign.weapon = 'vector';
+  if (!h.includes(fabDesign.hull)) fabDesign.hull = 'scout';
+  if (!c.includes(fabDesign.chip)) fabDesign.chip = 'assault';
 }
 
-function renderCards() {
-  const wrap = $('cards');
-  setText('lvSub', `${FACTIONS[G.faction].name} · 레벨 ${G.level} — 모함 또는 편대 개조 카드를 선택하세요`);
-  const edi = Math.floor(G.edilium);
-  setText('lvBal', edi + ' E');
-  const bw = $('lvBalWrap');
-  if (bw) bw.classList.toggle('low', edi < G.rerollCost);
-  const rr = $('btnReroll');
-  if (rr) {
-    const can = edi >= G.rerollCost;
-    rr.disabled = !can;
-    rr.textContent = `리롤 · ${G.rerollCost} E` + (can ? '' : ' · 부족');
-    rr.title = can ? '카드를 새로 뽑습니다' : `에딜륨 ${G.rerollCost - edi}E 부족`;
+function openTree() {
+  if (!G.player) return;
+  if (G.state === 'dock') G.treeReturn = 'dock';
+  else if (G.state !== 'tree') G.treeReturn = G.state === 'battle' ? 'battle' : (G.treeReturn || 'battle');
+  G.state = 'tree';
+  renderTree();
+  show('screen-tree', true);
+  Sfx.ui();
+}
+
+function closeTree() {
+  if (G.state !== 'tree') return;
+  show('screen-tree', false);
+  if (G.treeReturn === 'dock' && G.player) {
+    G.state = 'dock';
+    renderDock();
+    if (!dockRaf) dockRaf = requestAnimationFrame(dockLoop);
+  } else {
+    G.state = 'battle';
+    lastFrame = performance.now();
   }
-  wrap.innerHTML = G.cards.map((c, i) => {
-    let name, iconId, levelTxt, desc, isNew = !!c.isNew, tagline = '모함 개조';
-    if (c.kind === 'weapon') {
-      const W = WEAPONS[c.id];
-      const ownedW = G.weapons.find(x => x.id === c.id);
-      const curLv = c.cur ?? (ownedW ? ownedW.level : 0);
-      const nextLv = c.level ?? (curLv + 1);
-      isNew = c.isNew ?? !ownedW;
-      name = W.name; iconId = W.icon;
-      levelTxt = isNew ? '새 무장' : `LV ${curLv} → ${nextLv}`;
-      desc = W.desc + (nextLv >= 3 ? ' <span style="color:#ffd479">투사체 수 증가</span>' : '');
-      tagline = isNew ? '무장고에 추가 · 슬롯 장착 필요' : '기존 무기 강화';
-    } else if (c.kind === 'fleet') {
-      const P = FLEET_PASSIVES[c.id];
-      const curLv = c.cur ?? (G.fleetLv[c.id] || 0);
-      const nextLv = c.level ?? (curLv + 1);
-      isNew = c.isNew ?? (curLv === 0);
-      name = P.name; iconId = P.icon; desc = P.desc;
-      levelTxt = P.instant ? '즉시 효과' : (isNew ? '새 편대 개조' : `LV ${curLv} → ${nextLv}`);
-      tagline = '함대 개조 · 아군 유닛 전체 적용';
-    } else if (c.kind === 'unlock') {
-      const S = c.what === 'hull' ? HULLS[c.id] : c.what === 'weapon' ? ALLY_WEAPONS[c.id] : AI_CHIPS[c.id];
-      name = S.name;
-      iconId = c.what === 'hull' ? 'fleet' : c.what === 'weapon' ? (S.icon || 'rail') : S.icon;
-      desc = S.desc;
-      levelTxt = '설계 해금';
-      tagline = c.what === 'hull' ? '신규 선체 · 함대 도크에서 생산' : c.what === 'weapon' ? '신규 아군 무장' : '신규 AI 칩';
-      isNew = true;
-    } else {
-      const P = PASSIVES[c.id];
-      const curLv = c.cur ?? (G.passives[c.id] || 0);
-      const nextLv = c.level ?? (curLv + 1);
-      isNew = c.isNew ?? (curLv === 0);
-      name = P.name; iconId = P.icon;
-      levelTxt = c.id === 'repair' ? '즉시 수리' : (isNew ? '새 개조' : `LV ${curLv} → ${nextLv}`);
-      desc = P.desc;
-    }
-    return `<button class="card ${isNew ? 'new' : ''}" data-i="${i}">
-      <span class="k">${i + 1}</span>
-      <div class="ic">${icon(iconId)}</div>
-      <div class="nm">${name}</div>
-      <div class="lv">${levelTxt}</div>
-      <div class="ds">${desc}</div>
-      <div class="tagline">${tagline}</div>
+  updateFleetBar(true);
+}
+
+function spendNode(id) {
+  const n = TREE_NODES[id];
+  if (!n) return;
+  if (treeLv(id) >= n.max) return;
+  if (!nodeReqOk(n)) { toast('선행 노드가 필요합니다'); Sfx.denied(); return; }
+  if (G.treePoints <= 0) { toast('숙련 포인트가 없습니다'); Sfx.denied(); const b = $('btnTreeDone'); if (b) b.classList.add('pulse'); return; }
+  G.tree[id] = treeLv(id) + 1;
+  G.treePoints--; G.treeTotal++;
+  if (n.tab === 'fleet' && (id === 'fleetE' || id === 'fleetF')) syncUnlocks();
+  if (id === 'hullD') G.powerMax = 8 + treeLv('hullD');
+  if (id === 'hullA' || id === 'hullEVO') {
+    const mh = playerMaxHull();
+    G.player.hull = Math.min(mh, G.player.hull + Math.max(0, mh - G.player.maxHull));
+    G.player.maxHull = mh;
+  }
+  G.player.maxShield = playerStats().shieldCap;
+  if (treeHas('fleetC')) healFleetRatio(0); // maxHp recomputed in updateFleet
+  Sfx.ui();
+  toast(n.name + ' ' + treeLv(id) + '/' + n.max, 900);
+  renderTree();
+}
+
+function resetTree() {
+  const spent = G.treeTotal || 0;
+  if (!spent) { toast('회수할 포인트가 없습니다'); Sfx.denied(); return; }
+  G.tree = {}; G.powerMax = 8; G.treePoints += spent; G.treeTotal = 0;
+  syncUnlocks();
+  G.player.maxHull = playerMaxHull();
+  G.player.hull = Math.min(G.player.maxHull, Math.max(1, G.player.hull));
+  G.player.maxShield = playerStats().shieldCap;
+  G.player.shield = Math.min(G.player.shield, G.player.maxShield);
+  Sfx.tone(520, .18, 'triangle', .08, 220);
+  toast('숙련 포인트 ' + spent + ' 회수');
+  renderTree();
+}
+
+function renderTreePts() {
+  setText('treePts', G.treePoints);
+  setText('treeLv', G.level);
+  const b = $('btnTree');
+  if (b) b.classList.toggle('glow', G.treePoints > 0);
+}
+
+function renderTree() {
+  const tab = G.treeTab || 'hull';
+  const T = TREE[tab];
+  const tabs = $('treeTabs');
+  tabs.innerHTML = TREE_TABS.map(k => {
+    const t = TREE[k];
+    const spent = t.nodes.reduce((a, n) => a + treeLv(n.id), 0);
+    const max = t.nodes.reduce((a, n) => a + n.max, 0);
+    return `<button class="ttab ${k === tab ? 'sel' : ''}" data-tab="${k}" style="--tc:${t.color}">
+      <b>${t.name}</b><small>${t.en} · ${spent}/${max}</small></button>`;
+  }).join('');
+  tabs.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => {
+    G.treeTab = b.dataset.tab; Sfx.ui(); renderTree();
+  }));
+
+  const grid = $('treeGrid');
+  grid.innerHTML = T.nodes.map(n => {
+    const lv = treeLv(n.id), ok = nodeReqOk(n), maxed = lv >= n.max;
+    const can = ok && !maxed && G.treePoints > 0;
+    const cls = ['tnode', n.evol ? 'evol' : '', !ok ? 'locked' : '', maxed ? 'max' : '', can ? 'can' : '', lv > 0 ? 'has' : ''].join(' ');
+    const pips = Array.from({ length: n.max }, (_, i) => `<i class="${i < lv ? 'on' : ''}"></i>`).join('');
+    return `<button class="${cls}" data-node="${n.id}" style="grid-column:${n.col + 1};grid-row:${n.row + 1};--tc:${T.color}">
+      <span class="ti">${icon(n.icon)}</span>
+      <span class="tn">${n.name}</span>
+      <span class="tl">${n.evol ? '진화' : lv + '/' + n.max}</span>
+      <span class="tp">${pips}</span>
     </button>`;
   }).join('');
-  wrap.querySelectorAll('.card').forEach(el => {
-    el.addEventListener('click', () => chooseCard(parseInt(el.dataset.i, 10)));
-  });
+  grid.querySelectorAll('[data-node]').forEach(b => b.addEventListener('click', () => {
+    const n = TREE_NODES[b.dataset.node];
+    setText('treeDesc', (n ? n.name + ' · ' + n.desc(treeLv(n.id) + (treeLv(n.id) < n.max ? 1 : 0)) : ''));
+    spendNode(b.dataset.node);
+    drawTreeLines();
+  }));
+
+  const first = T.nodes.find(n => treeLv(n.id) > 0) || T.nodes[0];
+  setText('treeDesc', first.name + ' · ' + first.desc(Math.max(1, treeLv(first.id))));
+  renderTreePts();
+  requestAnimationFrame(drawTreeLines);
 }
 
-function chooseCard(i) {
-  const c = G.cards[i];
-  if (!c) return;
-  if (c.kind === 'weapon') {
-    const w = G.weapons.find(w => w.id === c.id);
-    if (w) { w.level = Math.min(6, w.level + 1); toast(WEAPONS[c.id].name + ' LV' + w.level); }
-    else {
-      const free = SLOTS.find(s => !G.slots[s.id]);
-      const nw = addWeapon(c.id, free ? free.id : null);
-      toast(WEAPONS[c.id].name + ' 획득' + (free ? ' · ' + free.name + ' 장착' : ' · 도크에서 장착'));
+function drawTreeLines() {
+  const grid = $('treeGrid'), cv = $('treeLines');
+  if (!grid || !cv) return;
+  const g = grid.getBoundingClientRect();
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = Math.round(g.width * dpr); cv.height = Math.round(g.height * dpr);
+  cv.style.width = g.width + 'px'; cv.style.height = g.height + 'px';
+  const c = cv.getContext('2d');
+  c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  c.clearRect(0, 0, g.width, g.height);
+  const T = TREE[G.treeTab || 'hull'];
+  const pos = {};
+  grid.querySelectorAll('[data-node]').forEach(el => {
+    const r = el.getBoundingClientRect();
+    pos[el.dataset.node] = { x: r.left - g.left + r.width / 2, y: r.top - g.top + r.height / 2, w: r.width, h: r.height };
+  });
+  c.lineWidth = 2;
+  for (const n of T.nodes) {
+    for (const [rid, lv] of (n.req || [])) {
+      const a = pos[rid], b = pos[n.id];
+      if (!a || !b) continue;
+      const met = treeLv(rid) >= lv;
+      c.strokeStyle = met ? T.color : 'rgba(120,160,180,.28)';
+      c.globalAlpha = met ? .55 : .5;
+      c.setLineDash(met ? [] : [4, 4]);
+      c.beginPath();
+      c.moveTo(a.x, a.y + a.h * .28);
+      const my = (a.y + b.y) / 2;
+      c.lineTo(a.x, my); c.lineTo(b.x, my); c.lineTo(b.x, b.y - b.h * .28);
+      c.stroke();
     }
-  } else if (c.kind === 'fleet') {
-    const P = FLEET_PASSIVES[c.id];
-    if (!P) return;
-    G.fleetLv[c.id] = (G.fleetLv[c.id] || 0) + 1;
-    if (P.apply) P.apply(G);
-    if (c.id === 'reinforce') {
-      const made = reinforceFleet(2);
-      toast(made ? '긴급 증원 · ' + made + '기 사출' : '함대 정원이 가득 찼습니다');
-    } else if (c.id === 'repair') {
-      repairFleetAll();
-      toast('편대 정비 완료');
-    } else toast(P.name + ' 적용');
-    updateFleetBar(true);
-  } else if (c.kind === 'unlock') {
-    const arr = c.what === 'hull' ? G.unlocked.hulls : c.what === 'weapon' ? G.unlocked.weapons : G.unlocked.chips;
-    if (!arr.includes(c.id)) arr.push(c.id);
-    const nm = (c.what === 'hull' ? HULLS : c.what === 'weapon' ? ALLY_WEAPONS : AI_CHIPS)[c.id].name;
-    toast(nm + ' 설계 해금 · 도크에서 생산 가능', 2200);
-  } else {
-    const P = PASSIVES[c.id];
-    if (!P) return;
-    G.passives[c.id] = (G.passives[c.id] || 0) + 1;
-    if (P.apply) P.apply(G);
-    if (c.id === 'reactor') { G.powerMax += 1; }
-    toast(P.name + ' 적용');
   }
-  Sfx.ui();
-  show('screen-levelup', false);
-  if (G.levelQueue.length) {
-    G.state = 'battle';
-    setTimeout(() => { if (G.state === 'battle') openLevelUp(); }, 160);
-  } else { G.state = 'battle'; lastFrame = performance.now(); }
+  c.globalAlpha = 1;
+  c.setLineDash([]);
 }
 
 /* ---------------- sector clear / dock flow ---------------- */
@@ -3262,13 +3452,12 @@ function setupUI() {
     toast('선체 수리 완료');
     renderDock();
   });
-  $('btnReroll').addEventListener('click', () => {
-    if (G.edilium < G.rerollCost) { toast('에딜륨이 부족합니다'); Sfx.denied(); return; }
-    G.edilium -= G.rerollCost;
-    G.cards = makeCards(3);
-    renderCards();
-    Sfx.ui();
-  });
+  $('btnTreeClose').addEventListener('click', () => closeTree());
+  $('btnTreeDone').addEventListener('click', () => closeTree());
+  $('btnTreeReset').addEventListener('click', () => resetTree());
+  $('btnTree').addEventListener('click', () => { if (G.state === 'battle' || G.state === 'dock') openTree(); });
+  const dt = $('btnDockTree');
+  if (dt) dt.addEventListener('click', () => openTree());
   setupFabricator();
 
   Input.onKey = e => {
@@ -3277,9 +3466,10 @@ function setupUI() {
       if (k === ' ' || k === 'Spacebar') { useSkill(); e.preventDefault(); }
       if (k === 'Tab') { e.preventDefault(); toggleDock(); }
       if (k === 'Escape') openPause();
+      if (k === 'k' || k === 'K') { e.preventDefault(); openTree(); }
       if (k === '1' || k === '2' || k === '3') producePreset(parseInt(k, 10) - 1);
-    } else if (G.state === 'levelup') {
-      if (k === '1' || k === '2' || k === '3') chooseCard(parseInt(k, 10) - 1);
+    } else if (G.state === 'tree') {
+      if (k === 'Escape') { e.preventDefault(); closeTree(); }
     } else if (G.state === 'dock') {
       if (k === 'Tab' || k === 'Escape') { e.preventDefault(); closeDock(); }
     } else if (G.state === 'pause') {
@@ -3298,7 +3488,7 @@ function toTitle() {
   hideCoach(true);
   G.state = 'title';
   show('screen-title', true);
-  ['screen-end', 'screen-dock', 'screen-levelup', 'screen-sector', 'screen-pause'].forEach(id => show(id, false));
+  ['screen-end', 'screen-dock', 'screen-tree', 'screen-sector', 'screen-pause'].forEach(id => show(id, false));
   $('bossbar').classList.remove('on');
 }
 
@@ -3462,30 +3652,47 @@ function renderSlots() {
   }));
 }
 
+function weaponCost(id) { return WEAPON_COST[id] || 0; }
+
 function renderWeapons() {
   const list = $('weaponList');
-  if (!G.weapons.length) { list.innerHTML = '<div style="font-size:10px;color:#4d7288;padding:6px">무장 없음 — 레벨업 카드로 무기를 획득하세요</div>'; return; }
-  list.innerHTML = G.weapons.map((w, i) => {
-    const W = WEAPONS[w.id];
-    const equipped = w.slot ? SLOTS.find(s => s.id === w.slot) : null;
-    const s = weaponStats(w);
-    const dps = Math.round(s.dmg * (s.count || 1) / Math.max(.05, s.cd));
-    return `<button class="wrow ${w.slot === selectedSlot ? 'on' : ''}" data-i="${i}">
+  if (!list) return;
+  const slotName = (SLOTS.find(s => s.id === selectedSlot) || SLOTS[0]).name;
+  list.innerHTML = WEAPON_IDS.map(id => {
+    const W = WEAPONS[id];
+    const w = G.weapons.find(x => x.id === id);
+    const equipped = w && w.slot ? SLOTS.find(s => s.id === w.slot) : null;
+    const s = w ? weaponStats(w) : null;
+    const dps = s ? Math.round(s.dmg * (s.count || 1) / Math.max(.05, s.cd)) : 0;
+    const cost = weaponCost(id);
+    const poor = !w && G.edilium < cost;
+    return `<button class="wrow ${w && w.slot === selectedSlot ? 'on' : ''} ${w ? '' : 'store'} ${poor ? 'poor' : ''}" data-id="${id}">
       <div class="ic" style="color:${W.color}">${icon(W.icon)}</div>
-      <div><div class="nm">${W.name}</div>
+      <div><div class="nm">${W.name}<span class="role">${W.role || ''}</span></div>
         <div class="ds">${W.desc}</div></div>
-      <div style="text-align:right"><div class="lv">Lv ${w.level} · DPS ${dps}</div>
-        <div class="ds">사거리 ${Math.round(s.range)} · ${equipped ? equipped.name : '미장착'}</div></div>
+      <div style="text-align:right"><div class="lv">${w ? 'Lv ' + w.level + ' · DPS ' + dps : '미보유 · ' + cost + ' E'}</div>
+        <div class="ds">${w ? '사거리 ' + Math.round(s.range) + ' · ' + (equipped ? equipped.name : '미장착') : '도크에서 설치'}</div></div>
     </button>`;
   }).join('');
   list.querySelectorAll('.wrow').forEach(el => el.addEventListener('click', () => {
-    const w = G.weapons[parseInt(el.dataset.i, 10)];
-    equipWeapon(w, selectedSlot);
-    Sfx.ui();
-    toast(`${WEAPONS[w.id].name} → ${SLOTS.find(s => s.id === selectedSlot).name}`);
+    const id = el.dataset.id;
+    let w = G.weapons.find(x => x.id === id);
+    if (!w) {
+      const cost = weaponCost(id);
+      if (G.edilium < cost) { toast('에딜륨 부족 · ' + cost + 'E'); Sfx.denied(); return; }
+      const free = SLOTS.find(sl => !G.slots[sl.id]);
+      G.edilium -= cost;
+      w = addWeapon(id, free ? free.id : selectedSlot);
+      Sfx.tone(680, .16, 'triangle', .08, 240);
+      toast(`${WEAPONS[id].name} 설치 · ${cost}E`, 1400);
+    } else {
+      equipWeapon(w, selectedSlot);
+      Sfx.ui();
+      toast(`${WEAPONS[id].name} → ${slotName}`);
+    }
     renderDock();
   }));
-  setText('wepHint', `${SLOTS.find(s => s.id === selectedSlot).name} 선택됨`);
+  setText('wepHint', `${slotName} · 무장고에서 설치/교체`);
 }
 
 function renderReactor() {
@@ -3629,13 +3836,13 @@ function drawDock(time) {
         g.fillStyle = 'rgba(111,233,255,.10)';
         g.strokeStyle = 'rgba(111,233,255,.4)';
         g.beginPath();
-        if (sl.id === 'turret') g.arc(0, 0, 86, 0, TAU);
-        else if (sl.id === 'bow') g.arc(0, 0, 112, -.5, .5);
-        else if (sl.id === 'stern') g.arc(0, 0, 104, Math.PI - .55, Math.PI + .55);
+        if (sl.id === 'turret') g.arc(0, 0, 58, 0, TAU);
+        else if (sl.id === 'bow') g.arc(0, 0, 70, -.5, .5);
+        else if (sl.id === 'stern') g.arc(0, 0, 66, Math.PI - .55, Math.PI + .55);
         else {
-          g.arc(0, 0, 92, -Math.PI / 2 - .32, -Math.PI / 2 + .32);
+          g.arc(0, 0, 64, -Math.PI / 2 - .32, -Math.PI / 2 + .32);
           g.moveTo(0, 0);
-          g.arc(0, 0, 92, Math.PI / 2 - .32, Math.PI / 2 + .32);
+          g.arc(0, 0, 64, Math.PI / 2 - .32, Math.PI / 2 + .32);
         }
         g.fill(); g.stroke();
         g.restore();
@@ -3711,7 +3918,7 @@ function drawDock(time) {
    ============================================================ */
 
 let dockTab = 'ship';
-let fabDesign = { hull: 'scout', weapon: 'pulse', chip: 'escort' };
+let fabDesign = { hull: 'scout', weapon: 'vector', chip: 'escort' };
 let fabPresetSel = 0;
 let fabRaf = 0;
 
@@ -3940,7 +4147,7 @@ function saveFabToPreset(i) {
 function renderRoster() {
   const row = $('fleetRoster');
   if (!row) return;
-  setText('rosterCap', `${G.fleet.length}/${G.fleetMods.cap}` + (G.buildQueue.length ? ` · 건조 +${G.buildQueue.length}` : ''));
+  setText('rosterCap', `${G.fleet.length}/${fleetCap()}` + (G.buildQueue.length ? ` · 건조 +${G.buildQueue.length}` : ''));
   const parts = [];
   for (const b of G.buildQueue) {
     const h = HULLS[b.hull];
@@ -4078,7 +4285,7 @@ function drawFab(time) {
   g.fillText((ALLY_WEAPONS[fabDesign.weapon] || ALLY_WEAPONS.pulse).name + ' · ' + (AI_CHIPS[fabDesign.chip] || AI_CHIPS.assault).name, W - 18, 41);
 
   // capacity pips
-  const cap = G.fleetMods.cap;
+  const cap = fleetCap();
   const pipW = 8, gap = 4;
   const totalW = cap * (pipW + gap) - gap;
   let px = W / 2 - totalW / 2;
@@ -4133,7 +4340,7 @@ function producePreset(i) {
 
 function updateFleetBar(force) {
   if (!G.player) return;
-  setText('fbCount', `${G.fleet.length}/${G.fleetMods.cap}`);
+  setText('fbCount', `${G.fleet.length}/${fleetCap()}`);
   const q = $('fbQueue');
   if (q) {
     let s = '';
@@ -4308,6 +4515,21 @@ function drawSea(W, H, cam, sx, sy) {
   }
   ctx.restore();
 
+  // deep-water particulate: tiled star layer from the Void environment pack
+  const dust = SPR.bg_dust0;
+  if (dust) {
+    ctx.save();
+    ctx.globalAlpha = G.sectorIdx === 1 ? .30 : .22;
+    const sc = 1.35;
+    const tw = dust.w * sc, th = dust.h * sc;
+    const ox = (-(cam.x * .06) % tw) - tw, oy = (-(cam.y * .05 + TMP.t * 2) % th) - th;
+    for (let x = ox; x < W + tw; x += tw)
+      for (let y = oy; y < H + th; y += th) {
+        ctx.drawImage(dust.img, x, y, tw, th);
+      }
+    ctx.restore();
+  }
+
   // ambient motes (screen space)
   if (WORLD.motes.length) {
     ctx.save();
@@ -4347,27 +4569,25 @@ function drawProps(cam) {
     ctx.restore();
 
     if (p.type === 'vent') {
-      // plume
-      ctx.save();
-      ctx.globalCompositeOperation = 'lighter';
-      for (let i = 0; i < 3; i++) {
-        const ph = (TMP.t * .4 + i * .33 + p.plume) % 1;
-        const y = p.y - 44 * p.s - ph * 90;
-        const r = 8 + ph * 26;
-        const gg = ctx.createRadialGradient(p.x, y, 1, p.x, y, r);
-        gg.addColorStop(0, `rgba(255,160,90,${.22 * (1 - ph)})`);
-        gg.addColorStop(1, 'rgba(255,120,40,0)');
-        ctx.fillStyle = gg;
-        ctx.beginPath(); ctx.arc(p.x, y, r, 0, TAU); ctx.fill();
+      // 열수 분출공: 불꽃 프레임을 순환시켜 수증기 기둥을 만든다
+      const fr = SPR['bg_flame' + (Math.floor(TMP.t * 7 + p.plume) % 3)];
+      if (fr) {
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.globalAlpha = .55 + .25 * Math.sin(TMP.t * 3 + p.plume);
+        ctx.translate(p.x, p.y - 10 * p.s);
+        ctx.rotate(Math.PI / 2);
+        const k = p.s * .9;
+        ctx.drawImage(fr.img, -fr.w * k / 2, -fr.h * k, fr.w * k, fr.h * k);
+        ctx.restore();
       }
-      ctx.restore();
     }
     if (p.type === 'ruin' && p.glow) {
       ctx.save();
       ctx.globalCompositeOperation = 'lighter';
-      const gl = .09 + .04 * Math.sin(TMP.t * 1.2 + p.x);
+      const gl = .10 + .05 * Math.sin(TMP.t * 1.2 + p.x);
       ctx.fillStyle = G.sectorIdx === 2 ? `rgba(180,120,255,${gl})` : `rgba(120,240,230,${gl})`;
-      ctx.beginPath(); ctx.arc(p.x, p.y, 46 * p.s, 0, TAU); ctx.fill();
+      ctx.beginPath(); ctx.arc(p.x, p.y, 60 * p.s, 0, TAU); ctx.fill();
       ctx.restore();
     }
   }
@@ -4439,12 +4659,23 @@ function drawPlayer() {
   // shield bubble
   if (p.maxShield > 0 && p.shield > 1) {
     const k = p.shield / p.maxShield;
-    const rr = 62 * (1 + (1 - k) * .04);
+    const sp0 = SPR[FACTIONS[G.faction].ship];
+    const hullW = sp0 ? Math.max(sp0.w, sp0.h) * p.scale : 90;
+    const rr = hullW * .62 * (1 + (1 - k) * .04);
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
+    const shf = SPR['shield' + (Math.floor(TMP.t * 12) % 12)];
     const ring = ringSprite(G.faction === 'earth' ? 'rgba(120,200,255,.55)' : 'rgba(180,140,255,.55)');
     ctx.globalAlpha = .35 + k * .5;
     ctx.drawImage(ring, p.x - rr, p.y - rr, rr * 2, rr * 2);
+    if (shf) {
+      const sr = rr * 1.02;
+      ctx.globalAlpha = .10 + k * .24;
+      ctx.save();
+      ctx.translate(p.x, p.y); ctx.rotate(TMP.t * .5);
+      ctx.drawImage(shf.img, -sr, -sr, sr * 2, sr * 2);
+      ctx.restore();
+    }
     ctx.strokeStyle = `rgba(150,220,255,${.16 + k * .22})`;
     ctx.lineWidth = 1.4;
     ctx.beginPath(); ctx.arc(p.x, p.y, rr, 0, TAU); ctx.stroke();
@@ -4508,25 +4739,6 @@ function drawPlayer() {
   }
   ctx.restore();
 
-  // turret gun overlay
-  const tw = G.slots.turret;
-  if (tw) {
-    const st = weaponStats(tw);
-    const m = playerMountWorld('turret');
-    const tgt = nearestEnemy(p.x, p.y, st.range);
-    const aim = tgt ? angTo(m.x, m.y, tgt.x, tgt.y) : p.angle;
-    const mk = SPR['turret_base'], bar = SPR[G.faction === 'earth' ? 'turret_barrel' : 'turret_barrel_v'];
-    if (mk) {
-      const k = sc * 1.35;
-      ctx.save();
-      ctx.translate(m.x, m.y);
-      ctx.rotate(aim);
-      // barrel
-      if (bar) ctx.drawImage(bar.img, -bar.w * k * .5, -bar.h * k + 8 * k, bar.w * k, bar.h * k);
-      if (mk) ctx.drawImage(mk.img, -mk.w * k / 2, -mk.h * k / 2, mk.w * k, mk.h * k);
-      ctx.restore();
-    }
-  }
 }
 
 function drawEnemies() {
@@ -4637,12 +4849,20 @@ function drawEBullets() {
   ctx.globalCompositeOperation = 'lighter';
   for (const b of G.ebullets) {
     if (b.dead) continue;
-    const gg = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r * 3);
-    gg.addColorStop(0, 'rgba(255,255,255,.95)');
-    gg.addColorStop(.3, hexA(b.color, .85));
-    gg.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = gg;
-    ctx.beginPath(); ctx.arc(b.x, b.y, b.r * 3, 0, TAU); ctx.fill();
+    drawGlow(hexA(b.color, .30), b.x, b.y, b.r * 3.1, 1);
+    const spr = SPR[b.spr];
+    if (spr) {
+      ctx.save();
+      ctx.translate(b.x, b.y);
+      ctx.rotate(b.a || 0);
+      const k = 1.15;
+      ctx.globalAlpha = .96;
+      ctx.drawImage(spr.img, -spr.w * k / 2, -spr.h * k / 2, spr.w * k, spr.h * k);
+      ctx.restore();
+    } else {
+      ctx.fillStyle = b.color;
+      ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, TAU); ctx.fill();
+    }
   }
   ctx.restore();
 }
@@ -4691,6 +4911,18 @@ function drawFx() {
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
     if (f.kind === 'boom') {
+      const strip = f.big ? 'boom_big' : 'boom';
+      const nf = f.big ? 10 : 9;
+      const fr = SPR[strip + Math.min(nf - 1, Math.floor(k * nf))];
+      if (fr) {
+        const sc = (f.big ? 1.35 : 1.9) * f.size;
+        ctx.globalAlpha = Math.min(1, (1 - k) * 1.6);
+        ctx.save();
+        ctx.translate(f.x, f.y);
+        ctx.rotate((f.seed || 0));
+        ctx.drawImage(fr.img, -fr.w * sc / 2, -fr.h * sc / 2, fr.w * sc, fr.h * sc);
+        ctx.restore();
+      }
       // hot core -> cooling shock front
       const r = (18 + k * 54) * f.size;
       const gg = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, r);
@@ -4804,7 +5036,7 @@ function drawStick() {
 }
 
 function drawRadar(W, H) {
-  if (G.state !== 'battle' && G.state !== 'levelup' && G.state !== 'dock' && G.state !== 'pause') return;
+  if (G.state !== 'battle' && G.state !== 'tree' && G.state !== 'dock' && G.state !== 'pause') return;
   if (!G.player) return;
   const mob = W < 520;
   const r = mob ? 32 : 56;
@@ -5031,8 +5263,9 @@ function boot() {
     rafId = requestAnimationFrame(loop);
     setText('hintTxt', isMobile() ? '드래그로 이동 · 하단 버튼으로 유닛 생산 · 도크에서 설계' : 'WASD / 드래그로 이동 · SPACE 스킬 · TAB 도크 · 1·2·3 유닛 생산');
     window.__PT = {
-      G, SPR, SECTORS, WEAPONS, PASSIVES, FACTIONS, SLOTS, HULLS, ALLY_WEAPONS, AI_CHIPS,
-      startRun, beginSector, openDock, closeDock, chooseCard, openLevelUp,
+      G, SPR, SECTORS, WEAPONS, TREE, TREE_NODES, FACTIONS, SLOTS, HULLS, ALLY_WEAPONS, AI_CHIPS,
+      ENEMIES, BOSSES, threat, playerStats, playerMaxHull, fleetStats, fleetCap, treeLv, weaponStats, addWeapon, equipWeapon,
+      startRun, beginSector, openDock, closeDock, spendNode, openLevelUp, openTree, closeTree, resetTree,
       useSkill, spawnBoss, damageEnemy, spawnEnemy, banner,
       spawnFleetUnit, queueFleetUnit, fleetStats, updateFleet, reinforceFleet,
       setDockTab, renderFabricator, dockTab: () => dockTab,
