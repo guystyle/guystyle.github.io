@@ -1422,9 +1422,9 @@ const ENEMIES = {
 };
 
 const BOSSES = {
-  leviathan: { name: '해구 포식자 · 렙테스', spr: 'boss_leviathan', hp: 2600, dmg: 22, xp: 60, edi: 26, scale: 1.5 },
-  golem: { name: '열수 골렘 · 마그마', spr: 'boss_golem', hp: 3600, dmg: 26, xp: 80, edi: 34, scale: 1.42 },
-  ancient: { name: '심연의 프라펫', spr: 'boss_ancient', hp: 5200, dmg: 30, xp: 120, edi: 48, scale: 1.55 }
+  leviathan: { name: '해구 포식자 · 렙테스', spr: 'boss_leviathan', hp: 3200, dmg: 22, xp: 60, edi: 26, scale: 1.5 },
+  golem: { name: '열수 골렘 · 마그마', spr: 'boss_golem', hp: 4600, dmg: 26, xp: 80, edi: 34, scale: 1.42 },
+  ancient: { name: '심연의 프라펫', spr: 'boss_ancient', hp: 7000, dmg: 30, xp: 120, edi: 48, scale: 1.55 }
 };
 
 /* ---------------- sectors ---------------- */
@@ -1781,6 +1781,7 @@ function dropLoot(e) {
 function spawnEnemy(type, x, y, elite = false) {
   const def = ENEMIES[type];
   if (!def) return null;
+  if (G.enemies.length > 170) return null;   // keep the swarm bounded (perf + fairness)
   const th = threat();
   const sp = SPR[def.spr];
   const scale = (def.scale || 1) * SHIP_PX * (elite ? 1.18 : 1) * rnd(1.04, .96);
