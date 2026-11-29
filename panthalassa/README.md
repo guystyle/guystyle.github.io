@@ -68,7 +68,18 @@
 - 이펙트: 함선 파괴 시트(9~10프레임), 원형 실드(12프레임), 소행성 폭발, 열수 분출 화염
 - 소품: 소행성 6종 회전/색조 변형, 거대 암초, 잔해, 배경 성진(星塵) 레이어
 
-에셋 출처·라이선스·재빌드 방법은 [`assets/README.md`](assets/README.md).
+에셋 출처(모두 **CC0 1.0**):
+
+| 팩 | 저작 | 링크 |
+|---|---|---|
+| Void - Main Ship | Foozle (커미션: David) | https://foozlecc.itch.io/void-main-ship |
+| Void - Fleet Pack 1 Kla'ed | Foozle | https://foozlecc.itch.io/void-fleet-pack-1 |
+| Void - Fleet Pack 2 Nairan | Foozle | https://foozlecc.itch.io/void-fleet-pack-2 |
+| Void - Fleet Pack 3 Nautolan | Foozle | https://foozlecc.itch.io/void-fleet-pack-3 |
+| Void - Environment Pack | Foozle | https://foozlecc.itch.io/void-environment-pack |
+| Void - Pickups Pack | Foozle | https://foozlecc.itch.io/void-pickups-pack |
+
+라이선스 전문: https://creativecommons.org/publicdomain/zero/1.0/ · 재빌드 절차는 [`assets/README.md`](assets/README.md).
 
 ## 파일 구조
 ```
