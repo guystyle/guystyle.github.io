@@ -158,7 +158,8 @@ body.titlemode #hud{opacity:0;pointer-events:none}
 .fcard .ds{font-size:10.5px;line-height:1.55;color:#a8c8d8;margin-top:4px}
 .fcard .st{display:flex;gap:8px;margin-top:6px;font-size:9px;letter-spacing:.5px;color:var(--mut)}
 .fcard .st b{color:#d6f6ff;font-weight:500}
-.startRow{display:flex;align-items:center;gap:10px;margin-top:16px}
+.startRow{display:flex;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}
+.startRow .btn{white-space:nowrap}
 .btn{padding:11px 22px;font-size:12px;letter-spacing:3px;color:#05151d;
   background:linear-gradient(180deg,#9df4ff,#4ecbe6);border:1px solid #c8fbff;
   clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));
@@ -545,6 +546,7 @@ body.titlemode #hud{opacity:0;pointer-events:none}
   .fcard .ds{font-size:9.5px;line-height:1.45}
   .fcard .st{font-size:8px;gap:6px;margin-top:4px}
   .startRow{margin-top:10px;gap:8px}
+  .startRow span{flex:1 1 100%;font-size:8.5px}
   .startRow .btn{padding:9px 18px;font-size:11px}
   .startRow span{font-size:8.5px}
   .brand-txt b{font-size:11px}
