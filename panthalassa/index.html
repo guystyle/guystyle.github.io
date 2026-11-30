@@ -31,6 +31,67 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
 #vignette{position:absolute;inset:0;pointer-events:none;z-index:2;
   background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(0,4,8,.65) 100%)}
 
+
+/* ================= TITLE (cinematic restyle) ================= */
+#screen-title.overlay{background:radial-gradient(ellipse at 30% 40%,rgba(2,14,22,.30),rgba(0,3,6,.86) 78%);align-items:stretch;justify-content:center;padding:0}
+#screen-title .titlePanel{max-width:1280px;margin:auto;display:grid;grid-template-columns:1.08fr .92fr;gap:34px;
+  padding:34px 40px 26px;background:linear-gradient(115deg,rgba(4,16,24,.88) 0%,rgba(3,12,18,.68) 52%,rgba(2,9,14,.34) 100%);
+  border:1px solid rgba(111,233,255,.16);box-shadow:0 40px 120px rgba(0,0,0,.75),inset 0 1px 0 rgba(150,240,255,.10);
+  backdrop-filter:blur(3px);clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,26px 100%,0 calc(100% - 26px))}
+#screen-title .titlePanel::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(120,220,255,.028) 0 1px,transparent 1px 3px)}
+.heroWrap{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.heroWrap img{position:absolute;width:min(56vw,760px);left:50%;top:6%;transform:translateX(-38%);
+  filter:drop-shadow(0 30px 70px rgba(0,0,0,.9));opacity:.95;animation:heroDrift 26s ease-in-out infinite}
+.heroWrap img#heroShip2{width:min(46vw,600px);left:46%;top:30%;opacity:0;animation:heroSwap 18s ease-in-out infinite}
+.heroGlow{position:absolute;left:50%;top:24%;width:70vw;height:60vh;transform:translate(-42%,-30%);
+  background:radial-gradient(ellipse at 50% 50%,rgba(70,205,225,.16),rgba(20,90,120,.05) 45%,transparent 72%);
+  filter:blur(6px);animation:pulseGlow 12s ease-in-out infinite}
+@keyframes heroDrift{0%,100%{transform:translate(-38%,0) rotate(-1.2deg)}50%{transform:translate(-36%,-14px) rotate(.6deg)}}
+@keyframes heroSwap{0%,42%{opacity:0;transform:translate(-50%,10px) rotate(1deg)}52%,92%{opacity:.9;transform:translate(-48%,0) rotate(-1deg)}100%{opacity:0;transform:translate(-46%,-8px)}}
+@keyframes pulseGlow{0%,100%{opacity:.75}50%{opacity:1}}
+.titleLeft{position:relative;z-index:2}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:10px;letter-spacing:8px;color:#7fdcf0;opacity:.85}
+.eyebrow i{flex:none;width:34px;height:1px;background:linear-gradient(90deg,transparent,#6fe9ff);display:block}
+.eyebrow i:last-child{background:linear-gradient(90deg,#6fe9ff,transparent)}
+.bigTitle{margin:16px 0 0;font-size:clamp(52px,6.4vw,92px);line-height:.94;letter-spacing:16px;font-weight:800;color:#eefeff;
+  text-shadow:0 0 40px rgba(111,233,255,.55),0 0 120px rgba(60,160,220,.45),0 6px 0 rgba(0,20,30,.5)}
+.subTitle{margin-top:12px;font-size:11px;letter-spacing:10px;color:#5fc9e8;opacity:.9}
+.titleRule{display:flex;align-items:center;gap:10px;margin:18px 0 14px;color:#3d8ba3}
+.titleRule span{height:1px;flex:1;background:linear-gradient(90deg,rgba(111,233,255,.55),transparent)}
+.titleRule span:first-child{background:linear-gradient(90deg,transparent,rgba(111,233,255,.55))}
+.titleRule b{font-size:11px;color:#8fe6ff;text-shadow:0 0 12px rgba(111,233,255,.8)}
+.lede{max-width:560px;margin:0 0 10px;font-size:13px;line-height:1.9;color:#b9dbe8;letter-spacing:.2px}
+.lede.dim{color:#8fb4c4}
+.lede b{color:#dffbff}
+#screen-title .tags{margin-top:14px;gap:6px}
+#screen-title .tag{font-size:9.5px;letter-spacing:1.6px;padding:5px 10px;background:rgba(10,40,54,.55);border-color:rgba(111,233,255,.22)}
+#screen-title .keys{margin-top:20px;max-width:520px}
+.titleRight{position:relative;z-index:2;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.chooseHead{font-size:10px;letter-spacing:4px;color:#7fdcf0;display:flex;align-items:baseline;gap:10px}
+.chooseHead small[style]{color:#3f7e93}
+.chooseHead small{font-size:8.5px;letter-spacing:2px;color:#3f7e93}
+.fcard{grid-template-columns:172px 1fr;padding:12px;background:linear-gradient(120deg,rgba(10,34,46,.82),rgba(4,14,22,.6));
+  clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%);border-color:rgba(111,233,255,.18)}
+.fcard .art{min-height:104px}
+.fcard .art img{max-width:164px;max-height:96px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.8))}
+.fcard .frole{font-size:8.5px;letter-spacing:1.6px;color:#5fa8bd;margin-top:3px}
+.fcard .ds{font-size:11px;line-height:1.6;color:#a9ccdb}
+.startBtn{width:100%;margin-top:6px;padding:16px;font-size:14px;letter-spacing:8px;
+  background:linear-gradient(180deg,#a8f6ff,#3fc4e2);box-shadow:0 14px 40px rgba(60,200,240,.35),inset 0 1px 0 #e8ffff}
+.titleFoot{font-size:8.5px;letter-spacing:.6px;color:#3f6e80;text-align:center;line-height:1.6}
+@media (max-width:980px){
+  #screen-title .titlePanel{grid-template-columns:1fr;gap:16px;padding:22px 18px;max-height:100%;overflow:auto}
+  .heroWrap img{width:88vw;left:50%;top:2%;transform:translateX(-46%);opacity:.55}
+  .heroGlow{width:120vw;height:44vh}
+  .bigTitle{font-size:clamp(42px,13vw,64px);letter-spacing:10px}
+  .lede{font-size:12px;line-height:1.8}
+  #screen-title .keys{display:none}
+  .fcard{grid-template-columns:118px 1fr;padding:10px}
+  .fcard .art img{max-width:112px;max-height:70px}
+  .fcard .ds{display:none}
+}
+
 /* ---------------- HUD ---------------- */
 #hud{position:absolute;inset:0;z-index:6;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;
   transition:opacity .35s}
@@ -726,18 +787,35 @@ body.titlemode #hud{opacity:0;pointer-events:none}
   aspect-ratio:16/8;overflow:hidden;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
 .chartmap canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .chartnode{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;
-  gap:3px;padding:6px 10px 7px;border:1px solid var(--line2);background:rgba(4,20,30,.86);cursor:pointer;
-  min-width:96px;touch-action:manipulation;transition:.14s;text-align:center;
-  clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%);z-index:2}
-.chartnode:hover{transform:translate(-50%,-50%) scale(1.04);border-color:var(--cy);box-shadow:0 0 22px -4px rgba(111,233,255,.6)}
-.chartnode .cn{font-size:11px;letter-spacing:1px;color:#eafcff;white-space:nowrap}
-.chartnode .cs{font-size:8px;letter-spacing:1px;color:var(--mut)}
-.chartnode .ctag{font-size:7.5px;letter-spacing:1.4px;padding:1px 5px;border:1px solid currentColor;color:var(--cy)}
-.chartnode.city .ctag{color:var(--gold)} .chartnode.ruin .ctag{color:#c39bff} .chartnode.escort .ctag{color:#7ef0c4}
-.chartnode .cico{font-size:15px;line-height:1}
-.chartnode.sel{border-color:var(--cy);box-shadow:0 0 26px -4px rgba(111,233,255,.75)}
+  gap:4px;padding:11px 14px 12px;border:1px solid rgba(111,233,255,.28);cursor:pointer;
+  min-width:124px;touch-action:manipulation;transition:.16s;text-align:center;z-index:2;
+  background:linear-gradient(170deg,rgba(9,34,46,.94),rgba(3,12,18,.92));
+  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));
+  box-shadow:0 12px 30px rgba(0,0,0,.55),inset 0 1px 0 rgba(150,240,255,.10)}
+.chartnode::before{content:"";position:absolute;inset:1px;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(120,220,255,.035) 0 1px,transparent 1px 3px)}
+.chartnode:hover{transform:translate(-50%,-50%) scale(1.05);border-color:var(--cy);
+  box-shadow:0 16px 40px rgba(0,0,0,.6),0 0 26px -4px rgba(111,233,255,.65),inset 0 1px 0 rgba(180,250,255,.2)}
+.chartnode .cico{font-size:19px;line-height:1;width:34px;height:34px;display:grid;place-items:center;
+  border-radius:50%;border:1px solid rgba(111,233,255,.35);
+  background:radial-gradient(circle at 38% 32%,rgba(111,233,255,.28),rgba(4,16,24,.9) 70%);
+  box-shadow:0 0 16px -2px rgba(80,210,255,.45)}
+.chartnode .ctag{font-size:7.5px;letter-spacing:2px;padding:2px 7px;border:1px solid currentColor;color:var(--cy);
+  margin-top:2px;background:rgba(4,18,26,.7)}
+.chartnode .cn{font-size:13px;letter-spacing:1.4px;color:#eafcff;white-space:nowrap;font-weight:600;
+  text-shadow:0 0 12px rgba(111,233,255,.35)}
+.chartnode .cs{font-size:8.5px;letter-spacing:1px;color:var(--mut)}
+.chartnode.city{border-color:rgba(255,212,121,.34)}
+.chartnode.city .ctag{color:var(--gold)} .chartnode.city .cico{border-color:rgba(255,212,121,.4);
+  background:radial-gradient(circle at 38% 32%,rgba(255,212,121,.26),rgba(6,18,24,.9) 70%);box-shadow:0 0 16px -2px rgba(255,200,110,.5)}
+.chartnode.ruin{border-color:rgba(196,148,255,.34)}
+.chartnode.ruin .ctag{color:#c9a6ff} .chartnode.ruin .cico{border-color:rgba(196,148,255,.4);
+  background:radial-gradient(circle at 38% 32%,rgba(196,148,255,.26),rgba(6,18,24,.9) 70%);box-shadow:0 0 16px -2px rgba(180,130,255,.5)}
+.chartnode.escort{border-color:rgba(126,240,196,.30)}
+.chartnode.escort .ctag{color:#7ef0c4} .chartnode.escort .cico{border-color:rgba(126,240,196,.4);
+  background:radial-gradient(circle at 38% 32%,rgba(126,240,196,.24),rgba(6,18,24,.9) 70%);box-shadow:0 0 16px -2px rgba(120,240,196,.5)}
+.chartnode.sel{border-color:var(--cy);box-shadow:0 0 30px -4px rgba(111,233,255,.8)}
 .chartnode.done{opacity:.45}
-.chartnode::after{content:"";position:absolute;inset:-5px;border:1px dashed rgba(111,233,255,.0);pointer-events:none}
 .chartlegend{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:9px;letter-spacing:1px;color:var(--mut)}
 .chartlegend .lg{display:flex;gap:10px;flex-wrap:wrap}
 .chartlegend i{font-style:normal;color:#cfefff}
@@ -747,12 +825,17 @@ body.titlemode #hud{opacity:0;pointer-events:none}
 .routebox b{color:var(--edi)}
 
 #screen-city .panel{max-width:980px}
-.citytop{display:grid;grid-template-columns:220px 1fr;gap:14px;align-items:center;margin-bottom:10px}
-.cityart{border:1px solid var(--line);background:radial-gradient(ellipse at 50% 70%,#0d3b4c,#04121b 75%);height:132px;position:relative;overflow:hidden}
+.citytop{position:relative;display:block;margin-bottom:10px;border:1px solid rgba(111,233,255,.18);overflow:hidden;
+  clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))}
+.cityart{background:radial-gradient(ellipse at 50% 70%,#0d3b4c,#04121b 75%);height:236px;position:relative;overflow:hidden}
 .cityart canvas{width:100%;height:100%;display:block}
-.cityinfo .cn{font-size:19px;letter-spacing:3px;color:#f0feff}
-.cityinfo .ce{font-size:9px;letter-spacing:2px;color:var(--mut2);margin-top:2px}
-.cityinfo .cd{font-size:10.5px;line-height:1.65;color:#b9d8e6;margin-top:6px}
+.cityinfo{position:absolute;left:0;right:0;bottom:0;padding:44px 22px 16px;
+  background:linear-gradient(0deg,rgba(2,8,13,.94) 12%,rgba(2,8,13,.55) 55%,transparent 100%)}
+.cityinfo .cn{font-size:26px;letter-spacing:5px;color:#f4feff;font-weight:700;
+  text-shadow:0 0 24px rgba(111,233,255,.45),0 2px 10px rgba(0,0,0,.9)}
+.cityinfo .ce{font-size:9.5px;letter-spacing:4px;color:#5fbdd6;margin-top:3px}
+.cityinfo .cd{font-size:11.5px;line-height:1.65;color:#c3dfea;margin-top:7px;max-width:760px;
+  text-shadow:0 1px 6px rgba(0,0,0,.9)}
 .citytags{display:flex;gap:5px;margin-top:7px;flex-wrap:wrap}
 .citytags span{font-size:8.5px;letter-spacing:1px;border:1px solid var(--line);padding:2px 6px;color:#9fe2f5}
 .citytags span.hot{border-color:rgba(255,212,121,.45);color:var(--gold)}
@@ -776,8 +859,10 @@ body.titlemode #hud{opacity:0;pointer-events:none}
 .cityfoot{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
 @media (max-width:760px){
   .citygrid{grid-template-columns:1fr}
-  .citytop{grid-template-columns:1fr}
-  .cityart{height:96px}
+  .cityart{height:150px}
+  .cityinfo{padding:30px 12px 10px}
+  .cityinfo .cn{font-size:18px;letter-spacing:2px}
+  .cityinfo .cd{display:none}
   .chartmap{aspect-ratio:1/1.05}
   .chartnode{min-width:78px;padding:5px 6px 6px}
   .chartnode .cn{font-size:9.5px;letter-spacing:.4px;white-space:normal;line-height:1.2}
@@ -858,49 +943,52 @@ body.titlemode #hud{opacity:0;pointer-events:none}
   </div>
 
   <div id="screen-title" class="overlay on">
-    <div class="panel">
-      <div class="ph">
-        <h2>판타랏사 <i>PANTHALASSA</i></h2>
-        <div class="sub">심해 모함 원정 · 교역과 유적 · 함대 전투</div>
+    <div class="heroWrap">
+      <div class="heroGlow"></div>
+      <img id="heroShip" alt="토나티우 모함">
+      <img id="heroShip2" alt="프라펫 모함">
+    </div>
+    <div class="panel titlePanel">
+      <div class="titleLeft">
+        <div class="eyebrow"><i></i>PANTHALASSA<i></i></div>
+        <h1 class="bigTitle">심연 함대</h1>
+        <div class="subTitle">THE ABYSSAL FLEET</div>
+        <div class="titleRule"><span></span><b>◈</b><span></span></div>
+        <p class="lede">표층이 붕괴한 뒤, 인류는 마지막 도시를 심해로 옮겼다. 지구인 모함 <b>토나티우</b>와 아틀란티스 생체 모함 <b>프라펫</b> — 두 진영의 함장이 되어 움직이는 모함을 몰고 번성 도시와 개척 도시를 오가며 에딜륨을 불리라.</p>
+        <p class="lede dim">수송선을 호위해 무역로를 열고, 침몰한 유적에서 고대 병기를 건져 올리고, 다가오는 해적 함대를 함대 포화로 쓸어버려라.</p>
+        <div class="tags"><span class="tag">심연 항로</span><span class="tag">도시 교역</span><span class="tag">수송선 호위</span><span class="tag">유적 탐사</span><span class="tag">함대 설계</span></div>
+        <div class="keys">
+          <b>WASD</b><span>이동 · 마우스 드래그 조이스틱</span>
+          <b>SPACE</b><span>모함 특수 스킬</span>
+          <b>TAB</b><span>전술 도크 · 하드포인트 · 함대 설계</span>
+          <b>1 2 3</b><span>프리셋 아군 유닛 즉시 생산</span>
+          <b>K</b><span>숙련 트리</span>
+        </div>
       </div>
-      <div class="title-wrap">
-        <div class="bigtitle">
-          <b>심연 함대</b>
-          <span>THE ABYSSAL FLEET</span>
-          <p>표층이 붕괴한 뒤, 인류는 마지막 도시를 심해로 옮겼다. 지구인 모함 <b>토나티우</b>와 아틀란티스 생체 모함 <b>프라펫</b> — 두 진영의 함장이 되어 <b>움직이는 모함</b>을 몰고 번성 도시와 개척 도시를 오가며 에딜륨을 불리라. 수송선을 호위해 무역로를 열고, 침몰한 유적에서 고대 병기를 건져 올리고, 다가오는 해적 함대를 함대 포화로 쓸어버려라.</p>
-          <div class="tags"><span class="tag">심연 항로 · 도시 교역</span><span class="tag">수송선 호위 · 유적 탐사</span><span class="tag">파츠 조합 함대 생산</span><span class="tag">모바일 터치 지원</span></div>
-          <div class="keys">
-            <b>WASD / 방향키</b><span>이동 (마우스 드래그 조이스틱도 가능)</span>
-            <b>SPACE</b><span>모함 특수 스킬</span>
-            <b>TAB</b><span>전술 도크 · 하드포인트 · 전력 · 함대 설계</span>
-            <b>1 2 3</b><span>프리셋 아군 유닛 즉시 생산</span>
-            <b>K</b><span>숙련 트리 (레벨 업마다 포인트)</span>
-          </div>
-        </div>
-        <div>
-          <div class="factions" id="factionList">
-            <div class="fcard cy sel" data-f="earth">
-              <div class="art"><img id="artEarth" alt="토나티우"></div>
-              <div>
-                <div class="nm">토나티우 <small>TONATIUH · 지구 함대</small></div>
-                <div class="ds">강철 장갑과 레일건. 정직한 화력과 두꺼운 선체로 정면에서 밀어붙인다.</div>
-                <div class="st"><span>선체 <b>132</b></span><span>속도 <b>보통</b></span><span>스킬 <b>레일 오버드라이브</b></span></div>
-              </div>
-            </div>
-            <div class="fcard vi" data-f="atlantis">
-              <div class="art"><img id="artAtl" alt="프라펫"></div>
-              <div>
-                <div class="nm">프라펫 <small>PROPHET · 아틀란티스</small></div>
-                <div class="ds">생체 장갑과 플라즈마. 드론을 풀어 적을 갈아내고 스스로를 재생한다.</div>
-                <div class="st"><span>선체 <b>106</b></span><span>속도 <b>빠름</b></span><span>스킬 <b>프라펫 스웜</b></span></div>
-              </div>
+      <div class="titleRight">
+        <div class="chooseHead">함대 선택 <small>SELECT YOUR FLEET</small></div>
+        <div class="factions" id="factionList">
+          <div class="fcard cy sel" data-f="earth">
+            <div class="art"><img id="artEarth" alt="토나티우"></div>
+            <div class="fbody">
+              <div class="nm">토나티우 <small>TONATIUH</small></div>
+              <div class="frole">갈렌테 연방 · 중장갑 기계 함대</div>
+              <div class="ds">유선형 장갑 포드와 에메랄드 센서. 두꺼운 선체와 레일건 화력으로 정면에서 밀어붙인다.</div>
+              <div class="st"><span>선체 <b>132</b></span><span>속도 <b>보통</b></span><span>스킬 <b>레일 오버드라이브</b></span></div>
             </div>
           </div>
-          <div class="startRow">
-            <button class="btn" id="btnStart">잠항 시작</button>
-            <span style="font-size:9.5px;letter-spacing:1px;color:var(--mut)">그래픽 Foozle · Kenney · pzUH (CC0) — 외부 연결 없이 동작</span>
+          <div class="fcard vi" data-f="atlantis">
+            <div class="art"><img id="artAtl" alt="프라펫"></div>
+            <div class="fbody">
+              <div class="nm">프라펫 <small>PROPHET</small></div>
+              <div class="frole">아틀란티스 · 생체 키틴 함대</div>
+              <div class="ds">유기 장갑과 플라즈마. 드론을 풀어 적을 갈아내고 스스로를 재생한다.</div>
+              <div class="st"><span>선체 <b>106</b></span><span>속도 <b>빠름</b></span><span>스킬 <b>프라펫 스웜</b></span></div>
+            </div>
           </div>
         </div>
+        <button class="btn startBtn" id="btnStart">잠항 시작</button>
+        <div class="titleFoot">그래픽 Foozle · Kenney · pzUH (CC0) · AI 생성 함선 아트 — 외부 연결 없이 동작</div>
       </div>
     </div>
   </div>
@@ -1057,7 +1145,7 @@ body.titlemode #hud{opacity:0;pointer-events:none}
         <button class="xbtn" id="btnCityClose" type="button" aria-label="닫기">✕</button>
       </div>
       <div class="citytop">
-        <div class="cityart"><canvas id="cityCanvas" width="440" height="264"></canvas></div>
+        <div class="cityart"><canvas id="cityCanvas" width="760" height="420"></canvas></div>
         <div class="cityinfo">
           <div class="cn" id="cityName">아틀란티스 항구</div>
           <div class="ce" id="cityEn">ATLANTIS PORT</div>
@@ -1138,7 +1226,7 @@ body.titlemode #hud{opacity:0;pointer-events:none}
 <script>
 /* ===== 00_assets.js ===== */
 /* ==== sprite atlas: CC0 packs (see README) — build_assets.py · build_factions.py · fix_boom.py ==== */
-const SPRITE_META = {"ally_destroyer":{"ah":42,"aw":42,"face":"right","h":42,"src":"assets/ally_destroyer.png","w":42},"ally_lancer":{"ah":54,"aw":28,"face":"right","h":54,"src":"assets/ally_lancer.png","w":28},"ally_scout":{"ah":24,"aw":22,"face":"right","h":24,"src":"assets/ally_scout.png","w":22},"ally_tender":{"ah":32,"aw":27,"face":"right","h":32,"src":"assets/ally_tender.png","w":27},"b_ally_destroyer":{"ah":66,"aw":60,"face":"right","h":66,"src":"assets/b_ally_destroyer.png","w":60},"b_ally_lancer":{"ah":38,"aw":46,"face":"right","h":38,"src":"assets/b_ally_lancer.png","w":46},"b_ally_scout":{"ah":30,"aw":33,"face":"right","h":30,"src":"assets/b_ally_scout.png","w":33},"b_ally_tender":{"ah":37,"aw":42,"face":"right","h":37,"src":"assets/b_ally_tender.png","w":42},"b_bolt":{"ah":7,"aw":8,"face":"right","h":7,"src":"assets/b_bolt.png","w":8},"b_drone":{"ah":30,"aw":26,"face":"right","h":30,"src":"assets/b_drone.png","w":26},"b_orb":{"ah":7,"aw":8,"face":"right","h":7,"src":"assets/b_orb.png","w":8},"b_ship_prophet":{"ah":50,"aw":92,"face":"right","h":50,"src":"assets/b_ship_prophet.png","w":92},"b_slug":{"ah":15,"aw":11,"face":"right","h":15,"src":"assets/b_slug.png","w":11},"b_torp":{"ah":25,"aw":18,"face":"right","h":25,"src":"assets/b_torp.png","w":18},"bg_debris":{"ah":16,"aw":19,"face":"right","h":16,"src":"assets/bg_debris.png","w":19},"bg_dust0":{"ah":360,"aw":1440,"face":"right","h":360,"src":"assets/bg_dust0.png","w":1440},"bg_dust1":{"ah":360,"aw":1440,"face":"right","h":360,"src":"assets/bg_dust1.png","w":1440},"bg_flame0":{"ah":34,"aw":63,"face":"right","h":34,"src":"assets/bg_flame0.png","w":63},"bg_flame1":{"ah":34,"aw":63,"face":"right","h":34,"src":"assets/bg_flame1.png","w":63},"bg_flame2":{"ah":34,"aw":63,"face":"right","h":34,"src":"assets/bg_flame2.png","w":63},"bg_rock0":{"ah":33,"aw":38,"face":"right","h":33,"src":"assets/bg_rock0.png","w":38},"bg_rock1":{"ah":26,"aw":30,"face":"right","h":26,"src":"assets/bg_rock1.png","w":30},"bg_rock2":{"ah":44,"aw":38,"face":"right","h":44,"src":"assets/bg_rock2.png","w":38},"bg_rock3":{"ah":22,"aw":25,"face":"right","h":22,"src":"assets/bg_rock3.png","w":25},"bg_rock4":{"ah":49,"aw":43,"face":"right","h":49,"src":"assets/bg_rock4.png","w":43},"bg_rock5":{"ah":20,"aw":19,"face":"right","h":20,"src":"assets/bg_rock5.png","w":19},"bg_ruin0":{"ah":66,"aw":76,"face":"right","h":66,"src":"assets/bg_ruin0.png","w":76},"bg_ruin1":{"ah":79,"aw":92,"face":"right","h":79,"src":"assets/bg_ruin1.png","w":92},"bg_vent":{"ah":33,"aw":38,"face":"right","h":33,"src":"assets/bg_vent.png","w":38},"boom0":{"ah":22,"aw":24,"face":"right","h":22,"src":"assets/boom0.png","w":24},"boom1":{"ah":25,"aw":25,"face":"right","h":25,"src":"assets/boom1.png","w":25},"boom2":{"ah":33,"aw":43,"face":"right","h":33,"src":"assets/boom2.png","w":43},"boom3":{"ah":51,"aw":62,"face":"right","h":51,"src":"assets/boom3.png","w":62},"boom4":{"ah":56,"aw":64,"face":"right","h":56,"src":"assets/boom4.png","w":64},"boom5":{"ah":29,"aw":50,"face":"right","h":29,"src":"assets/boom5.png","w":50},"boom6":{"ah":56,"aw":64,"face":"right","h":56,"src":"assets/boom6.png","w":64},"boss_ancient":{"ah":72,"aw":97,"face":"right","h":72,"src":"assets/boss_ancient.png","w":97},"boss_golem":{"ah":72,"aw":100,"face":"right","h":72,"src":"assets/boss_golem.png","w":100},"boss_leviathan":{"ah":72,"aw":88,"face":"right","h":72,"src":"assets/boss_leviathan.png","w":88},"drone_ally":{"ah":30,"aw":26,"face":"right","h":30,"src":"assets/drone_ally.png","w":26},"e_bio_carrier":{"ah":32,"aw":34,"face":"right","h":32,"src":"assets/e_bio_carrier.png","w":34},"e_bio_drone":{"ah":32,"aw":28,"face":"right","h":32,"src":"assets/e_bio_drone.png","w":28},"e_bio_stinger":{"ah":32,"aw":27,"face":"right","h":32,"src":"assets/e_bio_stinger.png","w":27},"e_drone":{"ah":22,"aw":22,"face":"right","h":22,"src":"assets/e_drone.png","w":22},"e_drone_rust":{"ah":30,"aw":27,"face":"right","h":30,"src":"assets/e_drone_rust.png","w":27},"e_guardian":{"ah":46,"aw":36,"face":"right","h":46,"src":"assets/e_guardian.png","w":36},"e_gunship":{"ah":36,"aw":39,"face":"right","h":36,"src":"assets/e_gunship.png","w":39},"e_interceptor":{"ah":56,"aw":22,"face":"right","h":56,"src":"assets/e_interceptor.png","w":22},"e_raider":{"ah":30,"aw":24,"face":"right","h":30,"src":"assets/e_raider.png","w":24},"e_swarm":{"ah":24,"aw":22,"face":"right","h":24,"src":"assets/e_swarm.png","w":22},"engine_glow":{"ah":15,"aw":22,"face":"right","h":15,"src":"assets/engine_glow.png","w":22},"gem_l":{"ah":23,"aw":24,"face":"right","h":23,"src":"assets/gem_l.png","w":24},"gem_m":{"ah":17,"aw":24,"face":"right","h":17,"src":"assets/gem_m.png","w":24},"gem_rare":{"ah":22,"aw":20,"face":"right","h":22,"src":"assets/gem_rare.png","w":20},"gem_s":{"ah":17,"aw":24,"face":"right","h":17,"src":"assets/gem_s.png","w":24},"m_ally_destroyer":{"ah":55,"aw":62,"face":"right","h":55,"src":"assets/m_ally_destroyer.png","w":62},"m_ally_lancer":{"ah":40,"aw":42,"face":"right","h":40,"src":"assets/m_ally_lancer.png","w":42},"m_ally_scout":{"ah":32,"aw":33,"face":"right","h":32,"src":"assets/m_ally_scout.png","w":33},"m_ally_tender":{"ah":40,"aw":40,"face":"right","h":40,"src":"assets/m_ally_tender.png","w":40},"m_bolt":{"ah":7,"aw":8,"face":"right","h":7,"src":"assets/m_bolt.png","w":8},"m_drone":{"ah":30,"aw":26,"face":"right","h":30,"src":"assets/m_drone.png","w":26},"m_orb":{"ah":7,"aw":8,"face":"right","h":7,"src":"assets/m_orb.png","w":8},"m_ship_tonatiuh":{"ah":78,"aw":94,"face":"right","h":78,"src":"assets/m_ship_tonatiuh.png","w":94},"m_slug":{"ah":15,"aw":11,"face":"right","h":15,"src":"assets/m_slug.png","w":11},"m_torp":{"ah":25,"aw":18,"face":"right","h":25,"src":"assets/m_torp.png","w":18},"p_ally_bolt":{"ah":7,"aw":8,"face":"right","h":7,"src":"assets/p_ally_bolt.png","w":8},"p_ally_orb":{"ah":7,"aw":8,"face":"right","h":7,"src":"assets/p_ally_orb.png","w":8},"p_ally_slug":{"ah":15,"aw":11,"face":"right","h":15,"src":"assets/p_ally_slug.png","w":11},"p_ally_torp":{"ah":25,"aw":18,"face":"right","h":25,"src":"assets/p_ally_torp.png","w":18},"p_bolt":{"ah":10,"aw":17,"face":"right","h":10,"src":"assets/p_bolt.png","w":17},"p_enemy":{"ah":14,"aw":12,"face":"right","h":14,"src":"assets/p_enemy.png","w":12},"p_enemy_big":{"ah":29,"aw":12,"face":"right","h":29,"src":"assets/p_enemy_big.png","w":12},"p_enemy_sting":{"ah":12,"aw":10,"face":"right","h":12,"src":"assets/p_enemy_sting.png","w":10},"p_enemy_torp":{"ah":27,"aw":20,"face":"right","h":27,"src":"assets/p_enemy_torp.png","w":20},"p_mine":{"ah":28,"aw":31,"face":"right","h":28,"src":"assets/p_mine.png","w":31},"p_orb":{"ah":10,"aw":17,"face":"right","h":10,"src":"assets/p_orb.png","w":17},"p_slug":{"ah":18,"aw":18,"face":"right","h":18,"src":"assets/p_slug.png","w":18},"p_torp":{"ah":5,"aw":17,"face":"right","h":5,"src":"assets/p_torp.png","w":17},"pk_bomb":{"ah":28,"aw":31,"face":"right","h":28,"src":"assets/pk_bomb.png","w":31},"pk_repair":{"ah":21,"aw":18,"face":"right","h":21,"src":"assets/pk_repair.png","w":18},"pk_shield":{"ah":24,"aw":24,"face":"right","h":24,"src":"assets/pk_shield.png","w":24},"shield0":{"ah":50,"aw":50,"face":"right","h":50,"src":"assets/shield0.png","w":50},"shield1":{"ah":50,"aw":50,"face":"right","h":50,"src":"assets/shield1.png","w":50},"shield10":{"ah":50,"aw":50,"face":"right","h":50,"src":"assets/shield10.png","w":50},"shield11":{"ah":50,"aw":50,"face":"right","h":50,"src":"assets/shield11.png","w":50},"shield2":{"ah":50,"aw":50,"face":"right","h":50,"src":"assets/shield2.png","w":50},"shield3":{"ah":50,"aw":50,"face":"right","h":50,"src":"assets/shield3.png","w":50},"shield4":{"ah":50,"aw":50,"face":"right","h":50,"src":"assets/shield4.png","w":50},"shield5":{"ah":50,"aw":50,"face":"right","h":50,"src":"assets/shield5.png","w":50},"shield6":{"ah":50,"aw":50,"face":"right","h":50,"src":"assets/shield6.png","w":50},"shield7":{"ah":50,"aw":50,"face":"right","h":50,"src":"assets/shield7.png","w":50},"shield8":{"ah":50,"aw":50,"face":"right","h":50,"src":"assets/shield8.png","w":50},"shield9":{"ah":50,"aw":50,"face":"right","h":50,"src":"assets/shield9.png","w":50},"ship_prophet":{"ah":68,"aw":98,"face":"right","h":68,"src":"assets/ship_prophet.png","w":98},"ship_tonatiuh":{"ah":62,"aw":85,"face":"right","h":62,"src":"assets/ship_tonatiuh.png","w":85}};
+const SPRITE_META = {"ally_destroyer":{"ah":42,"aw":42,"face":"right","h":42,"src":"assets/ally_destroyer.png","w":42},"ally_lancer":{"ah":54,"aw":28,"face":"right","h":54,"src":"assets/ally_lancer.png","w":28},"ally_scout":{"ah":24,"aw":22,"face":"right","h":24,"src":"assets/ally_scout.png","w":22},"ally_tender":{"ah":32,"aw":27,"face":"right","h":32,"src":"assets/ally_tender.png","w":27},"b_ally_destroyer":{"src":"assets/b_ally_destroyer.png","w":78,"h":46,"aw":78,"ah":46,"face":"right"},"b_ally_lancer":{"src":"assets/b_ally_lancer.png","w":56,"h":30,"aw":56,"ah":30,"face":"right"},"b_ally_scout":{"src":"assets/b_ally_scout.png","w":40,"h":28,"aw":40,"ah":28,"face":"right"},"b_ally_tender":{"src":"assets/b_ally_tender.png","w":46,"h":40,"aw":46,"ah":40,"face":"right"},"b_bolt":{"ah":7,"aw":8,"face":"right","h":7,"src":"assets/b_bolt.png","w":8},"b_drone":{"ah":30,"aw":26,"face":"right","h":30,"src":"assets/b_drone.png","w":26},"b_orb":{"ah":7,"aw":8,"face":"right","h":7,"src":"assets/b_orb.png","w":8},"b_ship_prophet":{"ah":50,"aw":92,"face":"right","h":50,"src":"assets/b_ship_prophet.png","w":92},"b_slug":{"ah":15,"aw":11,"face":"right","h":15,"src":"assets/b_slug.png","w":11},"b_torp":{"ah":25,"aw":18,"face":"right","h":25,"src":"assets/b_torp.png","w":18},"bg_debris":{"ah":16,"aw":19,"face":"right","h":16,"src":"assets/bg_debris.png","w":19},"bg_dust0":{"ah":360,"aw":1440,"face":"right","h":360,"src":"assets/bg_dust0.png","w":1440},"bg_dust1":{"ah":360,"aw":1440,"face":"right","h":360,"src":"assets/bg_dust1.png","w":1440},"bg_flame0":{"ah":34,"aw":63,"face":"right","h":34,"src":"assets/bg_flame0.png","w":63},"bg_flame1":{"ah":34,"aw":63,"face":"right","h":34,"src":"assets/bg_flame1.png","w":63},"bg_flame2":{"ah":34,"aw":63,"face":"right","h":34,"src":"assets/bg_flame2.png","w":63},"bg_rock0":{"ah":33,"aw":38,"face":"right","h":33,"src":"assets/bg_rock0.png","w":38},"bg_rock1":{"ah":26,"aw":30,"face":"right","h":26,"src":"assets/bg_rock1.png","w":30},"bg_rock2":{"ah":44,"aw":38,"face":"right","h":44,"src":"assets/bg_rock2.png","w":38},"bg_rock3":{"ah":22,"aw":25,"face":"right","h":22,"src":"assets/bg_rock3.png","w":25},"bg_rock4":{"ah":49,"aw":43,"face":"right","h":49,"src":"assets/bg_rock4.png","w":43},"bg_rock5":{"ah":20,"aw":19,"face":"right","h":20,"src":"assets/bg_rock5.png","w":19},"bg_ruin0":{"ah":66,"aw":76,"face":"right","h":66,"src":"assets/bg_ruin0.png","w":76},"bg_ruin1":{"ah":79,"aw":92,"face":"right","h":79,"src":"assets/bg_ruin1.png","w":92},"bg_vent":{"ah":33,"aw":38,"face":"right","h":33,"src":"assets/bg_vent.png","w":38},"boom0":{"ah":22,"aw":24,"face":"right","h":22,"src":"assets/boom0.png","w":24},"boom1":{"ah":25,"aw":25,"face":"right","h":25,"src":"assets/boom1.png","w":25},"boom2":{"ah":33,"aw":43,"face":"right","h":33,"src":"assets/boom2.png","w":43},"boom3":{"ah":51,"aw":62,"face":"right","h":51,"src":"assets/boom3.png","w":62},"boom4":{"ah":56,"aw":64,"face":"right","h":56,"src":"assets/boom4.png","w":64},"boom5":{"ah":29,"aw":50,"face":"right","h":29,"src":"assets/boom5.png","w":50},"boom6":{"ah":56,"aw":64,"face":"right","h":56,"src":"assets/boom6.png","w":64},"boss_ancient":{"src":"assets/boss_ancient.png","w":128,"h":80,"aw":128,"ah":80,"face":"right"},"boss_golem":{"src":"assets/boss_golem.png","w":132,"h":88,"aw":132,"ah":88,"face":"right"},"boss_leviathan":{"src":"assets/boss_leviathan.png","w":132,"h":84,"aw":132,"ah":84,"face":"right"},"drone_ally":{"ah":30,"aw":26,"face":"right","h":30,"src":"assets/drone_ally.png","w":26},"e_bio_carrier":{"src":"assets/e_bio_carrier.png","w":42,"h":32,"aw":42,"ah":32,"face":"right"},"e_bio_drone":{"ah":32,"aw":28,"face":"right","h":32,"src":"assets/e_bio_drone.png","w":28},"e_bio_stinger":{"src":"assets/e_bio_stinger.png","w":36,"h":28,"aw":36,"ah":28,"face":"right"},"e_drone":{"ah":22,"aw":22,"face":"right","h":22,"src":"assets/e_drone.png","w":22},"e_drone_rust":{"ah":30,"aw":27,"face":"right","h":30,"src":"assets/e_drone_rust.png","w":27},"e_guardian":{"ah":46,"aw":36,"face":"right","h":46,"src":"assets/e_guardian.png","w":36},"e_gunship":{"src":"assets/e_gunship.png","w":46,"h":32,"aw":46,"ah":32,"face":"right"},"e_interceptor":{"ah":56,"aw":22,"face":"right","h":56,"src":"assets/e_interceptor.png","w":22},"e_raider":{"src":"assets/e_raider.png","w":32,"h":24,"aw":32,"ah":24,"face":"right"},"e_swarm":{"ah":24,"aw":22,"face":"right","h":24,"src":"assets/e_swarm.png","w":22},"engine_glow":{"ah":15,"aw":22,"face":"right","h":15,"src":"assets/engine_glow.png","w":22},"gem_l":{"ah":23,"aw":24,"face":"right","h":23,"src":"assets/gem_l.png","w":24},"gem_m":{"ah":17,"aw":24,"face":"right","h":17,"src":"assets/gem_m.png","w":24},"gem_rare":{"ah":22,"aw":20,"face":"right","h":22,"src":"assets/gem_rare.png","w":20},"gem_s":{"ah":17,"aw":24,"face":"right","h":17,"src":"assets/gem_s.png","w":24},"m_ally_destroyer":{"src":"assets/m_ally_destroyer.png","w":78,"h":46,"aw":78,"ah":46,"face":"right"},"m_ally_lancer":{"src":"assets/m_ally_lancer.png","w":56,"h":30,"aw":56,"ah":30,"face":"right"},"m_ally_scout":{"src":"assets/m_ally_scout.png","w":40,"h":28,"aw":40,"ah":28,"face":"right"},"m_ally_tender":{"src":"assets/m_ally_tender.png","w":46,"h":40,"aw":46,"ah":40,"face":"right"},"m_bolt":{"ah":7,"aw":8,"face":"right","h":7,"src":"assets/m_bolt.png","w":8},"m_drone":{"ah":30,"aw":26,"face":"right","h":30,"src":"assets/m_drone.png","w":26},"m_orb":{"ah":7,"aw":8,"face":"right","h":7,"src":"assets/m_orb.png","w":8},"m_ship_tonatiuh":{"src":"assets/m_ship_tonatiuh.png","w":128,"h":72,"aw":128,"ah":72,"face":"right"},"m_slug":{"ah":15,"aw":11,"face":"right","h":15,"src":"assets/m_slug.png","w":11},"m_torp":{"ah":25,"aw":18,"face":"right","h":25,"src":"assets/m_torp.png","w":18},"p_ally_bolt":{"ah":7,"aw":8,"face":"right","h":7,"src":"assets/p_ally_bolt.png","w":8},"p_ally_orb":{"ah":7,"aw":8,"face":"right","h":7,"src":"assets/p_ally_orb.png","w":8},"p_ally_slug":{"ah":15,"aw":11,"face":"right","h":15,"src":"assets/p_ally_slug.png","w":11},"p_ally_torp":{"ah":25,"aw":18,"face":"right","h":25,"src":"assets/p_ally_torp.png","w":18},"p_bolt":{"ah":10,"aw":17,"face":"right","h":10,"src":"assets/p_bolt.png","w":17},"p_enemy":{"ah":14,"aw":12,"face":"right","h":14,"src":"assets/p_enemy.png","w":12},"p_enemy_big":{"ah":29,"aw":12,"face":"right","h":29,"src":"assets/p_enemy_big.png","w":12},"p_enemy_sting":{"ah":12,"aw":10,"face":"right","h":12,"src":"assets/p_enemy_sting.png","w":10},"p_enemy_torp":{"ah":27,"aw":20,"face":"right","h":27,"src":"assets/p_enemy_torp.png","w":20},"p_mine":{"ah":28,"aw":31,"face":"right","h":28,"src":"assets/p_mine.png","w":31},"p_orb":{"ah":10,"aw":17,"face":"right","h":10,"src":"assets/p_orb.png","w":17},"p_slug":{"ah":18,"aw":18,"face":"right","h":18,"src":"assets/p_slug.png","w":18},"p_torp":{"ah":5,"aw":17,"face":"right","h":5,"src":"assets/p_torp.png","w":17},"pk_bomb":{"ah":28,"aw":31,"face":"right","h":28,"src":"assets/pk_bomb.png","w":31},"pk_repair":{"ah":21,"aw":18,"face":"right","h":21,"src":"assets/pk_repair.png","w":18},"pk_shield":{"ah":24,"aw":24,"face":"right","h":24,"src":"assets/pk_shield.png","w":24},"shield0":{"ah":50,"aw":50,"face":"right","h":50,"src":"assets/shield0.png","w":50},"shield1":{"ah":50,"aw":50,"face":"right","h":50,"src":"assets/shield1.png","w":50},"shield10":{"ah":50,"aw":50,"face":"right","h":50,"src":"assets/shield10.png","w":50},"shield11":{"ah":50,"aw":50,"face":"right","h":50,"src":"assets/shield11.png","w":50},"shield2":{"ah":50,"aw":50,"face":"right","h":50,"src":"assets/shield2.png","w":50},"shield3":{"ah":50,"aw":50,"face":"right","h":50,"src":"assets/shield3.png","w":50},"shield4":{"ah":50,"aw":50,"face":"right","h":50,"src":"assets/shield4.png","w":50},"shield5":{"ah":50,"aw":50,"face":"right","h":50,"src":"assets/shield5.png","w":50},"shield6":{"ah":50,"aw":50,"face":"right","h":50,"src":"assets/shield6.png","w":50},"shield7":{"ah":50,"aw":50,"face":"right","h":50,"src":"assets/shield7.png","w":50},"shield8":{"ah":50,"aw":50,"face":"right","h":50,"src":"assets/shield8.png","w":50},"shield9":{"ah":50,"aw":50,"face":"right","h":50,"src":"assets/shield9.png","w":50},"ship_prophet":{"ah":68,"aw":98,"face":"right","h":68,"src":"assets/ship_prophet.png","w":98},"ship_tonatiuh":{"ah":62,"aw":85,"face":"right","h":62,"src":"assets/ship_tonatiuh.png","w":85},"b_ship_tonatiuh":{"src":"assets/b_ship_tonatiuh.png","w":128,"h":72,"aw":128,"ah":72,"face":"right"}};
 const ASSET_CREDITS = [
   ['Foozle — Void: Main Ship (CC0)', 'https://foozlecc.itch.io/void-main-ship'],
   ['Foozle — Void: Fleet Pack 1 Kla\'ed (CC0)', 'https://foozlecc.itch.io/void-fleet-pack-1'],
@@ -3779,6 +3867,7 @@ function banner(main, sub) {
   bannerTimer = setTimeout(() => b.classList.remove('show'), 2200);
 }
 
+
 /* ---------------- HUD ---------------- */
 function updateHUD() {
   const p = G.player;
@@ -3933,6 +4022,8 @@ function attachArt() {
   const e = SPR[FACTIONS.earth.ship], a = SPR[FACTIONS.atlantis.ship];
   if (e) $('artEarth').src = e.img.src;
   if (a) $('artAtl').src = a.img.src;
+  if (e) $('heroShip').src = e.img.src;
+  if (a) $('heroShip2').src = a.img.src;
 }
 
 function toTitle() {
@@ -4933,87 +5024,104 @@ function render(dt) {
 }
 
 /* ---------------- background ---------------- */
-function drawSea(W, H, cam, sx, sy) {
-  if (!TMP.bgGrad || TMP.bgKey !== G.sectorIdx + '|' + H) {
-    const g = ctx.createLinearGradient(0, 0, 0, H);
-    if (G.sectorIdx === 0) {
-      g.addColorStop(0, '#0d4e60'); g.addColorStop(.30, '#08333f'); g.addColorStop(.66, '#04202b'); g.addColorStop(1, '#010b12');
-    } else if (G.sectorIdx === 1) {
-      g.addColorStop(0, '#3d1e10'); g.addColorStop(.34, '#2a150c'); g.addColorStop(.7, '#150c08'); g.addColorStop(1, '#050302');
-    } else {
-      g.addColorStop(0, '#2a1246'); g.addColorStop(.32, '#1b0d2e'); g.addColorStop(.7, '#0d0718'); g.addColorStop(1, '#03020a');
-    }
-    TMP.bgGrad = g; TMP.bgKey = G.sectorIdx + '|' + H;
+function seaGrad(W, H) {
+  if (TMP.bgGrad && TMP.bgKey === G.sectorIdx + '|' + H) return TMP.bgGrad;
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  if (G.sectorIdx === 1) {
+    g.addColorStop(0, '#4a2414'); g.addColorStop(.10, '#2c150d'); g.addColorStop(.30, '#160b07');
+    g.addColorStop(.62, '#0a0504'); g.addColorStop(1, '#030101');
+  } else if (G.sectorIdx === 2) {
+    g.addColorStop(0, '#33175a'); g.addColorStop(.10, '#1d0d35'); g.addColorStop(.32, '#0f0720');
+    g.addColorStop(.64, '#060310'); g.addColorStop(1, '#020008');
+  } else {
+    g.addColorStop(0, '#0e5568'); g.addColorStop(.08, '#0a3b4b'); g.addColorStop(.24, '#062733');
+    g.addColorStop(.52, '#031520'); g.addColorStop(.80, '#010b12'); g.addColorStop(1, '#00060a');
   }
-  ctx.fillStyle = TMP.bgGrad;
+  TMP.bgGrad = g; TMP.bgKey = G.sectorIdx + '|' + H;
+  return g;
+}
+
+function drawSea(W, H, cam, sx, sy) {
+  ctx.fillStyle = seaGrad(W, H);
   ctx.fillRect(0, 0, W, H);
+  const tint = G.sectorIdx === 1 ? '255,150,90' : G.sectorIdx === 2 ? '178,124,255' : '120,235,255';
 
-  const tint = G.sectorIdx === 1 ? '255,150,90' : G.sectorIdx === 2 ? '175,120,255' : '120,235,255';
-
-  // ---- water surface far above: shimmering bands that drift with the camera
+  /* --- the bright ceiling of water far above: a caustic surface band --- */
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
-  for (let i = 0; i < 5; i++) {
-    const yy = 20 + i * 26 + Math.sin(TMP.t * .5 + i) * 8 - (cam.y * .012 % 40);
-    const gg = ctx.createLinearGradient(0, yy, 0, yy + 22);
-    gg.addColorStop(0, 'rgba(' + tint + ',' + (.075 - i * .012) + ')');
-    gg.addColorStop(1, 'rgba(' + tint + ',0)');
-    ctx.fillStyle = gg;
-    ctx.fillRect(0, yy, W, 22);
+  const sg = ctx.createLinearGradient(0, 0, 0, H * .30);
+  sg.addColorStop(0, `rgba(${tint},.30)`);
+  sg.addColorStop(.35, `rgba(${tint},.10)`);
+  sg.addColorStop(1, `rgba(${tint},0)`);
+  ctx.fillStyle = sg;
+  ctx.fillRect(0, 0, W, H * .30);
+  // surface ripple lines, squeezed toward the top like a real water ceiling
+  for (let i = 0; i < 9; i++) {
+    const y0 = 4 + i * i * 1.5 + Math.sin(TMP.t * .5 + i) * 3 - (cam.y * .01 % 8);
+    ctx.strokeStyle = `rgba(200,255,255,${.10 - i * .009})`;
+    ctx.lineWidth = 2.2 - i * .15;
+    ctx.beginPath();
+    for (let x = -40; x <= W + 40; x += 24) {
+      const y = y0 + Math.sin(x * .014 + TMP.t * .9 + i * 1.7) * (4 + i)
+        + Math.sin(x * .037 - TMP.t * 1.4) * 2;
+      x === -40 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.stroke();
   }
   ctx.restore();
 
-  // ---- god rays filtering down from the surface
+  /* --- volumetric god rays falling from the surface --- */
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
-  for (let i = 0; i < 7; i++) {
-    const bx = ((i * 263 + 70 + cam.x * .035) % (W + 460)) - 230;
-    const wdt = 54 + (i % 3) * 62;
-    const sway = Math.sin(TMP.t * .16 + i * 1.3) * 46;
-    const rg = ctx.createLinearGradient(bx + sway, 0, bx + sway + wdt * .55, H);
-    rg.addColorStop(0, `rgba(${tint},.16)`);
-    rg.addColorStop(.42, `rgba(${tint},.05)`);
+  const nRay = 9;
+  for (let i = 0; i < nRay; i++) {
+    const seedX = i * 211.7;
+    const bx = ((seedX + cam.x * .03) % (W + 520)) - 260;
+    const wdt = 26 + (i % 4) * 34;
+    const sway = Math.sin(TMP.t * .12 + i * 1.7) * 34;
+    const a = .075 + .045 * Math.sin(TMP.t * .3 + i * 2.1);
+    const rg = ctx.createLinearGradient(bx + sway, 0, bx + sway + wdt * 1.6, H);
+    rg.addColorStop(0, `rgba(${tint},${a})`);
+    rg.addColorStop(.35, `rgba(${tint},${a * .45})`);
     rg.addColorStop(1, `rgba(${tint},0)`);
     ctx.fillStyle = rg;
     ctx.beginPath();
     ctx.moveTo(bx + sway, 0); ctx.lineTo(bx + sway + wdt, 0);
-    ctx.lineTo(bx + sway + wdt * 2.1, H); ctx.lineTo(bx + sway + wdt * .3, H);
+    ctx.lineTo(bx + sway + wdt * 2.4, H); ctx.lineTo(bx + sway + wdt * .55, H);
     ctx.closePath(); ctx.fill();
   }
   ctx.restore();
 
-  // ---- caustic light net drifting across the whole water column
+  /* --- caustic net: thin bright cells that crawl over the water column --- */
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
-  const tt = TMP.t * .22, cx0 = cam.x * .06, cy0 = cam.y * .05;
-  for (let i = 0; i < 4; i++) {
-    ctx.beginPath();
-    const off = i * (H / 4);
-    for (let x = -60; x <= W + 60; x += 22) {
-      const wx = x + cx0 * .3;
-      const y = off + Math.sin(wx * .0075 + tt + i * 1.9) * 34
-        + Math.sin(wx * .019 - tt * 1.7 + i) * 15 - cy0 * .2;
-      x === -60 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+  const tt = TMP.t * .30, cx0 = cam.x * .05, cy0 = cam.y * .04;
+  for (let set = 0; set < 2; set++) {
+    for (let i = 0; i < 3; i++) {
+      ctx.beginPath();
+      const off = i * (H / 3) + set * 60;
+      for (let x = -60; x <= W + 60; x += 26) {
+        const wx = x + cx0 * .4 + set * 90;
+        const y = off + Math.sin(wx * .0090 + tt + i * 1.9 + set) * 42
+          + Math.sin(wx * .022 - tt * 1.6 + i + set * 2.3) * 16 - cy0 * .3;
+        x === -60 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = `rgba(${tint},${set ? .035 : .05})`;
+      ctx.lineWidth = 2.4;
+      ctx.stroke();
     }
-    ctx.strokeStyle = `rgba(${tint},${i % 2 ? .055 : .035})`;
-    ctx.lineWidth = 10 + (i % 3) * 5;
-    ctx.stroke();
-    ctx.strokeStyle = `rgba(220,255,255,${i % 2 ? .022 : .014})`;
-    ctx.lineWidth = 2.2;
-    ctx.stroke();
   }
   ctx.restore();
 
-  // ---- distant seabed ridges (two parallax layers)
+  /* --- seabed ridges at three depths --- */
   drawRidges(W, H, cam);
-  // ---- a far-off domed city on the sea floor
   drawFarCity(W, H, cam);
 
-  // ---- sediment ripples on the sea floor scrolling beneath the fleet
+  /* --- sediment plate scrolling beneath the fleet --- */
   const sand = sandTex();
   {
     ctx.save();
-    ctx.globalAlpha = 1;
+    ctx.globalAlpha = .55;
     const tw = 512, th = 512;
     const ox = (-(cam.x * .32) % tw) - tw, oy = (-(cam.y * .30) % th) - th;
     for (let x = ox; x < W + tw; x += tw)
@@ -5021,20 +5129,22 @@ function drawSea(W, H, cam, sx, sy) {
     ctx.restore();
   }
 
-  // ---- marine snow / plankton (replaces the old star layer)
+  /* --- marine snow: two parallax sheets of plankton --- */
   const dust = SPR.bg_dust0;
   if (dust) {
-    ctx.save();
-    ctx.globalAlpha = .10;
-    const sc = 1.5;
-    const tw = dust.w * sc, th = dust.h * sc;
-    const ox = (-(cam.x * .05) % tw) - tw, oy = (-(cam.y * .04 + TMP.t * 6) % th) - th;
-    for (let x = ox; x < W + tw; x += tw)
-      for (let y = oy; y < H + th; y += th) ctx.drawImage(dust.img, x, y, tw, th);
-    ctx.restore();
+    for (const [k, sx2, al] of [[.06, .04, .11]]) {
+      ctx.save();
+      ctx.globalAlpha = al;
+      const sc = 1.5;
+      const tw = dust.w * sc, th = dust.h * sc;
+      const ox = (-(cam.x * k) % tw) - tw, oy = (-(cam.y * sx2 + TMP.t * 5 * k * 20) % th) - th;
+      for (let x = ox; x < W + tw; x += tw)
+        for (let y = oy; y < H + th; y += th) ctx.drawImage(dust.img, x, y, tw, th);
+      ctx.restore();
+    }
   }
 
-  // ambient motes (screen space) — plankton drifting upward
+  /* --- drifting motes, some close to the lens (bokeh) --- */
   if (WORLD.motes.length) {
     ctx.save();
     for (const m of WORLD.motes) {
@@ -5043,71 +5153,82 @@ function drawSea(W, H, cam, sx, sy) {
       ctx.globalAlpha = m.a * (.22 + tw2 * .5);
       ctx.fillStyle = G.sectorIdx === 1 ? '#ffc79b' : G.sectorIdx === 2 ? '#cfb0ff' : '#cdf6ff';
       const sz = m.s * (1 + m.z) * .85;
+      if (sz > 2.4) {
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.globalAlpha *= .30;
+        drawGlow('rgba(190,250,255,.5)', x, y, sz * 5, 1);
+        ctx.globalCompositeOperation = 'source-over';
+      }
       ctx.beginPath(); ctx.arc(x, y, sz, 0, TAU); ctx.fill();
     }
     ctx.restore();
   }
 
-  // ---- rising bubble columns
+  /* --- rising bubble columns --- */
   ctx.save();
-  ctx.globalAlpha = .5;
-  for (let i = 0; i < 26; i++) {
+  ctx.globalAlpha = .45;
+  for (let i = 0; i < 30; i++) {
     const seed = i * 137.5;
     const bx = (seed % (W + 80)) - 40;
     const ph = ((TMP.t * (16 + (i % 5) * 7) + seed * 3) % (H + 220));
     const by = H + 40 - ph;
     const r = .9 + (i % 4) * .7;
-    ctx.strokeStyle = 'rgba(200,245,255,.30)';
+    ctx.strokeStyle = 'rgba(200,245,255,.28)';
     ctx.lineWidth = 1;
     ctx.beginPath(); ctx.arc(bx + Math.sin(by * .02 + i) * 6, by, r, 0, TAU); ctx.stroke();
   }
   ctx.restore();
 
-  // vignette-ish deep water darkness at the edges
-  const vg = ctx.createRadialGradient(W / 2, H * .45, Math.min(W, H) * .22, W / 2, H * .5, Math.max(W, H) * .80);
+  /* --- depth haze + vignette --- */
+  const vg = ctx.createRadialGradient(W / 2, H * .42, Math.min(W, H) * .20, W / 2, H * .5, Math.max(W, H) * .82);
   vg.addColorStop(0, 'rgba(0,0,0,0)');
-  vg.addColorStop(1, G.sectorIdx === 2 ? 'rgba(2,0,8,.78)' : 'rgba(0,4,8,.72)');
+  vg.addColorStop(.62, 'rgba(0,4,8,.28)');
+  vg.addColorStop(1, G.sectorIdx === 2 ? 'rgba(3,0,10,.90)' : 'rgba(0,4,8,.86)');
   ctx.fillStyle = vg;
   ctx.fillRect(0, 0, W, H);
 }
 
 /* distant ridge silhouettes scrolling with parallax */
 function drawRidges(W, H, cam) {
+  const base = G.sectorIdx === 1 ? [26, 14, 8] : G.sectorIdx === 2 ? [16, 8, 26] : [4, 22, 30];
   const layers = [
-    { k: .07, y: .84, amp: 22, alpha: .5, col: 'rgba(3,18,26,1)', seed: 1.7 },
-    { k: .15, y: .93, amp: 32, alpha: .75, col: 'rgba(2,10,16,1)', seed: 4.3 }
+    { k: .04, y: .70, amp: 26, alpha: 1, m: .30, seed: 1.7, col: base },
+    { k: .09, y: .82, amp: 34, alpha: 1, m: .55, seed: 4.3, col: base },
+    { k: .18, y: .96, amp: 40, alpha: 1, m: .85, seed: 8.1, col: base }
   ];
   for (const L of layers) {
     ctx.save();
-    ctx.globalAlpha = L.alpha;
-    ctx.fillStyle = L.col;
+    ctx.fillStyle = `rgba(${Math.round(L.col[0] * L.m)},${Math.round(L.col[1] * L.m)},${Math.round(L.col[2] * L.m)},${L.alpha})`;
     ctx.beginPath();
-    ctx.moveTo(0, H);
-    const off = (cam.x * L.k) % 900;
-    for (let x = -60; x <= W + 60; x += 30) {
+    ctx.moveTo(-20, H + 20);
+    const off = (cam.x * L.k) % 1100;
+    for (let x = -20; x <= W + 20; x += 26) {
       const wx = x + off;
-      const y = H * L.y + Math.sin(wx * .0035 + L.seed) * L.amp + Math.sin(wx * .011 - L.seed * 2) * L.amp * .35;
+      const y = H * L.y
+        + Math.sin(wx * .0032 + L.seed) * L.amp
+        + Math.sin(wx * .0091 - L.seed * 2) * L.amp * .45
+        + Math.sin(wx * .021 + L.seed * 3) * L.amp * .18;
       ctx.lineTo(x, y);
     }
-    ctx.lineTo(W + 60, H);
+    ctx.lineTo(W + 20, H + 20);
     ctx.closePath();
     ctx.fill();
     ctx.restore();
   }
-  // kelp / tube worms on the near ridge
+  // coral spires rising from the near floor
   ctx.save();
-  ctx.globalAlpha = .5;
-  const kelpOff = (cam.x * .16) % 260;
-  for (let i = 0; i < 14; i++) {
-    const x = ((i * 187 + 40 - kelpOff) % (W + 200)) - 100;
-    const baseY = H * .93 + Math.sin(x * .01) * 12;
-    const sway = Math.sin(TMP.t * .7 + i) * 12;
-    ctx.strokeStyle = 'rgba(10,40,42,.85)';
-    ctx.lineWidth = 4 - (i % 3);
+  const spireCol = G.sectorIdx === 1 ? 'rgba(22,10,6,.9)' : G.sectorIdx === 2 ? 'rgba(14,6,22,.9)' : 'rgba(2,13,17,.9)';
+  ctx.fillStyle = spireCol;
+  const off2 = (cam.x * .16) % 620;
+  for (let i = -1; i < 8; i++) {
+    const x = i * 620 + off2 + Math.sin(i * 3.7) * 120;
+    const hgt = 70 + ((i * 37) % 90);
     ctx.beginPath();
-    ctx.moveTo(x, baseY);
-    ctx.quadraticCurveTo(x + sway, baseY - 60, x + sway * 1.6, baseY - 110 - (i % 4) * 22);
-    ctx.stroke();
+    ctx.moveTo(x - 18, H + 10);
+    ctx.quadraticCurveTo(x - 6, H - hgt * .55, x, H - hgt);
+    ctx.quadraticCurveTo(x + 7, H - hgt * .5, x + 16, H + 10);
+    ctx.closePath();
+    ctx.fill();
   }
   ctx.restore();
 }
@@ -5377,27 +5498,25 @@ function drawPlayer() {
     const rr = hullW * .50 * (1 + (1 - k) * .04);
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
-    const shf = SPR['shield' + (Math.floor(TMP.t * 12) % 12)];
-    const ring = ringSprite(G.faction === 'earth' ? 'rgba(120,200,255,.55)' : 'rgba(180,140,255,.55)');
-    ctx.globalAlpha = .18 + k * .26;
-    ctx.drawImage(ring, p.x - rr, p.y - rr, rr * 2, rr * 2);
-    if (shf) {
-      const sr = rr * 1.02;
-      ctx.globalAlpha = .05 + k * .12;
-      ctx.save();
-      ctx.translate(p.x, p.y); ctx.rotate(TMP.t * .5);
-      ctx.drawImage(shf.img, -sr, -sr, sr * 2, sr * 2);
-      ctx.restore();
-    }
-    ctx.strokeStyle = `rgba(150,220,255,${.16 + k * .22})`;
-    ctx.lineWidth = 1.4;
-    ctx.beginPath(); ctx.arc(p.x, p.y, rr, 0, TAU); ctx.stroke();
-    // hex facets
-    ctx.strokeStyle = `rgba(120,200,255,${.05 + k * .06})`;
-    for (let i = 0; i < 6; i++) {
-      const a = i / 6 * TAU + TMP.t * .1;
+    // clean energy shell: soft dome + two rim arcs + a faint facet shimmer
+    ctx.globalAlpha = .07 + k * .10;
+    ctx.fillStyle = G.faction === 'earth' ? 'rgba(110,210,255,.5)' : 'rgba(180,140,255,.5)';
+    ctx.beginPath(); ctx.arc(p.x, p.y, rr * .97, 0, TAU); ctx.fill();
+    ctx.globalAlpha = .22 + k * .30;
+    ctx.strokeStyle = G.faction === 'earth' ? 'rgba(160,235,255,.9)' : 'rgba(214,178,255,.9)';
+    ctx.lineWidth = 1.3;
+    const rot0 = TMP.t * .5;
+    for (let i = 0; i < 2; i++) {
       ctx.beginPath();
-      ctx.arc(p.x, p.y, rr * .93, a, a + .5);
+      ctx.arc(p.x, p.y, rr * .97, rot0 + i * Math.PI, rot0 + i * Math.PI + 1.1);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = .10 + k * .10;
+    ctx.strokeStyle = 'rgba(200,245,255,.6)';
+    ctx.lineWidth = .8;
+    for (let i = 0; i < 3; i++) {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, rr * (.55 + i * .15), rot0 * .6 + i, rot0 * .6 + i + 1.6);
       ctx.stroke();
     }
     ctx.restore();
@@ -5432,7 +5551,7 @@ function drawPlayer() {
   // hull halo so the silhouette separates from the water
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
-  drawGlow(G.faction === 'earth' ? 'rgba(80,190,235,.13)' : 'rgba(160,110,240,.13)', p.x, p.y, 76, 1);
+  drawGlow(G.faction === 'earth' ? 'rgba(80,190,235,.10)' : 'rgba(160,110,240,.10)', p.x, p.y, 64, 1);
   ctx.restore();
 
   // hull
@@ -5462,17 +5581,17 @@ function drawEnemies() {
     const k = e.scale * (e.elite ? 1 : 1);
     // contact glow so small craft read against the deep water
     {
-      const col = e.boss ? 'rgba(255,110,160,.18)' : e.type.startsWith('bio') ? 'rgba(200,120,255,.16)' : 'rgba(150,225,255,.09)';
+      const col = e.boss ? 'rgba(255,110,160,.12)' : e.type.startsWith('bio') ? 'rgba(200,120,255,.10)' : 'rgba(150,225,255,.06)';
       ctx.save();
       ctx.globalCompositeOperation = 'lighter';
-      drawGlow(col, e.x, e.y, e.r * 2.6, 1);
+      drawGlow(col, e.x, e.y, e.r * 1.7, 1);
       ctx.restore();
     }
     // ground glow
     if (e.elite || e.boss) {
       ctx.save();
       ctx.globalCompositeOperation = 'lighter';
-      const col = e.boss ? 'rgba(255,110,160,.26)' : 'rgba(255,185,110,.17)';
+      const col = e.boss ? 'rgba(255,110,160,.16)' : 'rgba(255,185,110,.12)';
       drawGlow(col, e.x, e.y, e.r * 2.2, 1);
       ctx.restore();
     }
@@ -5483,7 +5602,7 @@ function drawEnemies() {
     ctx.drawImage(s.img, -w / 2, -h / 2, w, h);
     if (e.flash > 0) {
       ctx.globalCompositeOperation = 'lighter';
-      ctx.globalAlpha = e.flash * .75;
+      ctx.globalAlpha = e.flash * .42;
       ctx.drawImage(s.img, -w / 2, -h / 2, w, h);
     }
     ctx.restore();
@@ -5624,33 +5743,76 @@ function drawFx() {
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
     if (f.kind === 'boom') {
-      // 폭발 시트에는 함선 프레임이 섞여 있지 않다 (assets/fix_boom.py).
-      // 대형 폭발도 같은 파편 프레임을 크게 그려, 어떤 적 그림도 끼어들지 않는다.
-      const nf = 7;
-      const fr = SPR['boom' + Math.min(nf - 1, Math.floor(k * nf))];
-      if (fr) {
-        const sc = (f.big ? 1.7 : 1.95) * f.size;
-        ctx.globalAlpha = Math.min(1, (1 - k) * 1.6);
-        ctx.save();
-        ctx.translate(f.x, f.y);
-        ctx.rotate((f.seed || 0));
-        ctx.drawImage(fr.img, -fr.w * sc / 2, -fr.h * sc / 2, fr.w * sc, fr.h * sc);
-        ctx.restore();
+      const SZ = f.size || 1, BIG = !!f.big;
+      const kk = Math.min(1, k);
+      /* 1) white-hot flash: an instant of overexposed light */
+      const flashK = Math.max(0, 1 - kk / .28);
+      if (flashK > 0) {
+        const fr = (BIG ? 96 : 54) * SZ * (.55 + (1 - flashK) * .8);
+        const fg = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, fr);
+        fg.addColorStop(0, `rgba(255,255,250,${.95 * flashK})`);
+        fg.addColorStop(.35, `rgba(255,236,190,${.75 * flashK})`);
+        fg.addColorStop(.7, `rgba(255,150,70,${.35 * flashK})`);
+        fg.addColorStop(1, 'rgba(255,90,30,0)');
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = fg;
+        ctx.beginPath(); ctx.arc(f.x, f.y, fr, 0, TAU); ctx.fill();
+        // horizontal lens streak
+        ctx.globalCompositeOperation = 'lighter';
+        const lg = ctx.createLinearGradient(f.x - fr * 2.2, f.y, f.x + fr * 2.2, f.y);
+        lg.addColorStop(0, 'rgba(120,220,255,0)');
+        lg.addColorStop(.5, `rgba(220,250,255,${.55 * flashK})`);
+        lg.addColorStop(1, 'rgba(120,220,255,0)');
+        ctx.fillStyle = lg;
+        ctx.fillRect(f.x - fr * 2.2, f.y - 1.5 * SZ, fr * 4.4, 3 * SZ);
       }
-      // hot core -> cooling shock front
-      const r = (20 + k * 62) * f.size;
-      const gg = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, r);
-      gg.addColorStop(0, `rgba(255,255,255,${(1 - k) * .95})`);
-      gg.addColorStop(.25, `rgba(200,252,255,${(1 - k) * .7})`);
-      gg.addColorStop(.6, `rgba(90,210,255,${(1 - k) * .3})`);
-      gg.addColorStop(1, 'rgba(20,80,120,0)');
-      ctx.globalAlpha = .9;
-      ctx.fillStyle = gg;
-      ctx.beginPath(); ctx.arc(f.x, f.y, r, 0, TAU); ctx.fill();
-      ctx.globalAlpha = (1 - k) * .5;
-      ctx.strokeStyle = f.color || '#bff6ff';
-      ctx.lineWidth = 2.2 * (1 - k) + .6;
-      ctx.beginPath(); ctx.arc(f.x, f.y, r * .92, 0, TAU); ctx.stroke();
+      /* 2) fireball: turbulent hot core cooling to deep orange */
+      const fbK = clamp((kk - .05) / .55, 0, 1);
+      if (fbK < 1) {
+        const r = (BIG ? 120 : 66) * SZ * (.35 + fbK * .9);
+        const heat = 1 - fbK;
+        const gg = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, r);
+        gg.addColorStop(0, `rgba(255,${Math.round(200 + 55 * heat)},${Math.round(120 + 110 * heat)},${(.9 - fbK * .5)})`);
+        gg.addColorStop(.35, `rgba(255,${Math.round(140 + 60 * heat)},60,${(.72 - fbK * .42)})`);
+        gg.addColorStop(.72, `rgba(190,70,26,${(.42 - fbK * .3)})`);
+        gg.addColorStop(1, 'rgba(90,26,10,0)');
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = gg;
+        ctx.beginPath();
+        const lobes = 9;
+        for (let i = 0; i <= lobes; i++) {
+          const a = i / lobes * TAU;
+          const wob = 1 + .18 * Math.sin(a * 3 + (f.seed || 0) * 3 + fbK * 4)
+            + .12 * Math.sin(a * 5 - fbK * 6);
+          const px = f.x + Math.cos(a) * r * wob, py = f.y + Math.sin(a) * r * wob * .92;
+          i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+        }
+        ctx.closePath(); ctx.fill();
+      }
+      /* 3) shockwave ring racing outward */
+      const sK = clamp(kk / .7, 0, 1);
+      if (sK < 1) {
+        const rr = (BIG ? 210 : 120) * SZ * sK;
+        ctx.globalAlpha = (1 - sK) * .75;
+        ctx.strokeStyle = 'rgba(200,250,255,.9)';
+        ctx.lineWidth = (BIG ? 5 : 3) * (1 - sK) + .8;
+        ctx.beginPath(); ctx.arc(f.x, f.y, rr, 0, TAU); ctx.stroke();
+        ctx.globalAlpha = (1 - sK) * .28;
+        ctx.strokeStyle = f.color || '#bff6ff';
+        ctx.lineWidth = 16 * (1 - sK) + 2;
+        ctx.beginPath(); ctx.arc(f.x, f.y, rr * .94, 0, TAU); ctx.stroke();
+      }
+      /* 4) rising bubbles + dark debris smoke */
+      ctx.globalAlpha = Math.max(0, (1 - kk) * .55);
+      ctx.fillStyle = 'rgba(6,10,14,.9)';
+      for (let i = 0; i < (BIG ? 7 : 4); i++) {
+        const a = (i / 5) * TAU + (f.seed || 0);
+        const d = (8 + kk * 60 * SZ) * (i % 2 ? 1 : .6);
+        const br = (BIG ? 16 : 9) * SZ * (.4 + kk * 1.1);
+        ctx.beginPath();
+        ctx.arc(f.x + Math.cos(a) * d, f.y + Math.sin(a) * d - kk * 26, br, 0, TAU);
+        ctx.fill();
+      }
     } else if (f.kind === 'muzzle') {
       const spr = SPR['fx_muzzle'];
       if (spr) {
@@ -5896,8 +6058,8 @@ function drawFleet() {
     const spr = SPR[hullSpr(u.hull)];
     if (!spr) continue;
     const atl = G.faction === 'atlantis';
-    const glowCol = atl ? 'rgba(190,120,255,.17)' : 'rgba(70,235,190,.15)';
-    const rimCol = atl ? 'rgba(220,160,255,.5)' : 'rgba(150,255,230,.5)';
+    const glowCol = atl ? 'rgba(190,120,255,.10)' : 'rgba(70,235,190,.09)';
+    const rimCol = atl ? 'rgba(220,160,255,.42)' : 'rgba(150,255,230,.42)';
     const k = u.scale || def.scale || 1;
     const w = spr.w * k, h = spr.h * k;
     const chip = AI_CHIPS[u.chip] || AI_CHIPS.assault;
@@ -5905,18 +6067,18 @@ function drawFleet() {
     // friendly contact glow so the squadron reads against the dark water
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
-    drawGlow(glowCol, u.x, u.y, Math.max(w, h) * .62, 1);
+    drawGlow(glowCol, u.x, u.y, Math.max(w, h) * .42, 1);
     const ex = u.x - Math.cos(u.angle) * w * .40, ey = u.y - Math.sin(u.angle) * w * .40;
-    drawGlow(rimCol, ex, ey, 12 + u.r * .18, .55);
+    drawGlow(rimCol, ex, ey, 8 + u.r * .12, .45);
     ctx.restore();
 
     // shield bubble (kept light so a full squadron does not turn into glow soup)
     if (u.maxShield > 0 && u.shield > 1) {
       const kk = u.shield / u.maxShield;
-      const rr = Math.max(w, h) * .58;
+      const rr = Math.max(w, h) * .46;
       ctx.save();
       ctx.globalCompositeOperation = 'lighter';
-      ctx.globalAlpha = .10 + kk * .18;
+      ctx.globalAlpha = .06 + kk * .10;
       const ring = ringSprite(atl ? 'rgba(200,150,255,.45)' : 'rgba(126,240,196,.45)');
       ctx.drawImage(ring, u.x - rr, u.y - rr, rr * 2, rr * 2);
       ctx.globalAlpha = .18 + kk * .3;
@@ -6171,105 +6333,233 @@ function chartBezier(node, t) {
 }
 
 /* ---------------- chart rendering ---------------- */
+function chartDepthFill(g, W, H) {
+  const bg = g.createLinearGradient(0, 0, W * .25, H);
+  bg.addColorStop(0, '#07222c'); bg.addColorStop(.45, '#04141d'); bg.addColorStop(1, '#010609');
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  // broad shelf glow in the upper left, abyss dark in the lower right
+  const rg = g.createRadialGradient(W * .18, H * .18, 20, W * .18, H * .18, W * .9);
+  rg.addColorStop(0, 'rgba(60,190,220,.14)'); rg.addColorStop(.4, 'rgba(30,110,150,.05)'); rg.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = rg; g.fillRect(0, 0, W, H);
+  const dg = g.createRadialGradient(W * .86, H * .82, 20, W * .86, H * .82, W * .6);
+  dg.addColorStop(0, 'rgba(0,0,0,.55)'); dg.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = dg; g.fillRect(0, 0, W, H);
+}
+
+function chartContours(g, W, H) {
+  const t = TMP.t;
+  // closed depth rings around two basins
+  const basins = [
+    { x: W * .34, y: H * .62, r: 120, sq: 1.7, seed: 1.3 },
+    { x: W * .74, y: H * .34, r: 90, sq: 1.35, seed: 4.1 }
+  ];
+  for (const b of basins) {
+    for (let i = 1; i <= 7; i++) {
+      g.beginPath();
+      const rr = b.r + i * 26;
+      for (let k = 0; k <= 84; k++) {
+        const a = k / 84 * TAU;
+        const wob = Math.sin(a * 3 + b.seed + i * .4) * (9 + i * 1.6)
+          + Math.sin(a * 5 - b.seed * 2 + i) * (4 + i);
+        const x = b.x + Math.cos(a) * (rr * b.sq + wob) * 1.15;
+        const y = b.y + Math.sin(a) * (rr + wob);
+        k ? g.lineTo(x, y) : g.moveTo(x, y);
+      }
+      g.closePath();
+      g.strokeStyle = 'rgba(110,225,250,' + (0.16 - i * 0.016).toFixed(3) + ')';
+      g.lineWidth = 1.1;
+      g.stroke();
+      if (i % 3 === 0) {
+        g.fillStyle = 'rgba(20,90,110,.045)';
+        g.fill();
+      }
+    }
+  }
+  // a deep trench cutting across the chart
+  g.save();
+  g.beginPath();
+  for (let x = -40; x <= W + 40; x += 18) {
+    const y = H * .82 + Math.sin(x * .006 + 1.2) * 26 + Math.sin(x * .014) * 10;
+    x === -40 ? g.moveTo(x, y) : g.lineTo(x, y);
+  }
+  for (let x = W + 40; x >= -40; x -= 18) {
+    const y = H * .82 + 46 + Math.sin(x * .006 + 1.2) * 26 + Math.sin(x * .014) * 10;
+    g.lineTo(x, y);
+  }
+  g.closePath();
+  const tg = g.createLinearGradient(0, H * .78, 0, H * .95);
+  tg.addColorStop(0, 'rgba(2,10,14,.85)'); tg.addColorStop(1, 'rgba(0,4,7,.95)');
+  g.fillStyle = tg; g.fill();
+  g.strokeStyle = 'rgba(110,225,250,.14)'; g.lineWidth = 1;
+  g.stroke();
+  g.restore();
+  // sounding dots scattered across the shelf
+  g.fillStyle = 'rgba(140,230,250,.20)';
+  for (let i = 0; i < 260; i++) {
+    const x = ((i * 137.5) % W), y = ((i * 71.3) % H);
+    g.fillRect(x, y, 1.4, 1.4);
+  }
+  // grid
+  g.strokeStyle = 'rgba(111,233,255,.055)';
+  g.lineWidth = 1;
+  for (let x = 0; x < W; x += 56) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
+  for (let y = 0; y < H; y += 56) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+  g.strokeStyle = 'rgba(111,233,255,.13)';
+  for (let x = 0; x < W; x += 280) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
+  for (let y = 0; y < H; y += 280) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+  // edge coordinates
+  g.font = '9px ui-monospace, monospace';
+  g.fillStyle = 'rgba(130,200,225,.32)';
+  g.textAlign = 'left';
+  for (let i = 0, x = 0; x < W; x += 280, i++) g.fillText((i * 4) + '°E', x + 4, H - 6);
+  for (let i = 0, y = 280; y < H; y += 280, i++) g.fillText((72 - i * 4) + '°N', 4, y - 5);
+}
+
 function drawChart() {
   const cv = $('chartCanvas');
   if (!cv) return;
   const g = cv.getContext('2d');
   const W = cv.width, H = cv.height;
   g.clearRect(0, 0, W, H);
-  const bg = g.createLinearGradient(0, 0, 0, H);
-  bg.addColorStop(0, '#07242f'); bg.addColorStop(.55, '#04141e'); bg.addColorStop(1, '#01080d');
-  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  chartDepthFill(g, W, H);
+  chartContours(g, W, H);
 
-  // bathymetric contours
-  g.lineWidth = 1;
-  for (let i = 1; i <= 9; i++) {
-    g.strokeStyle = 'rgba(111,233,255,' + (0.105 - i * 0.008).toFixed(3) + ')';
-    g.beginPath();
-    for (let s = 0; s <= 72; s++) {
-      const a = s / 72 * TAU;
-      const rr = 30 + i * 44;
-      const x = W * .5 + Math.cos(a) * rr * 1.55 + Math.sin(a * 3 + i) * 26;
-      const y = H * .5 + Math.sin(a) * rr + Math.cos(a * 4 - i) * 18;
-      s ? g.lineTo(x, y) : g.moveTo(x, y);
-    }
-    g.closePath(); g.stroke();
-  }
-  // grid
-  g.strokeStyle = 'rgba(111,233,255,.07)';
-  for (let x = 0; x < W; x += 70) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
-  for (let y = 0; y < H; y += 70) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
-  // sonar sweep
+  // sonar sweep around the mothership
+  const sx = W * .10, sy = H * .72;
   g.save();
   g.globalCompositeOperation = 'lighter';
-  const sw = g.createRadialGradient(W * .5, H * .5, 0, W * .5, H * .5, W * .55);
-  sw.addColorStop(0, 'rgba(90,220,255,.10)');
+  const sweepA = (TMP.t * .8) % TAU;
+  const sw = g.createRadialGradient(sx, sy, 0, sx, sy, W * .46);
+  sw.addColorStop(0, 'rgba(90,220,255,.13)');
+  sw.addColorStop(.55, 'rgba(90,220,255,.045)');
   sw.addColorStop(1, 'rgba(90,220,255,0)');
-  g.fillStyle = sw; g.fillRect(0, 0, W, H);
+  g.fillStyle = sw;
+  g.beginPath(); g.moveTo(sx, sy);
+  g.arc(sx, sy, W * .46, sweepA - .45, sweepA);
+  g.closePath(); g.fill();
+  for (let i = 0; i < 3; i++) {
+    const k = ((TMP.t * .35 + i / 3) % 1);
+    g.strokeStyle = `rgba(140,240,255,${(1 - k) * .16})`;
+    g.lineWidth = 1.4;
+    g.beginPath(); g.arc(sx, sy, W * .46 * k, 0, TAU); g.stroke();
+  }
   g.restore();
 
-  // start point (mothership) and dashed routes
-  const sx = W * .10, sy = H * .72;
+  // routes
   for (const node of chartNodes()) {
     const nx = node.x / 100 * W, ny = node.y / 100 * H;
+    const col = node.t === 'city' ? '255,212,121' : node.t === 'ruin' ? '196,148,255' : '126,240,196';
+    const c1x = (sx + nx) / 2, c1y = sy - 40, c2x = (sx + nx) / 2, c2y = ny + 40;
     g.save();
-    g.setLineDash([7, 7]);
-    g.strokeStyle = node.t === 'city' ? 'rgba(255,212,121,.42)' : node.t === 'ruin' ? 'rgba(190,140,255,.42)' : 'rgba(126,240,196,.42)';
-    g.lineWidth = 1.6;
-    g.beginPath(); g.moveTo(sx, sy);
-    g.bezierCurveTo((sx + nx) / 2, sy - 40, (sx + nx) / 2, ny + 40, nx, ny);
-    g.stroke();
+    g.lineCap = 'round';
+    g.strokeStyle = `rgba(${col},.10)`;
+    g.lineWidth = 7;
+    g.beginPath(); g.moveTo(sx, sy); g.bezierCurveTo(c1x, c1y, c2x, c2y, nx, ny); g.stroke();
+    g.strokeStyle = `rgba(${col},.62)`;
+    g.lineWidth = 1.8;
+    g.setLineDash([9, 9]);
+    g.lineDashOffset = -TMP.t * 26;
+    g.beginPath(); g.moveTo(sx, sy); g.bezierCurveTo(c1x, c1y, c2x, c2y, nx, ny); g.stroke();
     g.restore();
-    g.fillStyle = 'rgba(120,235,255,.9)';
-    g.beginPath(); g.arc(nx, ny, 4, 0, TAU); g.fill();
+    // destination beacon
+    const pulse = (TMP.t * .8 + node.x * .01) % 1;
+    g.save();
+    g.globalCompositeOperation = 'lighter';
+    g.strokeStyle = `rgba(${col},${(1 - pulse) * .45})`;
+    g.lineWidth = 1.6;
+    g.beginPath(); g.arc(nx, ny, 8 + pulse * 26, 0, TAU); g.stroke();
+    g.restore();
+    g.fillStyle = `rgba(${col},.95)`;
+    g.beginPath(); g.arc(nx, ny, 3.4, 0, TAU); g.fill();
   }
+
   // mothership marker (moves along the route when a destination is picked)
   let mx = sx, my = sy;
   if (G.chartSail && G.chartSail.node) {
     const bz = chartBezier(G.chartSail.node, G.chartSail.t);
     mx = bz.x; my = bz.y;
-    // wake
     g.save();
     g.globalCompositeOperation = 'lighter';
-    g.strokeStyle = 'rgba(150,240,255,.5)';
-    g.lineWidth = 2;
+    g.strokeStyle = 'rgba(150,240,255,.55)';
+    g.lineWidth = 2.4;
     g.beginPath();
     for (let i = 0; i <= 10; i++) {
-      const p = chartBezier(G.chartSail.node, Math.max(0, G.chartSail.t - i * .02));
-      i ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y);
+      const pt = chartBezier(G.chartSail.node, Math.max(0, G.chartSail.t - i * .02));
+      i ? g.lineTo(pt.x, pt.y) : g.moveTo(pt.x, pt.y);
     }
     g.stroke();
     g.restore();
   }
   g.save();
   g.translate(mx, my);
-  g.fillStyle = 'rgba(111,233,255,.16)';
-  g.beginPath(); g.arc(0, 0, 20, 0, TAU); g.fill();
-  g.strokeStyle = 'rgba(140,240,255,.85)'; g.lineWidth = 1.6;
-  g.beginPath(); g.arc(0, 0, 12, 0, TAU); g.stroke();
-  g.fillStyle = '#d9fbff';
-  g.beginPath(); g.moveTo(9, 0); g.lineTo(-6, -6); g.lineTo(-3, 0); g.lineTo(-6, 6); g.closePath(); g.fill();
+  g.save();
+  g.globalCompositeOperation = 'lighter';
+  const hg = g.createRadialGradient(0, 0, 0, 0, 0, 44);
+  hg.addColorStop(0, 'rgba(130,240,255,.30)'); hg.addColorStop(1, 'rgba(130,240,255,0)');
+  g.fillStyle = hg; g.beginPath(); g.arc(0, 0, 44, 0, TAU); g.fill();
   g.restore();
-  g.fillStyle = 'rgba(150,225,245,.75)';
-  g.font = '13px ui-monospace, monospace';
+  const spr = SPR[hullSpr ? hullSpr(G.fleet && G.fleet[0] ? G.fleet[0].hull : 'destroyer') : 'm_ally_destroyer'];
+  g.save();
+  g.rotate(-.25 + Math.sin(TMP.t * .6) * .05);
+  if (spr) g.drawImage(spr.img, -spr.w * .62, -spr.h * .62, spr.w * 1.24, spr.h * 1.24);
+  g.restore();
+  g.restore();
+  g.fillStyle = 'rgba(160,235,255,.85)';
+  g.font = '12px ui-monospace, monospace';
   g.textAlign = 'center';
-  g.fillText('모함', mx, my + 34);
+  g.fillText('모함', mx, my + 40);
 
-  // compass + depth labels
-  g.strokeStyle = 'rgba(111,233,255,.22)';
+  // compass rose
+  const cx = W - 66, cy = 66;
+  g.save();
+  g.strokeStyle = 'rgba(111,233,255,.30)';
   g.lineWidth = 1.2;
-  g.beginPath(); g.arc(W - 62, 62, 26, 0, TAU); g.stroke();
-  g.beginPath(); g.moveTo(W - 62, 34); g.lineTo(W - 62, 90); g.moveTo(W - 90, 62); g.lineTo(W - 34, 62); g.stroke();
-  g.fillStyle = 'rgba(150,225,245,.55)';
+  g.beginPath(); g.arc(cx, cy, 30, 0, TAU); g.stroke();
+  g.beginPath(); g.arc(cx, cy, 20, 0, TAU); g.stroke();
+  for (let i = 0; i < 8; i++) {
+    const a = i / 8 * TAU;
+    g.beginPath();
+    g.moveTo(cx + Math.cos(a) * 22, cy + Math.sin(a) * 22);
+    g.lineTo(cx + Math.cos(a) * 30, cy + Math.sin(a) * 30);
+    g.stroke();
+  }
+  g.fillStyle = 'rgba(150,235,255,.85)';
+  g.beginPath(); g.moveTo(cx, cy - 26); g.lineTo(cx - 7, cy + 4); g.lineTo(cx, cy - 2); g.lineTo(cx + 7, cy + 4); g.closePath(); g.fill();
+  g.fillStyle = 'rgba(255,140,150,.9)';
+  g.beginPath(); g.moveTo(cx, cy + 26); g.lineTo(cx - 7, cy - 4); g.lineTo(cx, cy + 2); g.lineTo(cx + 7, cy - 4); g.closePath(); g.fill();
+  g.font = '9px ui-monospace, monospace';
+  g.fillStyle = 'rgba(150,225,245,.6)';
+  g.textAlign = 'center'; g.fillText('N', cx, cy - 36);
+  g.restore();
+
+  // depth legend + scale bar
   g.font = '10px ui-monospace, monospace';
-  g.fillText('N', W - 62, 30);
   g.textAlign = 'left';
-  g.font = '11px ui-monospace, monospace';
-  g.fillStyle = 'rgba(120,200,225,.35)';
-  g.fillText('−380 m', 18, 26);
-  g.fillText('−1 240 m', 18, H - 18);
+  g.fillStyle = 'rgba(130,205,230,.45)';
+  g.fillText('−380 m', 16, 24);
+  g.fillText('−1 240 m', 16, H - 14);
+  const dg2 = g.createLinearGradient(0, 14, 0, 90);
+  dg2.addColorStop(0, 'rgba(120,230,255,.55)'); dg2.addColorStop(1, 'rgba(120,230,255,0)');
+  g.fillStyle = dg2;
+  g.fillRect(58, 14, 2, 74);
+  // scale
+  g.strokeStyle = 'rgba(140,215,235,.4)';
+  g.lineWidth = 1;
+  g.beginPath(); g.moveTo(W - 190, H - 20); g.lineTo(W - 90, H - 20);
+  g.moveTo(W - 190, H - 24); g.lineTo(W - 190, H - 16);
+  g.moveTo(W - 90, H - 24); g.lineTo(W - 90, H - 16); g.stroke();
   g.textAlign = 'right';
-  g.fillText('EDILIUM SURVEY · ABYSSAL CHART', W - 18, H - 18);
+  g.fillStyle = 'rgba(130,205,230,.45)';
+  g.fillText('EDILIUM SURVEY · ABYSSAL CHART', W - 18, H - 30);
+  g.textAlign = 'center';
+  g.fillText('50 km', W - 140, H - 8);
+  // corner brackets
+  g.strokeStyle = 'rgba(111,233,255,.35)';
+  g.lineWidth = 2;
+  const br = 22;
+  [[0, 0, 1, 1], [W, 0, -1, 1], [0, H, 1, -1], [W, H, -1, -1]].forEach(([x, y, dx, dy]) => {
+    g.beginPath(); g.moveTo(x + dx * br, y); g.lineTo(x, y); g.lineTo(x, y + dy * br); g.stroke();
+  });
 }
 
 /* ---------------- cities ---------------- */
@@ -6398,59 +6688,145 @@ function drawCityArt(c) {
   const cv = $('cityCanvas');
   if (!cv) return;
   const g = cv.getContext('2d');
-  const W = cv.width, H = cv.height;
+  const W = cv.width, H = cv.height, T = TMP.t;
   g.clearRect(0, 0, W, H);
+  const thriving = c.kind === 'thriving';
+  const accent = c.color || '#6fe9ff';
+
+  /* --- water column --- */
   const bg = g.createLinearGradient(0, 0, 0, H);
-  bg.addColorStop(0, '#06212c'); bg.addColorStop(.7, '#03121b'); bg.addColorStop(1, '#01080d');
+  bg.addColorStop(0, thriving ? '#0a3d4d' : '#0a2f3d');
+  bg.addColorStop(.45, '#051a25'); bg.addColorStop(1, '#01070b');
   g.fillStyle = bg; g.fillRect(0, 0, W, H);
-  // water glow
+
+  /* --- light shafts from the surface --- */
   g.save(); g.globalCompositeOperation = 'lighter';
-  const gg = g.createRadialGradient(W * .5, H * .55, 10, W * .5, H * .55, W * .5);
-  gg.addColorStop(0, hexA(c.color, .16)); gg.addColorStop(1, 'rgba(0,0,0,0)');
-  g.fillStyle = gg; g.fillRect(0, 0, W, H); g.restore();
-  // domes
-  const base = H * .78;
-  const domes = [[.22, 62, 74], [.5, 82, 96], [.78, 56, 68]];
+  for (let i = 0; i < 5; i++) {
+    const x = W * (.12 + i * .19) + Math.sin(T * .2 + i) * 8;
+    const gr = g.createLinearGradient(x, 0, x + 60, H * .8);
+    gr.addColorStop(0, 'rgba(140,240,255,.12)'); gr.addColorStop(1, 'rgba(140,240,255,0)');
+    g.fillStyle = gr;
+    g.beginPath(); g.moveTo(x, 0); g.lineTo(x + 26, 0); g.lineTo(x + 96, H); g.lineTo(x + 40, H); g.closePath(); g.fill();
+  }
+  g.restore();
+
+  /* --- far ridge silhouettes --- */
+  for (const [k, col, yy] of [[.55, 'rgba(6,26,34,.85)', .46], [.85, 'rgba(3,16,22,.95)', .54]]) {
+    g.fillStyle = col;
+    g.beginPath(); g.moveTo(0, H);
+    for (let x = 0; x <= W; x += 14) {
+      g.lineTo(x, H * yy + Math.sin(x * .017 + k * 9) * 14 + Math.sin(x * .043 + k * 3) * 6);
+    }
+    g.lineTo(W, H); g.closePath(); g.fill();
+  }
+
+  /* --- kelp forest on the shelf --- */
+  for (let i = 0; i < 26; i++) {
+    const x = (i * 83 % W) + 10;
+    const baseY = H * .82;
+    const h = 44 + (i * 37 % 64);
+    const sway = Math.sin(T * .7 + i) * 7;
+    g.strokeStyle = 'rgba(30,110,96,.55)';
+    g.lineWidth = 2.4 - (i % 3) * .4;
+    g.beginPath(); g.moveTo(x, baseY);
+    g.quadraticCurveTo(x + sway, baseY - h * .55, x + sway * 1.7, baseY - h);
+    g.stroke();
+  }
+
+  /* --- the city: outer ring, domes, towers, bridges --- */
+  const base = H * .58;
+  const domes = thriving
+    ? [[.20, 38, 46], [.40, 62, 74], [.58, 78, 94], [.78, 44, 54], [.90, 30, 38]]
+    : [[.28, 30, 36], [.52, 44, 52], [.74, 26, 30]];
+  // outer platform
+  g.fillStyle = 'rgba(6,20,28,.95)';
+  g.beginPath(); g.ellipse(W * .52, base + 8, W * .46, 18, 0, 0, TAU); g.fill();
+  g.strokeStyle = hexA(accent, .30); g.lineWidth = 1.2; g.stroke();
+
   for (const [dx, r, h] of domes) {
     const x = W * dx, y = base;
-    g.beginPath(); g.moveTo(x - r, y);
-    g.arc(x, y, r, Math.PI, 0); g.closePath();
+    // dome body
     const dg = g.createLinearGradient(x - r, y - r, x + r, y);
-    dg.addColorStop(0, 'rgba(20,60,80,.95)'); dg.addColorStop(1, 'rgba(6,22,32,.98)');
+    dg.addColorStop(0, 'rgba(28,82,104,.98)');
+    dg.addColorStop(.55, 'rgba(12,42,56,.98)');
+    dg.addColorStop(1, 'rgba(4,16,24,1)');
+    g.beginPath(); g.moveTo(x - r, y); g.arc(x, y, r, Math.PI, 0); g.closePath();
     g.fillStyle = dg; g.fill();
-    g.strokeStyle = hexA(c.color, .5); g.lineWidth = 1.4; g.stroke();
-    // windows
-    for (let i = 0; i < 14; i++) {
-      const a = Math.PI + (i + .5) / 14 * Math.PI;
-      const rr = r * .78;
-      g.fillStyle = hexA('#ffd479', .18 + .5 * Math.abs(Math.sin(i * 2.7)));
-      g.beginPath(); g.arc(x + Math.cos(a) * rr, y + Math.sin(a) * rr, 1.6, 0, TAU); g.fill();
+    g.strokeStyle = hexA(accent, .55); g.lineWidth = 1.3; g.stroke();
+    // structural ribs
+    g.strokeStyle = hexA(accent, .22); g.lineWidth = 1;
+    for (let k = 1; k < 5; k++) {
+      const a = Math.PI + k / 5 * Math.PI;
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); g.stroke();
     }
-    // spire
-    g.strokeStyle = hexA(c.color, .55); g.beginPath(); g.moveTo(x, y - r); g.lineTo(x, y - r - 16); g.stroke();
-    g.fillStyle = hexA('#ffd479', .8); g.beginPath(); g.arc(x, y - r - 18, 2.4, 0, TAU); g.fill();
+    // city lights inside the dome
+    for (let i = 0; i < 22; i++) {
+      const a = Math.PI + (i + .5) / 22 * Math.PI;
+      const rr = r * (.35 + ((i * 7) % 10) / 16);
+      const lx = x + Math.cos(a) * rr, ly = y + Math.sin(a) * rr * .92;
+      g.fillStyle = hexA(i % 3 ? '#ffd479' : '#9ff2ff', .30 + .45 * Math.abs(Math.sin(i * 2.7 + T * .6)));
+      g.fillRect(lx, ly, 2, 2);
+    }
+    // spire beacon
+    g.strokeStyle = hexA(accent, .7); g.lineWidth = 1.4;
+    g.beginPath(); g.moveTo(x, y - r); g.lineTo(x, y - r - 18); g.stroke();
+    g.save(); g.globalCompositeOperation = 'lighter';
+    g.fillStyle = hexA('#ffd479', .55 + .35 * Math.sin(T * 2 + dx * 10));
+    g.beginPath(); g.arc(x, y - r - 20, 2.6, 0, TAU); g.fill();
+    g.restore();
   }
-  // seabed
-  g.fillStyle = '#020b11';
-  g.beginPath(); g.moveTo(0, base);
-  for (let x = 0; x <= W; x += 12) g.lineTo(x, base + Math.sin(x * .05) * 5 + 4);
+  // bridges between the big domes
+  g.strokeStyle = hexA(accent, .34); g.lineWidth = 1.6;
+  for (let i = 0; i < domes.length - 1; i++) {
+    const [d1, r1] = domes[i], [d2, r2] = domes[i + 1];
+    g.beginPath();
+    g.moveTo(W * d1, base - 8);
+    g.quadraticCurveTo(W * (d1 + d2) / 2, base - 34, W * d2, base - 8);
+    g.stroke();
+  }
+
+  /* --- traffic: tiny craft with light trails --- */
+  for (let i = 0; i < 7; i++) {
+    const p = ((T * (.06 + i * .013) + i * .17) % 1);
+    const x = W * (.12 + p * .78), y = base - 26 - (i % 4) * 16;
+    g.save(); g.globalCompositeOperation = 'lighter';
+    g.strokeStyle = hexA('#a8f6ff', .35); g.lineWidth = 1.2;
+    g.beginPath(); g.moveTo(x - 14, y); g.lineTo(x, y); g.stroke();
+    g.fillStyle = hexA('#e8ffff', .9);
+    g.beginPath(); g.arc(x, y, 1.6, 0, TAU); g.fill();
+    g.restore();
+  }
+
+  /* --- seabed with coral glow --- */
+  g.fillStyle = '#020a10';
+  g.beginPath(); g.moveTo(0, base + 26);
+  for (let x = 0; x <= W; x += 10) g.lineTo(x, base + 28 + Math.sin(x * .04) * 5);
   g.lineTo(W, H); g.lineTo(0, H); g.closePath(); g.fill();
-  // coral
-  for (let i = 0; i < 12; i++) {
-    const x = (i * 97 % W);
-    g.strokeStyle = 'rgba(80,200,190,.22)'; g.lineWidth = 2;
-    g.beginPath(); g.moveTo(x, base + 6);
-    g.quadraticCurveTo(x + 8, base - 14, x + 2, base - 26); g.stroke();
+  for (let i = 0; i < 16; i++) {
+    const x = (i * 71 % W);
+    g.strokeStyle = i % 2 ? 'rgba(110,225,235,.30)' : 'rgba(230,140,200,.26)';
+    g.lineWidth = 2.2;
+    g.beginPath(); g.moveTo(x, base + 40);
+    g.quadraticCurveTo(x + 9, base + 14, x + 2, base - 2); g.stroke();
   }
-  // passing bubbles
-  for (let i = 0; i < 18; i++) {
-    const bx = (i * 137.5 % W), by = (i * 71 % H);
-    g.fillStyle = 'rgba(180,240,255,.16)';
-    g.beginPath(); g.arc(bx, by, 1 + (i % 3), 0, TAU); g.fill();
+
+  /* --- drifting particles --- */
+  for (let i = 0; i < 26; i++) {
+    const bx = (i * 137.5 % W), by = (i * 71 + T * 12 * (i % 4 + 1)) % H;
+    g.fillStyle = 'rgba(180,240,255,.20)';
+    g.beginPath(); g.arc(bx, by, .8 + (i % 3) * .5, 0, TAU); g.fill();
   }
-  g.fillStyle = hexA(c.color, .8);
+
+  /* --- HUD caption --- */
+  g.fillStyle = hexA(accent, .85);
   g.font = '11px ui-monospace, monospace';
-  g.fillText(c.kind === 'thriving' ? 'DOMED CITY · ONLINE' : 'FRONTIER OUTPOST · ACTIVE', 12, 20);
+  g.fillText(thriving ? 'DOMED CITY · ONLINE' : 'FRONTIER OUTPOST · ACTIVE', 14, 22);
+  g.fillStyle = 'rgba(180,230,245,.45)';
+  g.font = '9px ui-monospace, monospace';
+  g.fillText('DEPTH ' + (thriving ? '−1 180 m' : '−2 640 m'), 14, 36);
+  g.textAlign = 'right';
+  g.fillText(thriving ? 'POP 41 200' : 'POP 860', W - 14, 22);
+  g.textAlign = 'left';
 }
 
 /* ---------------- mission: escort / salvage ---------------- */

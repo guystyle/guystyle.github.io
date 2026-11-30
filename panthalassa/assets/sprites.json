@@ -32,36 +32,36 @@
 "w": 27
 },
 "b_ally_destroyer": {
-"ah": 66,
-"aw": 60,
+"ah": 46,
+"aw": 78,
 "face": "right",
-"h": 66,
+"h": 46,
 "src": "assets/b_ally_destroyer.png",
-"w": 60
+"w": 78
 },
 "b_ally_lancer": {
-"ah": 38,
-"aw": 46,
-"face": "right",
-"h": 38,
-"src": "assets/b_ally_lancer.png",
-"w": 46
-},
-"b_ally_scout": {
 "ah": 30,
-"aw": 33,
+"aw": 56,
 "face": "right",
 "h": 30,
+"src": "assets/b_ally_lancer.png",
+"w": 56
+},
+"b_ally_scout": {
+"ah": 28,
+"aw": 40,
+"face": "right",
+"h": 28,
 "src": "assets/b_ally_scout.png",
-"w": 33
+"w": 40
 },
 "b_ally_tender": {
-"ah": 37,
-"aw": 42,
+"ah": 40,
+"aw": 46,
 "face": "right",
-"h": 37,
+"h": 40,
 "src": "assets/b_ally_tender.png",
-"w": 42
+"w": 46
 },
 "b_bolt": {
 "ah": 7,
@@ -94,6 +94,14 @@
 "h": 50,
 "src": "assets/b_ship_prophet.png",
 "w": 92
+},
+"b_ship_tonatiuh": {
+"ah": 72,
+"aw": 128,
+"face": "right",
+"h": 72,
+"src": "assets/b_ship_tonatiuh.png",
+"w": 128
 },
 "b_slug": {
 "ah": 15,
@@ -288,28 +296,28 @@
 "w": 64
 },
 "boss_ancient": {
-"ah": 72,
-"aw": 97,
+"ah": 80,
+"aw": 128,
 "face": "right",
-"h": 72,
+"h": 80,
 "src": "assets/boss_ancient.png",
-"w": 97
+"w": 128
 },
 "boss_golem": {
-"ah": 72,
-"aw": 100,
+"ah": 88,
+"aw": 132,
 "face": "right",
-"h": 72,
+"h": 88,
 "src": "assets/boss_golem.png",
-"w": 100
+"w": 132
 },
 "boss_leviathan": {
-"ah": 72,
-"aw": 88,
+"ah": 84,
+"aw": 132,
 "face": "right",
-"h": 72,
+"h": 84,
 "src": "assets/boss_leviathan.png",
-"w": 88
+"w": 132
 },
 "drone_ally": {
 "ah": 30,
@@ -321,11 +329,11 @@
 },
 "e_bio_carrier": {
 "ah": 32,
-"aw": 34,
+"aw": 42,
 "face": "right",
 "h": 32,
 "src": "assets/e_bio_carrier.png",
-"w": 34
+"w": 42
 },
 "e_bio_drone": {
 "ah": 32,
@@ -336,12 +344,12 @@
 "w": 28
 },
 "e_bio_stinger": {
-"ah": 32,
-"aw": 27,
+"ah": 28,
+"aw": 36,
 "face": "right",
-"h": 32,
+"h": 28,
 "src": "assets/e_bio_stinger.png",
-"w": 27
+"w": 36
 },
 "e_drone": {
 "ah": 22,
@@ -368,12 +376,12 @@
 "w": 36
 },
 "e_gunship": {
-"ah": 36,
-"aw": 39,
+"ah": 32,
+"aw": 46,
 "face": "right",
-"h": 36,
+"h": 32,
 "src": "assets/e_gunship.png",
-"w": 39
+"w": 46
 },
 "e_interceptor": {
 "ah": 56,
@@ -384,12 +392,12 @@
 "w": 22
 },
 "e_raider": {
-"ah": 30,
-"aw": 24,
+"ah": 24,
+"aw": 32,
 "face": "right",
-"h": 30,
+"h": 24,
 "src": "assets/e_raider.png",
-"w": 24
+"w": 32
 },
 "e_swarm": {
 "ah": 24,
@@ -440,36 +448,36 @@
 "w": 24
 },
 "m_ally_destroyer": {
-"ah": 55,
-"aw": 62,
+"ah": 46,
+"aw": 78,
 "face": "right",
-"h": 55,
+"h": 46,
 "src": "assets/m_ally_destroyer.png",
-"w": 62
+"w": 78
 },
 "m_ally_lancer": {
-"ah": 40,
-"aw": 42,
+"ah": 30,
+"aw": 56,
 "face": "right",
-"h": 40,
+"h": 30,
 "src": "assets/m_ally_lancer.png",
-"w": 42
+"w": 56
 },
 "m_ally_scout": {
-"ah": 32,
-"aw": 33,
+"ah": 28,
+"aw": 40,
 "face": "right",
-"h": 32,
+"h": 28,
 "src": "assets/m_ally_scout.png",
-"w": 33
+"w": 40
 },
 "m_ally_tender": {
 "ah": 40,
-"aw": 40,
+"aw": 46,
 "face": "right",
 "h": 40,
 "src": "assets/m_ally_tender.png",
-"w": 40
+"w": 46
 },
 "m_bolt": {
 "ah": 7,
@@ -496,12 +504,12 @@
 "w": 8
 },
 "m_ship_tonatiuh": {
-"ah": 78,
-"aw": 94,
+"ah": 72,
+"aw": 128,
 "face": "right",
-"h": 78,
+"h": 72,
 "src": "assets/m_ship_tonatiuh.png",
-"w": 94
+"w": 128
 },
 "m_slug": {
 "ah": 15,
