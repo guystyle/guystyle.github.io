@@ -5629,7 +5629,7 @@ function drawFx() {
       const nf = 7;
       const fr = SPR['boom' + Math.min(nf - 1, Math.floor(k * nf))];
       if (fr) {
-        const sc = (f.big ? 2.6 : 1.95) * f.size;
+        const sc = (f.big ? 1.7 : 1.95) * f.size;
         ctx.globalAlpha = Math.min(1, (1 - k) * 1.6);
         ctx.save();
         ctx.translate(f.x, f.y);
