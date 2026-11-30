@@ -55,8 +55,26 @@
 | 테슬라 아크 | 연쇄 전격 | 3~5기 연쇄 |
 | 에딜륨 랜스 | 관통 빔 | 일직선 전체 관통 |
 
-아군 무장은 `벡터 캐논(연사) · 플럭 산탄(확산) · 절단 빔(지속) · 수중 작살(관통 단발)` 4종으로,
-모함 무장과 이름·메커니즘이 겹치지 않는다. 무기는 도크 무장고에서 에딜륨으로 설치한다.
+아군 무장은 **9종**으로, 모함 무장과 이름·메커니즘이 겹치지 않는다. 도크 `함대 설계` 탭에서 하나를 고른다.
+
+| 아군 무장 | 역할 | 발사 방식 |
+|---|---|---|
+| 벡터 캐논 | 연사 | 0.34s 간격 초고속 볼트 |
+| 플럭 산탄 | 확산 | 4발 부채꼴 산탄 |
+| 수중 작살 | 관통 단발 | 느리고 묵직, 관통 1 |
+| 절단 빔 | 직선 관통 | 즉발 광선, 일직선 전체 타격 |
+| 기관포 | 3점사 | 짧은 간격 3연발 |
+| 유도 어뢰 | 추적 폭발 | 적을 따라가 명중 시 범위 폭발 |
+| 플라즈마 포 | 연사 폭발 | 2연장, 명중 지점 소형 폭발 |
+| 충격파 EMP | 광역 감속 | 사방 충격파 + 1.1초 감속 |
+| 수리 나노빔 | 아군 수리 | 가장 다친 편대원을 지속 수리 |
+
+- 시작 시 4종(벡터·플럭·작살·절단)을 쓰고, 숙련 트리 `설계 해금` 1·2단계에서
+  유도 어뢰·플라즈마/기관포·EMP, `지원 설계`에서 수리 나노빔이 열린다.
+- 아군 함선은 **피격 판정이 있다**. 적 탄환·충돌로 실드가 먼저 깎이고 선체가 줄며,
+  HP 0이면 격파된다(편대 HP 바가 머리 위에 표시). 사출 직후 0.6초만 무적이다.
+- 그래서 `상황 판단 NAS`(위험 시 후퇴·자가 수리), `지원 수리정 H-04`(주변 편대 수리),
+  도크 `편대 정비`, 레벨업 `긴급 재충원`이 실제로 편대 수명을 늘린다.
 
 ### 3) 후반 난이도 스케일링
 `threat()`가 **모함 레벨 · 함대 규모 · 투자한 숙련 노드 · 섹터 · 경과 시간**을 합산해
@@ -68,17 +86,22 @@
 - 보스는 체력·공격력·공격 주기가 함께 상승(3섹터 최종 보스 기준 최대 4배 이상)
 - 플레이어가 강해질수록 적도 같이 강해져, 포지셔닝·스킬 타이밍·함대 보충 판단이 계속 필요하다.
 
-### 4) 그래픽 — 무료(CC0) 픽셀 에셋으로 통일
-직접 그린 도트를 전부 버리고 **Foozle의 Void 시리즈(CC0)** 하나로 통일했다.
-모함·아군·적·보스·투사체·폭발·소품·배경 먼지까지 같은 화풍·같은 팔레트를 쓰고,
-모든 함선을 동일 픽셀 밀도(1.5배)로 그린다. `imageSmoothingEnabled=false` /
-`image-rendering:pixelated` 유지.
+### 4) 그래픽 — 무료(CC0) 에셋 + 세력별 기계/유기체 대비
+모든 이미지는 CC0(퍼블릭 도메인) 팩에서 잘라 쓰고, 게임 팔레트로 다시 칠해 화풍을 맞춘다.
+`imageSmoothingEnabled=false` / `image-rendering:pixelated` 유지.
 
-- 모함: Nairan Battlecruiser(토나티우) / Nairan Dreadnought 색조변형(프라펫)
-- 아군: Nairan Scout·Frigate·Torpedo Ship·Support Ship
-- 적: Kla'ed 함대(1·2섹터) · Nautolan 함대(3섹터)
+**토나티우(지구)는 기계, 프라펫(아틀란티스)은 유기체로 실루엣·색·이펙트가 갈린다.**
+
+| | 토나티우 · 기계 | 프라펫 · 유기체 |
+|---|---|---|
+| 모함 | Kenney 강철 구축함(백색 장갑·청록 계기등) | pzUH 생체 모함(보라 갑각·민트 발광) |
+| 아군 4종 | 강철 정찰정·구축함·잠수정·수리 링 | 촉수·갑각 생체정·생체 구축함·생체 수리체 |
+| 함대 색 | 청록 실드·흰 엔진 화염 | 보라 실드·자주 엔진 화염 |
+| 투사체 | 냉색 실탄·청록 볼트 | 보라 플라즈마·민트 생체 입자 |
+
+- 적: Kla'ed 함대(1·2섹터) · Nautolan 함대(3섹터) — Foozle Void
 - 보스: Kla'ed Battlecruiser · Dreadnought / Nautolan Dreadnought
-- 이펙트: 함선 파괴 시트(9~10프레임), 원형 실드(12프레임), 소행성 폭발, 열수 분출 화염
+- 이펙트: 파편 폭발 7프레임(함선 실루엣이 섞이지 않는 프레임만 사용), 원형 실드(12프레임), 열수 분출 화염
 - 소품: 소행성 6종 회전/색조 변형, 거대 암초, 잔해, 배경 성진(星塵) 레이어
 
 에셋 출처(모두 **CC0 1.0**):
@@ -91,6 +114,8 @@
 | Void - Fleet Pack 3 Nautolan | Foozle | https://foozlecc.itch.io/void-fleet-pack-3 |
 | Void - Environment Pack | Foozle | https://foozlecc.itch.io/void-environment-pack |
 | Void - Pickups Pack | Foozle | https://foozlecc.itch.io/void-pickups-pack |
+| Space Shooter Redux (토나티우 함선) | Kenney | https://kenney.nl/assets/space-shooter-redux |
+| Alien Spaceship Sprite Pack (프라펫 함선) | pzUH | https://opengameart.org/content/alien-spaceship-sprite-pack |
 
 라이선스 전문: https://creativecommons.org/publicdomain/zero/1.0/ · 재빌드 절차는 [`assets/README.md`](assets/README.md).
 
@@ -98,7 +123,9 @@
 ```
 panthalassa/
   index.html          게임 본체 (스프라이트 메타데이터 인라인)
-  assets/             CC0 픽셀 에셋 PNG + sprites.json
-  assets/build_assets.py   원본 팩 → 게임 스프라이트 변환 스크립트
+  assets/             CC0 에셋 PNG + sprites.json
+  assets/build_assets.py    Foozle 팩 → 적·이펙트·배경 스프라이트
+  assets/build_factions.py  Kenney/pzUH → 토나티우·프라펫 함선(팔레트 재도색)
+  assets/fix_boom.py        폭발 시트에서 함선 프레임을 제거한 파편 프레임만 추출
   assets/README.md    라이선스·출처·빌드 절차
 ```

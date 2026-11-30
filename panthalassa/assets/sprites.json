@@ -4,7 +4,7 @@
 "aw": 42,
 "face": "right",
 "h": 42,
-"src": "ally_destroyer.png",
+"src": "assets/ally_destroyer.png",
 "w": 42
 },
 "ally_lancer": {
@@ -12,7 +12,7 @@
 "aw": 28,
 "face": "right",
 "h": 54,
-"src": "ally_lancer.png",
+"src": "assets/ally_lancer.png",
 "w": 28
 },
 "ally_scout": {
@@ -20,7 +20,7 @@
 "aw": 22,
 "face": "right",
 "h": 24,
-"src": "ally_scout.png",
+"src": "assets/ally_scout.png",
 "w": 22
 },
 "ally_tender": {
@@ -28,15 +28,95 @@
 "aw": 27,
 "face": "right",
 "h": 32,
-"src": "ally_tender.png",
+"src": "assets/ally_tender.png",
 "w": 27
+},
+"b_ally_destroyer": {
+"ah": 66,
+"aw": 60,
+"face": "right",
+"h": 66,
+"src": "assets/b_ally_destroyer.png",
+"w": 60
+},
+"b_ally_lancer": {
+"ah": 38,
+"aw": 46,
+"face": "right",
+"h": 38,
+"src": "assets/b_ally_lancer.png",
+"w": 46
+},
+"b_ally_scout": {
+"ah": 30,
+"aw": 33,
+"face": "right",
+"h": 30,
+"src": "assets/b_ally_scout.png",
+"w": 33
+},
+"b_ally_tender": {
+"ah": 37,
+"aw": 42,
+"face": "right",
+"h": 37,
+"src": "assets/b_ally_tender.png",
+"w": 42
+},
+"b_bolt": {
+"ah": 7,
+"aw": 8,
+"face": "right",
+"h": 7,
+"src": "assets/b_bolt.png",
+"w": 8
+},
+"b_drone": {
+"ah": 30,
+"aw": 26,
+"face": "right",
+"h": 30,
+"src": "assets/b_drone.png",
+"w": 26
+},
+"b_orb": {
+"ah": 7,
+"aw": 8,
+"face": "right",
+"h": 7,
+"src": "assets/b_orb.png",
+"w": 8
+},
+"b_ship_prophet": {
+"ah": 50,
+"aw": 92,
+"face": "right",
+"h": 50,
+"src": "assets/b_ship_prophet.png",
+"w": 92
+},
+"b_slug": {
+"ah": 15,
+"aw": 11,
+"face": "right",
+"h": 15,
+"src": "assets/b_slug.png",
+"w": 11
+},
+"b_torp": {
+"ah": 25,
+"aw": 18,
+"face": "right",
+"h": 25,
+"src": "assets/b_torp.png",
+"w": 18
 },
 "bg_debris": {
 "ah": 16,
 "aw": 19,
 "face": "right",
 "h": 16,
-"src": "bg_debris.png",
+"src": "assets/bg_debris.png",
 "w": 19
 },
 "bg_dust0": {
@@ -44,7 +124,7 @@
 "aw": 1440,
 "face": "right",
 "h": 360,
-"src": "bg_dust0.png",
+"src": "assets/bg_dust0.png",
 "w": 1440
 },
 "bg_dust1": {
@@ -52,7 +132,7 @@
 "aw": 1440,
 "face": "right",
 "h": 360,
-"src": "bg_dust1.png",
+"src": "assets/bg_dust1.png",
 "w": 1440
 },
 "bg_flame0": {
@@ -60,7 +140,7 @@
 "aw": 63,
 "face": "right",
 "h": 34,
-"src": "bg_flame0.png",
+"src": "assets/bg_flame0.png",
 "w": 63
 },
 "bg_flame1": {
@@ -68,7 +148,7 @@
 "aw": 63,
 "face": "right",
 "h": 34,
-"src": "bg_flame1.png",
+"src": "assets/bg_flame1.png",
 "w": 63
 },
 "bg_flame2": {
@@ -76,7 +156,7 @@
 "aw": 63,
 "face": "right",
 "h": 34,
-"src": "bg_flame2.png",
+"src": "assets/bg_flame2.png",
 "w": 63
 },
 "bg_rock0": {
@@ -84,7 +164,7 @@
 "aw": 38,
 "face": "right",
 "h": 33,
-"src": "bg_rock0.png",
+"src": "assets/bg_rock0.png",
 "w": 38
 },
 "bg_rock1": {
@@ -92,7 +172,7 @@
 "aw": 30,
 "face": "right",
 "h": 26,
-"src": "bg_rock1.png",
+"src": "assets/bg_rock1.png",
 "w": 30
 },
 "bg_rock2": {
@@ -100,7 +180,7 @@
 "aw": 38,
 "face": "right",
 "h": 44,
-"src": "bg_rock2.png",
+"src": "assets/bg_rock2.png",
 "w": 38
 },
 "bg_rock3": {
@@ -108,7 +188,7 @@
 "aw": 25,
 "face": "right",
 "h": 22,
-"src": "bg_rock3.png",
+"src": "assets/bg_rock3.png",
 "w": 25
 },
 "bg_rock4": {
@@ -116,7 +196,7 @@
 "aw": 43,
 "face": "right",
 "h": 49,
-"src": "bg_rock4.png",
+"src": "assets/bg_rock4.png",
 "w": 43
 },
 "bg_rock5": {
@@ -124,7 +204,7 @@
 "aw": 19,
 "face": "right",
 "h": 20,
-"src": "bg_rock5.png",
+"src": "assets/bg_rock5.png",
 "w": 19
 },
 "bg_ruin0": {
@@ -132,7 +212,7 @@
 "aw": 76,
 "face": "right",
 "h": 66,
-"src": "bg_ruin0.png",
+"src": "assets/bg_ruin0.png",
 "w": 76
 },
 "bg_ruin1": {
@@ -140,7 +220,7 @@
 "aw": 92,
 "face": "right",
 "h": 79,
-"src": "bg_ruin1.png",
+"src": "assets/bg_ruin1.png",
 "w": 92
 },
 "bg_vent": {
@@ -148,167 +228,71 @@
 "aw": 38,
 "face": "right",
 "h": 33,
-"src": "bg_vent.png",
+"src": "assets/bg_vent.png",
 "w": 38
 },
 "boom0": {
-"ah": 56,
-"aw": 64,
+"ah": 22,
+"aw": 24,
 "face": "right",
-"h": 56,
-"src": "boom0.png",
-"w": 64
+"h": 22,
+"src": "assets/boom0.png",
+"w": 24
 },
 "boom1": {
-"ah": 56,
-"aw": 64,
+"ah": 25,
+"aw": 25,
 "face": "right",
-"h": 56,
-"src": "boom1.png",
-"w": 64
+"h": 25,
+"src": "assets/boom1.png",
+"w": 25
 },
 "boom2": {
-"ah": 56,
-"aw": 64,
+"ah": 33,
+"aw": 43,
 "face": "right",
-"h": 56,
-"src": "boom2.png",
-"w": 64
+"h": 33,
+"src": "assets/boom2.png",
+"w": 43
 },
 "boom3": {
-"ah": 56,
-"aw": 64,
+"ah": 51,
+"aw": 62,
 "face": "right",
-"h": 56,
-"src": "boom3.png",
-"w": 64
+"h": 51,
+"src": "assets/boom3.png",
+"w": 62
 },
 "boom4": {
 "ah": 56,
 "aw": 64,
 "face": "right",
 "h": 56,
-"src": "boom4.png",
+"src": "assets/boom4.png",
 "w": 64
 },
 "boom5": {
-"ah": 56,
-"aw": 64,
+"ah": 29,
+"aw": 50,
 "face": "right",
-"h": 56,
-"src": "boom5.png",
-"w": 64
+"h": 29,
+"src": "assets/boom5.png",
+"w": 50
 },
 "boom6": {
 "ah": 56,
 "aw": 64,
 "face": "right",
 "h": 56,
-"src": "boom6.png",
+"src": "assets/boom6.png",
 "w": 64
-},
-"boom7": {
-"ah": 56,
-"aw": 64,
-"face": "right",
-"h": 56,
-"src": "boom7.png",
-"w": 64
-},
-"boom8": {
-"ah": 56,
-"aw": 64,
-"face": "right",
-"h": 56,
-"src": "boom8.png",
-"w": 64
-},
-"boom_big0": {
-"ah": 99,
-"aw": 72,
-"face": "right",
-"h": 99,
-"src": "boom_big0.png",
-"w": 72
-},
-"boom_big1": {
-"ah": 99,
-"aw": 72,
-"face": "right",
-"h": 99,
-"src": "boom_big1.png",
-"w": 72
-},
-"boom_big2": {
-"ah": 99,
-"aw": 72,
-"face": "right",
-"h": 99,
-"src": "boom_big2.png",
-"w": 72
-},
-"boom_big3": {
-"ah": 99,
-"aw": 72,
-"face": "right",
-"h": 99,
-"src": "boom_big3.png",
-"w": 72
-},
-"boom_big4": {
-"ah": 99,
-"aw": 72,
-"face": "right",
-"h": 99,
-"src": "boom_big4.png",
-"w": 72
-},
-"boom_big5": {
-"ah": 99,
-"aw": 72,
-"face": "right",
-"h": 99,
-"src": "boom_big5.png",
-"w": 72
-},
-"boom_big6": {
-"ah": 99,
-"aw": 72,
-"face": "right",
-"h": 99,
-"src": "boom_big6.png",
-"w": 72
-},
-"boom_big7": {
-"ah": 99,
-"aw": 72,
-"face": "right",
-"h": 99,
-"src": "boom_big7.png",
-"w": 72
-},
-"boom_big8": {
-"ah": 99,
-"aw": 72,
-"face": "right",
-"h": 99,
-"src": "boom_big8.png",
-"w": 72
-},
-"boom_big9": {
-"ah": 99,
-"aw": 72,
-"face": "right",
-"h": 99,
-"src": "boom_big9.png",
-"w": 72
 },
 "boss_ancient": {
 "ah": 72,
 "aw": 97,
 "face": "right",
 "h": 72,
-"src": "boss_ancient.png",
+"src": "assets/boss_ancient.png",
 "w": 97
 },
 "boss_golem": {
@@ -316,7 +300,7 @@
 "aw": 100,
 "face": "right",
 "h": 72,
-"src": "boss_golem.png",
+"src": "assets/boss_golem.png",
 "w": 100
 },
 "boss_leviathan": {
@@ -324,7 +308,7 @@
 "aw": 88,
 "face": "right",
 "h": 72,
-"src": "boss_leviathan.png",
+"src": "assets/boss_leviathan.png",
 "w": 88
 },
 "drone_ally": {
@@ -332,7 +316,7 @@
 "aw": 26,
 "face": "right",
 "h": 30,
-"src": "drone_ally.png",
+"src": "assets/drone_ally.png",
 "w": 26
 },
 "e_bio_carrier": {
@@ -340,7 +324,7 @@
 "aw": 34,
 "face": "right",
 "h": 32,
-"src": "e_bio_carrier.png",
+"src": "assets/e_bio_carrier.png",
 "w": 34
 },
 "e_bio_drone": {
@@ -348,7 +332,7 @@
 "aw": 28,
 "face": "right",
 "h": 32,
-"src": "e_bio_drone.png",
+"src": "assets/e_bio_drone.png",
 "w": 28
 },
 "e_bio_stinger": {
@@ -356,7 +340,7 @@
 "aw": 27,
 "face": "right",
 "h": 32,
-"src": "e_bio_stinger.png",
+"src": "assets/e_bio_stinger.png",
 "w": 27
 },
 "e_drone": {
@@ -364,7 +348,7 @@
 "aw": 22,
 "face": "right",
 "h": 22,
-"src": "e_drone.png",
+"src": "assets/e_drone.png",
 "w": 22
 },
 "e_drone_rust": {
@@ -372,7 +356,7 @@
 "aw": 27,
 "face": "right",
 "h": 30,
-"src": "e_drone_rust.png",
+"src": "assets/e_drone_rust.png",
 "w": 27
 },
 "e_guardian": {
@@ -380,7 +364,7 @@
 "aw": 36,
 "face": "right",
 "h": 46,
-"src": "e_guardian.png",
+"src": "assets/e_guardian.png",
 "w": 36
 },
 "e_gunship": {
@@ -388,7 +372,7 @@
 "aw": 39,
 "face": "right",
 "h": 36,
-"src": "e_gunship.png",
+"src": "assets/e_gunship.png",
 "w": 39
 },
 "e_interceptor": {
@@ -396,7 +380,7 @@
 "aw": 22,
 "face": "right",
 "h": 56,
-"src": "e_interceptor.png",
+"src": "assets/e_interceptor.png",
 "w": 22
 },
 "e_raider": {
@@ -404,7 +388,7 @@
 "aw": 24,
 "face": "right",
 "h": 30,
-"src": "e_raider.png",
+"src": "assets/e_raider.png",
 "w": 24
 },
 "e_swarm": {
@@ -412,7 +396,7 @@
 "aw": 22,
 "face": "right",
 "h": 24,
-"src": "e_swarm.png",
+"src": "assets/e_swarm.png",
 "w": 22
 },
 "engine_glow": {
@@ -420,7 +404,7 @@
 "aw": 22,
 "face": "right",
 "h": 15,
-"src": "engine_glow.png",
+"src": "assets/engine_glow.png",
 "w": 22
 },
 "gem_l": {
@@ -428,7 +412,7 @@
 "aw": 24,
 "face": "right",
 "h": 23,
-"src": "gem_l.png",
+"src": "assets/gem_l.png",
 "w": 24
 },
 "gem_m": {
@@ -436,7 +420,7 @@
 "aw": 24,
 "face": "right",
 "h": 17,
-"src": "gem_m.png",
+"src": "assets/gem_m.png",
 "w": 24
 },
 "gem_rare": {
@@ -444,7 +428,7 @@
 "aw": 20,
 "face": "right",
 "h": 22,
-"src": "gem_rare.png",
+"src": "assets/gem_rare.png",
 "w": 20
 },
 "gem_s": {
@@ -452,15 +436,95 @@
 "aw": 24,
 "face": "right",
 "h": 17,
-"src": "gem_s.png",
+"src": "assets/gem_s.png",
 "w": 24
+},
+"m_ally_destroyer": {
+"ah": 55,
+"aw": 62,
+"face": "right",
+"h": 55,
+"src": "assets/m_ally_destroyer.png",
+"w": 62
+},
+"m_ally_lancer": {
+"ah": 40,
+"aw": 42,
+"face": "right",
+"h": 40,
+"src": "assets/m_ally_lancer.png",
+"w": 42
+},
+"m_ally_scout": {
+"ah": 32,
+"aw": 33,
+"face": "right",
+"h": 32,
+"src": "assets/m_ally_scout.png",
+"w": 33
+},
+"m_ally_tender": {
+"ah": 40,
+"aw": 40,
+"face": "right",
+"h": 40,
+"src": "assets/m_ally_tender.png",
+"w": 40
+},
+"m_bolt": {
+"ah": 7,
+"aw": 8,
+"face": "right",
+"h": 7,
+"src": "assets/m_bolt.png",
+"w": 8
+},
+"m_drone": {
+"ah": 30,
+"aw": 26,
+"face": "right",
+"h": 30,
+"src": "assets/m_drone.png",
+"w": 26
+},
+"m_orb": {
+"ah": 7,
+"aw": 8,
+"face": "right",
+"h": 7,
+"src": "assets/m_orb.png",
+"w": 8
+},
+"m_ship_tonatiuh": {
+"ah": 78,
+"aw": 94,
+"face": "right",
+"h": 78,
+"src": "assets/m_ship_tonatiuh.png",
+"w": 94
+},
+"m_slug": {
+"ah": 15,
+"aw": 11,
+"face": "right",
+"h": 15,
+"src": "assets/m_slug.png",
+"w": 11
+},
+"m_torp": {
+"ah": 25,
+"aw": 18,
+"face": "right",
+"h": 25,
+"src": "assets/m_torp.png",
+"w": 18
 },
 "p_ally_bolt": {
 "ah": 7,
 "aw": 8,
 "face": "right",
 "h": 7,
-"src": "p_ally_bolt.png",
+"src": "assets/p_ally_bolt.png",
 "w": 8
 },
 "p_ally_orb": {
@@ -468,7 +532,7 @@
 "aw": 8,
 "face": "right",
 "h": 7,
-"src": "p_ally_orb.png",
+"src": "assets/p_ally_orb.png",
 "w": 8
 },
 "p_ally_slug": {
@@ -476,7 +540,7 @@
 "aw": 11,
 "face": "right",
 "h": 15,
-"src": "p_ally_slug.png",
+"src": "assets/p_ally_slug.png",
 "w": 11
 },
 "p_ally_torp": {
@@ -484,7 +548,7 @@
 "aw": 18,
 "face": "right",
 "h": 25,
-"src": "p_ally_torp.png",
+"src": "assets/p_ally_torp.png",
 "w": 18
 },
 "p_bolt": {
@@ -492,7 +556,7 @@
 "aw": 17,
 "face": "right",
 "h": 10,
-"src": "p_bolt.png",
+"src": "assets/p_bolt.png",
 "w": 17
 },
 "p_enemy": {
@@ -500,7 +564,7 @@
 "aw": 12,
 "face": "right",
 "h": 14,
-"src": "p_enemy.png",
+"src": "assets/p_enemy.png",
 "w": 12
 },
 "p_enemy_big": {
@@ -508,7 +572,7 @@
 "aw": 12,
 "face": "right",
 "h": 29,
-"src": "p_enemy_big.png",
+"src": "assets/p_enemy_big.png",
 "w": 12
 },
 "p_enemy_sting": {
@@ -516,7 +580,7 @@
 "aw": 10,
 "face": "right",
 "h": 12,
-"src": "p_enemy_sting.png",
+"src": "assets/p_enemy_sting.png",
 "w": 10
 },
 "p_enemy_torp": {
@@ -524,7 +588,7 @@
 "aw": 20,
 "face": "right",
 "h": 27,
-"src": "p_enemy_torp.png",
+"src": "assets/p_enemy_torp.png",
 "w": 20
 },
 "p_mine": {
@@ -532,7 +596,7 @@
 "aw": 31,
 "face": "right",
 "h": 28,
-"src": "p_mine.png",
+"src": "assets/p_mine.png",
 "w": 31
 },
 "p_orb": {
@@ -540,7 +604,7 @@
 "aw": 17,
 "face": "right",
 "h": 10,
-"src": "p_orb.png",
+"src": "assets/p_orb.png",
 "w": 17
 },
 "p_slug": {
@@ -548,7 +612,7 @@
 "aw": 18,
 "face": "right",
 "h": 18,
-"src": "p_slug.png",
+"src": "assets/p_slug.png",
 "w": 18
 },
 "p_torp": {
@@ -556,7 +620,7 @@
 "aw": 17,
 "face": "right",
 "h": 5,
-"src": "p_torp.png",
+"src": "assets/p_torp.png",
 "w": 17
 },
 "pk_bomb": {
@@ -564,7 +628,7 @@
 "aw": 31,
 "face": "right",
 "h": 28,
-"src": "pk_bomb.png",
+"src": "assets/pk_bomb.png",
 "w": 31
 },
 "pk_repair": {
@@ -572,7 +636,7 @@
 "aw": 18,
 "face": "right",
 "h": 21,
-"src": "pk_repair.png",
+"src": "assets/pk_repair.png",
 "w": 18
 },
 "pk_shield": {
@@ -580,7 +644,7 @@
 "aw": 24,
 "face": "right",
 "h": 24,
-"src": "pk_shield.png",
+"src": "assets/pk_shield.png",
 "w": 24
 },
 "shield0": {
@@ -588,7 +652,7 @@
 "aw": 50,
 "face": "right",
 "h": 50,
-"src": "shield0.png",
+"src": "assets/shield0.png",
 "w": 50
 },
 "shield1": {
@@ -596,7 +660,7 @@
 "aw": 50,
 "face": "right",
 "h": 50,
-"src": "shield1.png",
+"src": "assets/shield1.png",
 "w": 50
 },
 "shield10": {
@@ -604,7 +668,7 @@
 "aw": 50,
 "face": "right",
 "h": 50,
-"src": "shield10.png",
+"src": "assets/shield10.png",
 "w": 50
 },
 "shield11": {
@@ -612,7 +676,7 @@
 "aw": 50,
 "face": "right",
 "h": 50,
-"src": "shield11.png",
+"src": "assets/shield11.png",
 "w": 50
 },
 "shield2": {
@@ -620,7 +684,7 @@
 "aw": 50,
 "face": "right",
 "h": 50,
-"src": "shield2.png",
+"src": "assets/shield2.png",
 "w": 50
 },
 "shield3": {
@@ -628,7 +692,7 @@
 "aw": 50,
 "face": "right",
 "h": 50,
-"src": "shield3.png",
+"src": "assets/shield3.png",
 "w": 50
 },
 "shield4": {
@@ -636,7 +700,7 @@
 "aw": 50,
 "face": "right",
 "h": 50,
-"src": "shield4.png",
+"src": "assets/shield4.png",
 "w": 50
 },
 "shield5": {
@@ -644,7 +708,7 @@
 "aw": 50,
 "face": "right",
 "h": 50,
-"src": "shield5.png",
+"src": "assets/shield5.png",
 "w": 50
 },
 "shield6": {
@@ -652,7 +716,7 @@
 "aw": 50,
 "face": "right",
 "h": 50,
-"src": "shield6.png",
+"src": "assets/shield6.png",
 "w": 50
 },
 "shield7": {
@@ -660,7 +724,7 @@
 "aw": 50,
 "face": "right",
 "h": 50,
-"src": "shield7.png",
+"src": "assets/shield7.png",
 "w": 50
 },
 "shield8": {
@@ -668,7 +732,7 @@
 "aw": 50,
 "face": "right",
 "h": 50,
-"src": "shield8.png",
+"src": "assets/shield8.png",
 "w": 50
 },
 "shield9": {
@@ -676,7 +740,7 @@
 "aw": 50,
 "face": "right",
 "h": 50,
-"src": "shield9.png",
+"src": "assets/shield9.png",
 "w": 50
 },
 "ship_prophet": {
@@ -684,7 +748,7 @@
 "aw": 98,
 "face": "right",
 "h": 68,
-"src": "ship_prophet.png",
+"src": "assets/ship_prophet.png",
 "w": 98
 },
 "ship_tonatiuh": {
@@ -692,7 +756,7 @@
 "aw": 85,
 "face": "right",
 "h": 62,
-"src": "ship_tonatiuh.png",
+"src": "assets/ship_tonatiuh.png",
 "w": 85
 }
 }

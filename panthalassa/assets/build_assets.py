@@ -180,12 +180,12 @@ add('p_enemy_torp', proj(k_torp, (33, 32)), meta)
 add('p_enemy_sting', proj(n_bullet, (12, 12)), meta)
 
 # ---------------- fx ----------------
-# generic explosion: Kla'ed fighter destruction (9 frames of 64)
+# generic explosion: Kla'ed fighter destruction.
+# The sheet opens with two frames of the intact fighter, which made every kill flash
+# an enemy sprite; the strip starts at frame 2 so only debris frames ship.
+# (fix_boom.py regenerates just these frames; big blasts reuse them scaled up.)
 boom = load("Kla'ed - Fighter - Destruction.png")
-add_strip('boom', boom, (64, 64), min(9, boom.width // 64), meta)
-# capital explosion: battlecruiser destruction (128 frames)
-big = load("Kla'ed - Battlecruiser - Destruction.png")
-add_strip('boom_big', big, (128, 128), min(10, big.width // 128), meta)
+add_strip('boom', boom.crop((128, 0, boom.width, boom.height)), (64, 64), 7, meta)
 # shield bubble: round shield, 12 frames of 64
 sh = load('Main Ship - Shields - Round Shield.png')
 add_strip('shield', sh, (64, 64), min(12, sh.width // 64), meta)
