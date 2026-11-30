@@ -6642,6 +6642,34 @@ function drawMission() {
       const k = 2.2;
       ctx.drawImage(spr.img, s.x - spr.w * k / 2, s.y - spr.h * k / 2, spr.w * k, spr.h * k);
     }
+    // 무너진 신전: 부러진 기둥과 봉인 문양
+    const glow = 'rgba(190,150,255,';
+    ctx.globalAlpha = 1;
+    for (let i = 0; i < 5; i++) {
+      const a = i / 5 * TAU + .4;
+      const px = s.x + Math.cos(a) * 96, py = s.y + Math.sin(a) * 78;
+      const h = 44 + (i % 3) * 12;
+      ctx.save();
+      ctx.translate(px, py);
+      ctx.rotate(Math.sin(i * 2.1) * .5);
+      ctx.fillStyle = 'rgba(18,34,46,.95)';
+      ctx.fillRect(-7, -h, 14, h);
+      ctx.fillStyle = 'rgba(90,150,170,.35)';
+      ctx.fillRect(-7, -h, 4, h);
+      ctx.fillStyle = 'rgba(12,24,32,.98)';
+      ctx.fillRect(-11, -h - 6, 22, 7);
+      ctx.restore();
+    }
+    ctx.strokeStyle = glow + (.25 + .12 * Math.sin(s.t * 2)) + ')';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.arc(s.x, s.y, 62, 0, TAU); ctx.stroke();
+    for (let i = 0; i < 8; i++) {
+      const a = i / 8 * TAU + s.t * .12;
+      ctx.beginPath();
+      ctx.moveTo(s.x + Math.cos(a) * 40, s.y + Math.sin(a) * 40);
+      ctx.lineTo(s.x + Math.cos(a) * 58, s.y + Math.sin(a) * 58);
+      ctx.stroke();
+    }
     ctx.restore();
     // scan ring
     ctx.save();
