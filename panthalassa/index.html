@@ -3486,6 +3486,7 @@ function renderAscii(dt) {
   drawRadar(view.w, view.h);
   drawScreenFX(view.w, view.h);
   asciiChrome();
+  updateFleetBarVisibility();
 
   ASC.tScene = t1 - t0; ASC.tRead = t2 - t1; ASC.tComp = t3 - t2; ASC.tDraw = now() - t3;
   ASC.ms = ASC.ms * .9 + (now() - t0) * .1;
