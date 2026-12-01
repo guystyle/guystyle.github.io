@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#03090f">
 <link rel="icon" href="data:,">
-<meta name="panthalassa-build" content="vs-sea-route-2026-11-30">
+<meta name="panthalassa-build" content="vs-ascii-2026-12-01">
 <title>판타랏사 · 심연 함대 (Panthalassa: Abyssal Fleet)</title>
 <style>
 :root{
@@ -166,6 +166,7 @@ body.titlemode #hud{opacity:0;pointer-events:none}
 .skill.ready{animation:pulseSk 2.4s infinite}
 @keyframes pulseSk{0%,100%{box-shadow:0 0 22px rgba(80,210,255,.25),inset 0 0 16px rgba(80,210,255,.18)}50%{box-shadow:0 0 38px rgba(111,233,255,.5),inset 0 0 22px rgba(111,233,255,.3)}}
 .hint{font-size:10px;letter-spacing:1px;color:var(--mut2);margin-bottom:6px}
+.asciimode .hint{color:#6fc7b7}
 .toast{position:absolute;left:50%;bottom:calc(110px + var(--sab));transform:translateX(-50%);font-size:11px;letter-spacing:1px;
   padding:6px 12px;border:1px solid var(--line);background:rgba(4,16,24,.9);color:#cdeeff;opacity:0;transition:opacity .25s;pointer-events:none}
 
@@ -881,6 +882,82 @@ body.titlemode #hud{opacity:0;pointer-events:none}
   #screen-chart .chart-top .ct small{display:none}
   #screen-chart .ph{margin-bottom:8px}
 }
+/* ================= ASCII terminal art mode ================= */
+#crt{position:absolute;inset:0;z-index:20;pointer-events:none;opacity:0;transition:opacity .35s;
+  background:repeating-linear-gradient(180deg,rgba(0,0,0,.32) 0 1px,rgba(0,0,0,0) 1px 3px),
+    radial-gradient(ellipse at 50% 50%,rgba(60,255,210,0) 52%,rgba(0,0,0,.5) 100%)}
+body.asciimode #crt{opacity:1}
+body.asciimode #crt::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(70,255,215,.06),rgba(0,0,0,0) 42%,rgba(70,255,215,.05));
+  animation:crtFlicker 6s steps(1,end) infinite}
+@keyframes crtFlicker{0%,45%,52%,100%{opacity:1}46%{opacity:.62}48%{opacity:.92}50%{opacity:.7}}
+body.asciimode #grain{opacity:.1}
+
+/* art mode switch */
+.as-btns{display:flex;gap:4px}
+.as-b{min-width:66px;height:34px;padding:0 10px;font-size:10px;letter-spacing:1.5px;color:#9fc8d8;
+  border:1px solid var(--line);background:rgba(6,22,32,.82);transition:.15s}
+.as-b:hover{border-color:var(--line2);color:#e6f7ff}
+.as-b.sel{color:#05151d;background:linear-gradient(180deg,#9df4ff,#4ecbe6);border-color:#c8fbff;font-weight:700}
+.artseg{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 2px;padding:8px 10px;
+  border:1px solid var(--line);background:rgba(4,18,26,.62);
+  clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%)}
+.artseg .as-label{font-size:9px;letter-spacing:2px;color:var(--mut);line-height:1.3}
+.artseg .as-label i{display:block;font-style:normal;font-size:7.5px;letter-spacing:1.5px;color:var(--mut2);margin-top:2px}
+.tb#btnAscii{display:flex;align-items:center;gap:4px;padding:0 8px}
+.tb#btnAscii .ai{font-size:13px;letter-spacing:0}
+.tb#btnAscii.on{color:#02110f;background:linear-gradient(180deg,#8ff3de,#128a76);border-color:#a9fbe8;
+  box-shadow:0 0 18px rgba(95,251,224,.45)}
+@media (max-width:880px),(pointer:coarse){
+  /* 44x44 터치 영역은 ::after 히트박스로 확보하고, 버튼 상자는 상단바를 밀지 않게 슬림하게 */
+  .tb#btnAscii{min-width:36px;height:36px;padding:0;justify-content:center;position:relative;
+    clip-path:none;border-radius:2px}
+  .tb#btnAscii::after{content:"";position:absolute;left:-4px;right:-4px;top:-4px;bottom:-4px}
+  .tb#btnAscii .al{display:none}
+  .tb#btnAscii .ai{font-size:16px}
+  .as-b{height:44px;min-width:72px}
+}
+@media (max-width:480px){
+  .readouts .ro{min-width:30px;padding:2px 3px}
+  .ro b{font-size:10px}
+  .topbtns .tb{min-width:22px;padding:0 4px}
+  .brand-mark{width:24px;height:24px;font-size:12px}
+}
+
+/* terminal theme */
+body.asciimode{
+  --bg:#02100f; --bg2:#04191a;
+  --cy:#5ffbe0; --cy-d:#0f8f7e; --cy-dim:rgba(95,251,224,.16);
+  --vi:#7ef0c4; --gold:#ffc66b; --edi:#7ef0c4; --red:#ff6a72; --orange:#ffb066;
+  --ink:#dcfff6; --mut:#7ab8ad; --mut2:#43746d;
+  --panel:rgba(2,20,19,.94); --panel2:rgba(1,12,13,.97);
+  --line:rgba(95,251,224,.20); --line2:rgba(95,251,224,.44);
+  --font:var(--mono);
+  background:#02100f}
+body.asciimode #topbar{background:linear-gradient(180deg,rgba(1,14,14,.95),rgba(1,14,14,.5) 70%,transparent)}
+body.asciimode .overlay{background:radial-gradient(ellipse at 50% 40%,rgba(2,24,23,.78),rgba(0,4,6,.94))}
+body.asciimode .panel{background:linear-gradient(160deg,rgba(3,26,24,.96),rgba(1,10,12,.98));
+  box-shadow:0 30px 80px rgba(0,0,0,.78),inset 0 0 70px rgba(50,230,190,.07)}
+body.asciimode .panel::before{background:linear-gradient(180deg,rgba(95,251,224,.07),transparent 22%)}
+body.asciimode .btn{background:linear-gradient(180deg,#a5ffe9,#17a68e);color:#02120f;
+  box-shadow:0 0 24px rgba(95,251,224,.32)}
+body.asciimode .btn.ghost{background:rgba(3,24,22,.9);color:#bffcee;box-shadow:none}
+body.asciimode .btn.poor{background:linear-gradient(180deg,#1d4c46,#123b36);color:#9fe8d8}
+body.asciimode .dtab.sel{color:#02120f;background:linear-gradient(180deg,#9cfbe4,#149c86);border-color:#c9fff4}
+body.asciimode .dtab.sel i{color:#05443c}
+body.asciimode .tb{background:rgba(3,22,20,.82);color:#bffcee}
+body.asciimode .ro{background:rgba(2,20,19,.7)}
+body.asciimode .toast{background:rgba(2,20,19,.92);color:#cdfff2}
+body.asciimode .coachcard{background:linear-gradient(160deg,rgba(3,26,24,.96),rgba(1,10,12,.98));border-color:rgba(95,251,224,.35)}
+body.asciimode .fcard{background:linear-gradient(120deg,rgba(3,24,22,.9),rgba(1,10,12,.85));border-color:rgba(95,251,224,.22)}
+body.asciimode .fcard.sel{border-color:#7cfbe2;box-shadow:0 0 26px rgba(95,251,224,.22),inset 0 0 22px rgba(95,251,224,.07)}
+body.asciimode .artseg{border-color:rgba(95,251,224,.28);background:rgba(2,22,20,.7)}
+body.asciimode .as-b{border-color:rgba(95,251,224,.24);background:rgba(3,24,22,.85);color:#a9d9cf}
+body.asciimode .as-b.sel{color:#02120f;background:linear-gradient(180deg,#9cfbe4,#17a68e);border-color:#c9fff4}
+body.asciimode .heroWrap img,body.asciimode .fcard .art img{filter:grayscale(1) sepia(1) hue-rotate(152deg) saturate(2.8) brightness(.9) contrast(1.28)}
+body.asciimode #dockCanvas,body.asciimode .blueprint canvas,body.asciimode #cityCanvas,body.asciimode #chartCanvas,body.asciimode .chartmap canvas{filter:grayscale(1) sepia(1) hue-rotate(150deg) saturate(2.2) brightness(.98) contrast(1.16)}
+body.asciimode .blueprint{background:radial-gradient(ellipse at 50% 50%,rgba(10,70,62,.4),rgba(1,8,10,.92) 70%)}
+body.asciimode .skill{background:radial-gradient(circle at 38% 32%,rgba(95,251,224,.26),rgba(2,18,17,.94) 62%)}
 </style>
 </head>
 <body>
@@ -888,6 +965,7 @@ body.titlemode #hud{opacity:0;pointer-events:none}
   <canvas id="game"></canvas>
   <div id="vignette"></div>
   <div id="grain"></div>
+  <div id="crt"></div>
 
   <div id="hud">
     <div style="display:flex;flex-direction:column;gap:3px">
@@ -907,6 +985,7 @@ body.titlemode #hud{opacity:0;pointer-events:none}
           <div class="ro"><small>TIME</small><b id="timeTxt">0:00</b></div>
         </div>
         <div class="topbtns">
+          <button class="tb" id="btnAscii" title="ASCII 아트 모드 (V)" aria-label="ASCII 아트 모드 전환" aria-pressed="false"><span class="ai">⌗</span><span class="al">ASCII</span></button>
           <button class="tb" id="btnDock" title="전술 도크 (Tab)">도크</button>
           <button class="tb" id="btnTree" title="숙련 트리 (K)">숙련</button>
           <button class="tb" id="btnSound" title="소리">♪</button>
@@ -963,6 +1042,7 @@ body.titlemode #hud{opacity:0;pointer-events:none}
           <b>TAB</b><span>전술 도크 · 하드포인트 · 함대 설계</span>
           <b>1 2 3</b><span>프리셋 아군 유닛 즉시 생산</span>
           <b>K</b><span>숙련 트리</span>
+          <b>V</b><span>갤러리 ↔ ASCII 아트 모드</span>
         </div>
       </div>
       <div class="titleRight">
@@ -988,6 +1068,14 @@ body.titlemode #hud{opacity:0;pointer-events:none}
           </div>
         </div>
         <button class="btn startBtn" id="btnStart">잠항 시작</button>
+        <div class="artseg" id="asciiSeg">
+          <span class="as-label">아트 스타일<i>ART MODE · V</i></span>
+          <div class="as-btns" role="group" aria-label="아트 스타일">
+            <button class="as-b sel" data-a="0" aria-checked="true">갤러리</button>
+            <button class="as-b" data-a="1" aria-checked="false">ASCII</button>
+          </div>
+        </div>
+
         <div class="titleFoot">그래픽 Foozle · Kenney · pzUH (CC0) · AI 생성 함선 아트 — 외부 연결 없이 동작</div>
       </div>
     </div>
@@ -1025,6 +1113,7 @@ body.titlemode #hud{opacity:0;pointer-events:none}
           <div class="docktopright">
             <div class="dockbal" id="dockBal"><span>보유</span><b id="dockEdi">0 E</b></div>
             <button class="tb" id="btnDockTree" title="숙련 트리">숙련</button>
+            <button class="tb" id="btnDockAscii" title="ASCII 아트 모드 (V)" aria-label="ASCII 아트 모드 전환"><span class="ai">⌗</span></button>
           </div>
         </div>
         <div class="docktabs" id="dockTabs">
@@ -1199,6 +1288,7 @@ body.titlemode #hud{opacity:0;pointer-events:none}
       <div class="pausemenu">
         <button class="btn" id="btnResume">계속</button>
         <button class="btn ghost" id="btnPauseDock">전술 도크</button>
+        <button class="btn ghost" id="btnPauseAscii">아트 · 갤러리</button>
         <button class="btn ghost" id="btnPauseSound">소리 · 켜짐</button>
         <button class="btn ghost" id="btnPauseHelp">조작 안내</button>
         <button class="btn ghost" id="btnQuit">타이틀로</button>
@@ -1268,7 +1358,7 @@ const isMobile = () => window.matchMedia('(max-width: 880px)').matches;
 
 /* ---------------- canvas ---------------- */
 const canvas = $('game');
-const ctx = canvas.getContext('2d', { alpha: false });
+let ctx = canvas.getContext('2d', { alpha: false });
 const view = { w: 0, h: 0, dpr: 1, scale: 1, ox: 0, oy: 0 };
 
 function resizeCanvas() {
@@ -2944,6 +3034,458 @@ function endScreen(win) {
   show('screen-end', true);
 }
 
+/* ============================================================
+   ASCII terminal art mode — 3D-shaded glyph renderer
+   (ascii-studio 감성: 밝기 + 인접 픽셀 기울기 법선 → 스페큘러/림 셰이딩)
+   ============================================================ */
+const ASC = {
+  on: false, cols: 0, rows: 0, tw: 10, th: 16, key: '',
+  buf: null, bctx: null, lum: null, gi: null, pi: null, sh: null,
+  atlas: [], glowCv: null, glowCtx: null, glowImg: null,
+  glyphs: ' .:-=+*#%@', gn: 10,
+  q: 1, qLock: 0, ms: 8, last: null
+};
+/* 심해 CRT 팔레트: 딥틸 → 에메랄드 → 시안 → 백광, 적/앰버는 위험 요소 */
+const ASC_RGB = [
+  [4, 24, 24], [8, 48, 46], [12, 88, 80], [18, 132, 112],
+  [34, 190, 158], [70, 238, 206], [158, 252, 230], [234, 255, 251],
+  [70, 22, 18], [158, 48, 40], [248, 96, 80], [255, 190, 112]
+];
+const ASC_CSS = ASC_RGB.map(c => 'rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ')');
+/* 광원: 좌상단 전방, 하프벡터 미리 정규화 */
+const ASC_L = { x: -.42, y: -.58, z: .70, hx: -.2277, hy: -.3144, hz: .9217 };
+/* 4x4 오더드 디더: 밀도 그라데이션이 띠처럼 끊기지 않게 */
+const ASC_DITHER = (() => {
+  const m = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  return m.map(v => v / 16 - .5);
+})();
+
+function asciiSaved() { try { return localStorage.getItem('pth_ascii') === '1'; } catch (e) { return false; } }
+
+function setAscii(on, silent) {
+  on = !!on;
+  ASC.on = on;
+  try { localStorage.setItem('pth_ascii', on ? '1' : '0'); } catch (e) {}
+  document.body.classList.toggle('asciimode', on);
+  if (on) {
+    ASC.key = '';
+    asciiLayout(false);
+  }
+  asciiRefreshUI();
+  if (!silent && typeof toast === 'function') toast(on ? 'ASCII 아트 모드 · V 키로 전환' : '갤러리 아트 모드 · V 키로 전환', 1200);
+}
+function toggleAscii() {
+  if (typeof Sfx !== 'undefined' && Sfx.ui) Sfx.ui();
+  setAscii(!ASC.on);
+}
+
+function asciiRefreshUI() {
+  const b = $('btnAscii');
+  if (b) { b.classList.toggle('on', ASC.on); b.setAttribute('aria-pressed', ASC.on ? 'true' : 'false'); }
+  const d = $('btnDockAscii');
+  if (d) d.classList.toggle('on', ASC.on);
+  const pa = $('btnPauseAscii');
+  if (pa) pa.textContent = '아트 · ' + (ASC.on ? 'ASCII' : '갤러리');
+  document.querySelectorAll('#asciiSeg .as-b').forEach(el => {
+    const sel = (el.dataset.a === '1') === ASC.on;
+    el.classList.toggle('sel', sel);
+    el.setAttribute('aria-checked', sel ? 'true' : 'false');
+  });
+}
+
+function wireAsciiToggle() {
+  const b = $('btnAscii');
+  if (b) b.addEventListener('click', toggleAscii);
+  const d = $('btnDockAscii');
+  if (d) d.addEventListener('click', toggleAscii);
+  const pa = $('btnPauseAscii');
+  if (pa) pa.addEventListener('click', toggleAscii);
+  document.querySelectorAll('#asciiSeg .as-b').forEach(el => {
+    el.addEventListener('click', () => {
+      if (typeof Sfx !== 'undefined' && Sfx.ui) Sfx.ui();
+      setAscii(el.dataset.a === '1');
+    });
+  });
+  asciiRefreshUI();
+}
+
+/* ---------- layout, atlas ---------- */
+function asciiLayout(force) {
+  const w = canvas.width, h = canvas.height, dpr = view.dpr || 1;
+  if (!w || !h) return;
+  const key = w + 'x' + h + 'q' + ASC.q.toFixed(2);
+  if (!force && ASC.key === key && ASC.buf) return;
+  ASC.key = key;
+  const tgt = (isMobile() ? 5.2 : 8.0) * ASC.q * dpr;
+  ASC.tw = Math.round(clamp(tgt, 3, 44));
+  ASC.th = Math.round(ASC.tw * 1.6);
+  ASC.cols = Math.max(18, Math.floor(w / ASC.tw));
+  ASC.rows = Math.max(12, Math.floor(h / ASC.th));
+  const n = ASC.cols * ASC.rows;
+  const S = ASC.S = (isMobile() ? 3 : 2);   // 셀당 서브샘플 배율: 얇은 탄환·실루엣을 max-pool로 살린다
+  ASC.buf = document.createElement('canvas');
+  ASC.buf.width = ASC.cols * S; ASC.buf.height = ASC.rows * S;
+  ASC.bctx = ASC.buf.getContext('2d', { alpha: false, willReadFrequently: true });
+  ASC.lum = new Float32Array(n);
+  ASC.gi = new Uint8Array(n);
+  ASC.pi = new Uint8Array(n);
+  ASC.sh = new Float32Array(n);
+  ASC.glowCv = document.createElement('canvas');
+  ASC.glowCv.width = ASC.cols; ASC.glowCv.height = ASC.rows;
+  ASC.glowCtx = ASC.glowCv.getContext('2d');
+  ASC.glowImg = ASC.glowCtx.createImageData(ASC.cols, ASC.rows);
+  asciiBuildAtlas();
+}
+
+/* (색 × 글리프)별로 정확히 타일 크기의 캔버스를 미리 구워 1:1 blit만 한다 */
+function asciiBuildAtlas() {
+  const tw = ASC.tw, th = ASC.th, gn = ASC.gn;
+  const font = '700 ' + Math.max(4, Math.round(th * .98)) + 'px ui-monospace, SFMono-Regular, Menlo, Consolas, "Courier New", monospace';
+  ASC.tiles = ASC_CSS.map(col => {
+    const arr = new Array(gn).fill(null);
+    for (let i = 1; i < gn; i++) {
+      const c = document.createElement('canvas');
+      c.width = tw; c.height = th;
+      const g = c.getContext('2d');
+      g.fillStyle = col;
+      g.font = font;
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.fillText(ASC.glyphs[i], tw * .5, th * .54);
+      arr[i] = c;
+    }
+    return arr;
+  });
+  ASC.atlas = ASC.tiles[0];
+}
+
+/* ---------- shading: 밝기 + 기울기 노멀 스페큘러, max-pool 리듑션 ---------- */
+function asciiCompute(data, bw, cols, rows, S, lum, gi, pi, sh, norm) {
+  const n = cols * rows;
+  const inv2 = 1 / (S * S);
+  for (let cy = 0; cy < rows; cy++) {
+    for (let cx = 0; cx < cols; cx++) {
+      let mx = -1, mi = 0, sum = 0;
+      for (let y = 0; y < S; y++) {
+        let p = ((cy * S + y) * bw + cx * S) * 4;
+        for (let x = 0; x < S; x++, p += 4) {
+          const l = data[p] * .3 + data[p + 1] * .59 + data[p + 2] * .11;
+          sum += l;
+          if (l > mx) { mx = l; mi = p; }
+        }
+      }
+      lum[cy * cols + cx] = ((mx * .66 + (sum * inv2) * .34) * .00392);
+      ASC.last[cy * cols + cx] = mi;
+    }
+  }
+  if (norm) {
+    let mx = 0;
+    for (let i = 0; i < n; i++) if (lum[i] > mx) mx = lum[i];
+    if (mx > .08) { const k = 1 / mx; for (let i = 0; i < n; i++) lum[i] *= k; }
+  }
+  for (let y = 0; y < rows; y++) {
+    const up = y > 0 ? -cols : 0, dn = y < rows - 1 ? cols : 0;
+    for (let x = 0; x < cols; x++) {
+      const i = y * cols + x;
+      const mip = ASC.last[i];
+      const l = lum[i];
+      const r = data[mip], g = data[mip + 1], b = data[mip + 2];
+      const lx = x > 0 ? lum[i - 1] : l, rx = x < cols - 1 ? lum[i + 1] : l;
+      const uy = lum[i + up], dy = lum[i + dn];
+      const gx = rx - lx, gy = dy - uy;
+      // 표면 법선 근사 (기울기 → 노멀)
+      let nx = -gx * 15, ny = -gy * 15;
+      const inv = 1 / Math.sqrt(nx * nx + ny * ny + 1);
+      nx *= inv; ny *= inv;
+      const nz = inv;
+      let ndl = nx * ASC_L.x + ny * ASC_L.y + nz * ASC_L.z;
+      if (ndl < 0) ndl = 0;
+      const nh = nx * ASC_L.hx + ny * ASC_L.hy + nz * ASC_L.hz;
+      const spec = nh > 0 ? Math.pow(nh, 26) : 0;
+      const rim = Math.pow(1 - nz, 1.5);
+      // 심해는 거의 검게: 톤 커브로 배경을 눌러 실루엣만 남긴다
+      let base = (l - .095) / .47;
+      base = base > 0 ? (base > 1 ? 1 : base) : 0;
+      base = Math.pow(base, 1.62);
+      const w2 = l > .36 ? 1 : l * 2.8;   // 어두운 픽셀의 엣지 글로우는 억제
+      const shade = base * (.72 + .55 * ndl) + (spec * .9 + rim * .5) * w2;
+
+      /* 팔레트: 적/암색은 산호·앰버, 나머지는 딥틸→에메랄드→시안 백광 */
+      let pal;
+      if (r - b > 24 && r > 38 && g < r * .94) {
+        pal = (g > r * .66) ? ((l > .48 || spec > .3) ? 11 : 9)
+                            : ((l > .40 || spec > .26) ? 10 : 9);
+      } else {
+        pal = shade > .80 ? 7 : shade > .60 ? 6 : shade > .43 ? 5
+            : shade > .29 ? 4 : shade > .175 ? 3 : shade > .085 ? 2 : 1;
+      }
+
+      let q = 0;
+      const qf = (shade > 1.05 ? 1.05 : shade) * 8.2 + ASC_DITHER[(y & 3) * 4 + (x & 3)];
+      if (qf >= .62) q = qf > 9.4 ? 9 : Math.round(qf);
+      gi[i] = q; pi[i] = pal; sh[i] = shade;
+    }
+  }
+}
+
+function asciiGlow() {
+  const n = ASC.cols * ASC.rows, gd = ASC.glowImg.data;
+  for (let i = 0, p = 0; i < n; i++, p += 4) {
+    const c = ASC_RGB[ASC.pi[i]];
+    let k = ASC.sh[i] * 1.1;
+    if (k > 1) k = 1; if (k < 0) k = 0;
+    gd[p] = c[0] * k; gd[p + 1] = c[1] * k; gd[p + 2] = c[2] * k; gd[p + 3] = 255;
+  }
+  ASC.glowCtx.putImageData(ASC.glowImg, 0, 0);
+}
+
+/* ---------- world → offscreen cell buffer ---------- */
+/* 배경은 화면 좌표계 효과(광선·카우스틱·해수면)라서 셀 버퍼에서도
+   화면 비율을 유지한 좌표로 그려야 밝기 분포가 같아진다 */
+function drawSeaWith(b, Wb, Hb, cam, sx, sy) {
+  b.setTransform(Wb / view.w, 0, 0, Hb / view.h, 0, 0);
+  drawSea(view.w, view.h, cam, sx, sy);
+  b.setTransform(1, 0, 0, 1, 0, 0);
+}
+
+function asciiScene() {
+  const b = ASC.bctx, Wb = ASC.buf.width, Hb = ASC.buf.height;
+  const cam = G.camera;
+  const shk = cam.shake;
+  const sx = shk ? rnd(shk, -shk) * .5 : 0, sy = shk ? rnd(shk, -shk) * .5 : 0;
+  const realCtx = ctx;
+  ctx = b;
+  b.setTransform(1, 0, 0, 1, 0, 0);
+  b.globalAlpha = 1;
+  b.globalCompositeOperation = 'source-over';
+  b.imageSmoothingEnabled = true;
+
+  drawSeaWith(b, Wb, Hb, cam, sx, sy);
+  /* 원경(광선·카우스틱·플랑크톤)은 단말기 배경처럼 눌러 두고, 함선·지형·광원만 또렷하게 */
+  b.setTransform(1, 0, 0, 1, 0, 0);
+  b.globalCompositeOperation = 'source-over';
+  b.globalAlpha = 1;
+  b.fillStyle = 'rgba(0,0,0,.42)';
+  b.fillRect(0, 0, Wb, Hb);
+
+  const kx = Wb / (view.w / view.scale), ky = Hb / (view.h / view.scale);
+  b.save();
+  b.translate(Wb / 2 + Math.sin(TMP.t * .62) * .3, Hb / 2 + Math.cos(TMP.t * .47) * .25);
+  b.scale(kx, ky);
+  b.translate(-cam.x, -cam.y);
+  drawProps(cam);
+  drawSeaFloorGlow(cam);
+  drawSonar(cam);
+  drawGems();
+  drawEBullets();
+  drawEnemies();
+  drawFleet();
+  drawMission();
+  drawDrones();
+  drawBullets();
+  drawPlayer();
+  drawParticles();
+  drawFx();
+  asciiSilhouette();
+  b.restore();
+  b.setTransform(1, 0, 0, 1, 0, 0);
+  b.globalAlpha = 1;
+  b.globalCompositeOperation = 'source-over';
+  asciiStamp(kx, ky);
+  ctx = realCtx;
+}
+
+/* 함선 실루엣을 발광 틴트로 한 번 더 얹어 ASCII에서 형태가 뚜렷하게 남는다 */
+const ASC_TINT = new Map();
+function asciiTintSprite(spr, col) {
+  const key = (spr.img.src || '') + '|' + col;
+  let c = ASC_TINT.get(key);
+  if (c) return c;
+  c = document.createElement('canvas');
+  c.width = spr.w; c.height = spr.h;
+  const g = c.getContext('2d');
+  g.drawImage(spr.img, 0, 0, spr.w, spr.h);
+  g.globalCompositeOperation = 'source-in';
+  g.fillStyle = col;
+  g.fillRect(0, 0, c.width, c.height);
+  ASC_TINT.set(key, c);
+  return c;
+}
+
+function asciiSilhouette() {
+  const b = ctx;
+  const put = (spr, x, y, scale, rot, col, a) => {
+    if (!spr || !spr.img) return;
+    const t = asciiTintSprite(spr, col);
+    b.save();
+    b.globalAlpha = a;
+    b.translate(x, y);
+    if (rot) b.rotate(rot + (spr.face === 'up' ? Math.PI / 2 : 0));
+    const w = spr.w * scale, h = spr.h * scale;
+    b.drawImage(t, -w / 2, -h / 2, w, h);
+    b.restore();
+  };
+  b.globalCompositeOperation = 'lighter';
+  b.globalAlpha = 1;
+  const p = G.player;
+  if (p) put(SPR[FACTIONS[G.faction].ship], p.x, p.y, p.scale, p.angle, '#6dfff0', .24);
+  for (const e of G.enemies) {
+    if (e.dead) continue;
+    const col = e.boss ? '#ff6f7e' : (e.type && e.type.indexOf('bio') === 0) ? '#d79aff' : '#ff9a63';
+    put(SPR[e.def.spr], e.x, e.y, e.scale, e.angle, col, e.boss ? .32 : .22);
+  }
+  for (const u of G.fleet) {
+    if (u.dead) continue;
+    const def = HULLS[u.hull] || HULLS.scout;
+    put(SPR[hullSpr(u.hull)], u.x, u.y, u.scale || def.scale || 1, u.angle, '#8effd8', .26);
+  }
+  b.globalCompositeOperation = 'source-over';
+  b.globalAlpha = 1;
+}
+
+/* 작은 탄환·젬이 셀 해상도에서 사라지지 않게 최소 1셀 광점으로 찍는다 */
+function asciiStamp(kx, ky) {
+  const b = ASC.bctx, Wb = ASC.buf.width, Hb = ASC.buf.height, cam = G.camera;
+  const S = ASC.S;
+  const px = x => Wb / 2 + (x - cam.x) * kx;
+  const py = y => Hb / 2 + (y - cam.y) * ky;
+  const dot = (x, y, r, col, a) => {
+    b.globalAlpha = a; b.fillStyle = col;
+    b.beginPath(); b.arc(px(x), py(y), r * S, 0, TAU); b.fill();
+  };
+  const inView = (x, y) => {
+    const a = px(x), c = py(y);
+    return a > -2 && a < Wb + 2 && c > -2 && c < Hb + 2;
+  };
+  b.globalCompositeOperation = 'lighter';
+  for (const e of G.ebullets) {
+    if (e.dead || !inView(e.x, e.y)) continue;
+    dot(e.x, e.y, 1.05, e.color || '#ff6d7a', .95);
+  }
+  for (const g of G.gems) {
+    if (!inView(g.x, g.y)) continue;
+    dot(g.x, g.y, .62, g.kind === 'edi' ? '#8dffd4' : '#9df2ff', .7);
+  }
+  for (const u of G.bullets) {
+    if (u.dead || !inView(u.x, u.y)) continue;
+    dot(u.x, u.y, .5, '#d9ffff', .8);
+  }
+  for (const u of G.fleet) {
+    if (u.dead || !inView(u.x, u.y)) continue;
+    dot(u.x, u.y, .5, '#9dffd2', .55);
+  }
+  const p = G.player;
+  if (p) {
+    b.globalCompositeOperation = 'source-over';
+    b.globalAlpha = 1;
+    b.fillStyle = '#eaffff';
+    b.beginPath(); b.arc(px(p.x), py(p.y), 1.05 * S, 0, TAU); b.fill();
+    b.strokeStyle = '#7dfff0';
+    b.lineWidth = .8 * S;
+    b.beginPath(); b.arc(px(p.x), py(p.y), 2.5 * S, 0, TAU); b.stroke();
+  }
+  b.globalCompositeOperation = 'source-over';
+  b.globalAlpha = 1;
+}
+
+function asciiChrome() {
+  const W = view.w, H = view.h;
+  ctx.save();
+  ctx.strokeStyle = 'rgba(95,251,224,.18)';
+  ctx.lineWidth = 1;
+  const m = 5, c = 20;
+  [[m, m, 1, 1], [W - m, m, -1, 1], [m, H - m, 1, -1], [W - m, H - m, -1, -1]].forEach(([x, y, dx, dy]) => {
+    ctx.beginPath();
+    ctx.moveTo(x + dx * c, y + .5);
+    ctx.lineTo(x + .5, y + .5);
+    ctx.lineTo(x + .5, y + dy * c);
+    ctx.stroke();
+  });
+  ctx.restore();
+}
+
+function asciiAdapt() {
+  ASC.frames = (ASC.frames || 0) + 1;
+  if (ASC.frames < 40) return;
+  const now = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+  if (now < ASC.qLock) return;
+  /* 한 번의 튀는 프레임(GC 등)에 반응하지 않도록 연속으로 느릴 때만 셀을 키운다 */
+  if (ASC.ms > 34) ASC.slowFrames = (ASC.slowFrames || 0) + 1;
+  else ASC.slowFrames = Math.max(0, (ASC.slowFrames || 0) - 1);
+  if (ASC.slowFrames > 12 && ASC.q < 1.5) {
+    ASC.q = Math.min(1.5, ASC.q + .15);
+    ASC.slowFrames = 0;
+    ASC.qLock = now + 2000;
+    ASC.key = '';
+  } else if (ASC.ms < 15 && ASC.q > 1.0) {
+    ASC.q = Math.max(1.0, ASC.q - .1);
+    ASC.qLock = now + 6000;
+    ASC.key = '';
+  }
+}
+
+/* ---------- frame ---------- */
+function renderAscii(dt) {
+  const t0 = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+  asciiLayout(false);
+  if (!ASC.bctx) { return; }
+  const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
+  asciiScene();
+  const t1 = now();
+  const cols = ASC.cols, rows = ASC.rows;
+  const img = ASC.bctx.getImageData(0, 0, ASC.buf.width, ASC.buf.height);
+  const t2 = now();
+  if (!ASC.last || ASC.last.length < cols * rows) ASC.last = new Int32Array(cols * rows);
+  asciiCompute(img.data, ASC.buf.width, cols, rows, ASC.S, ASC.lum, ASC.gi, ASC.pi, ASC.sh);
+  asciiGlow();
+  const t3 = now();
+
+  const cw = canvas.width, chh = canvas.height;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalAlpha = 1;
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.fillStyle = '#020c0d';
+  ctx.fillRect(0, 0, cw, chh);
+
+  /* 포스포 글로우: 셀 팔레트를 업스케일해 더한다 */
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.globalAlpha = .40;
+  ctx.imageSmoothingEnabled = true;
+  ctx.drawImage(ASC.glowCv, 0, 0, cw, chh);
+
+  /* 글리프 타일 */
+  ctx.globalAlpha = 1;
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.imageSmoothingEnabled = false;
+  /* 타일을 1:1 픽셀로 붙인다(리샘플 없이) — 스트레치 변환은 소프트 래스터에서 느리다 */
+  const tw = ASC.tw, th = ASC.th;
+  const ox = Math.floor((cw - cols * tw) / 2), oy = Math.floor((chh - rows * th) / 2);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  const gi = ASC.gi, pi = ASC.pi, tiles = ASC.tiles;
+  let drawn = 0;
+  for (let y = 0, i = 0; y < rows; y++) {
+    const py = oy + y * th;
+    for (let x = 0; x < cols; x++, i++) {
+      const q = gi[i];
+      if (!q) continue;
+      ctx.drawImage(tiles[pi[i]][q], ox + x * tw, py);
+      drawn++;
+    }
+  }
+  ASC.drawn = drawn;
+
+  /* HUD는 풀 해상도로 선명하게 */
+  ctx.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
+  drawStick();
+  drawRadar(view.w, view.h);
+  drawScreenFX(view.w, view.h);
+  asciiChrome();
+
+  ASC.tScene = t1 - t0; ASC.tRead = t2 - t1; ASC.tComp = t3 - t2; ASC.tDraw = now() - t3;
+  ASC.ms = ASC.ms * .9 + (now() - t0) * .1;
+  asciiAdapt();
+}
+
 /* ---------------- main loop ---------------- */
 let bodyState = '';
 function syncBodyState() {
@@ -3941,6 +4483,7 @@ function setupUI() {
   $('btnSectorGo').onclick = () => beginSector(G.sectorIdx);
   $('btnDock').addEventListener('click', () => toggleDock());
   wireDockClose();
+  wireAsciiToggle();
   $('btnPause').addEventListener('click', () => openPause());
   $('btnResume').addEventListener('click', () => { show('screen-pause', false); G.state = 'battle'; lastFrame = performance.now(); });
   $('btnPauseDock').addEventListener('click', () => { show('screen-pause', false); openDock(false); });
@@ -3998,6 +4541,7 @@ function setupUI() {
 
   Input.onKey = e => {
     const k = e.key;
+    if (k === 'v' || k === 'V') { toggleAscii(); e.preventDefault(); return; }
     if (G.state === 'battle') {
       if (k === ' ' || k === 'Spacebar') { useSkill(); e.preventDefault(); }
       if (k === 'Tab') { e.preventDefault(); toggleDock(); }
@@ -4984,6 +5528,7 @@ function drawGlow(col, x, y, r, alpha = 1) {
 
 function render(dt) {
   TMP.t += dt;
+  if (ASC.on) { renderAscii(dt); return; }
   ctx.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
   const W = view.w, H = view.h;
   const cam = G.camera;
@@ -7241,9 +7786,11 @@ function boot() {
       setDockTab, renderFabricator, dockTab: () => dockTab,
       openChart, renderChart, pickChartNode, openCity, renderCity, citySail, CITIES, CHART_LEGS,
       initMission, spawnConvoy, spawnRuinSite, completeRuinSite, missionObjective, routeIncome, upgradeRandomWeapon,
+      ASC, setAscii, toggleAscii,
       ready: true, assets: assetCount
     };
     document.body.dataset.ready = '1';
+    try { setAscii(asciiSaved(), true); } catch (e) { console.warn('ascii restore failed', e); }
     console.log('[panthalassa] ready · sprites=' + assetCount);
   }).catch(err => {
     console.error('boot failed', err);
