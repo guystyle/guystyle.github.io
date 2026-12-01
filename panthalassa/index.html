@@ -3265,7 +3265,7 @@ function asciiScene() {
   b.setTransform(1, 0, 0, 1, 0, 0);
   b.globalCompositeOperation = 'source-over';
   b.globalAlpha = 1;
-  b.fillStyle = 'rgba(0,0,0,.42)';
+  b.fillStyle = 'rgba(0,0,0,.32)';
   b.fillRect(0, 0, Wb, Hb);
 
   const kx = Wb / (view.w / view.scale), ky = Hb / (view.h / view.scale);
@@ -3444,7 +3444,13 @@ function renderAscii(dt) {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.globalAlpha = 1;
   ctx.globalCompositeOperation = 'source-over';
-  ctx.fillStyle = '#020c0d';
+  if (!ASC.bgGrad || ASC.bgKey !== cw + 'x' + chh) {
+    const g = ctx.createLinearGradient(0, 0, 0, chh);
+    g.addColorStop(0, '#0a3234'); g.addColorStop(.28, '#051d20');
+    g.addColorStop(.62, '#021013'); g.addColorStop(1, '#01080a');
+    ASC.bgGrad = g; ASC.bgKey = cw + 'x' + chh;
+  }
+  ctx.fillStyle = ASC.bgGrad;
   ctx.fillRect(0, 0, cw, chh);
 
   /* 포스포 글로우: 셀 팔레트를 업스케일해 더한다 */
